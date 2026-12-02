@@ -888,56 +888,50 @@
    ]
   },
   "tech_employment": {
-   "as_of": "2026-11-01",
+   "as_of": "2026-12-01",
    "stale": false,
    "rows": [
-    {
-     "quarter": "2025 Q2",
-     "date": "2025-06-30",
-     "sector": "All jobs",
-     "thousands": 5443.7
-    },
     {
      "quarter": "2025 Q3",
      "date": "2025-09-30",
      "sector": "All jobs",
-     "thousands": 5446
+     "thousands": 5445.2
     },
     {
      "quarter": "2025 Q4",
      "date": "2025-12-31",
      "sector": "All jobs",
-     "thousands": 5453.3
+     "thousands": 5452.8
     },
     {
      "quarter": "2026 Q1",
      "date": "2026-03-31",
      "sector": "All jobs",
-     "thousands": 5460.1
+     "thousands": 5460.2
     },
     {
      "quarter": "2026 Q2",
      "date": "2026-06-30",
      "sector": "All jobs",
-     "thousands": 5467.3
+     "thousands": 5469.6
     },
     {
-     "quarter": "2025 Q2",
-     "date": "2025-06-30",
-     "sector": "Information and communication",
-     "thousands": 243.3
+     "quarter": "2026 Q3",
+     "date": "2026-09-30",
+     "sector": "All jobs",
+     "thousands": 5484.4
     },
     {
      "quarter": "2025 Q3",
      "date": "2025-09-30",
      "sector": "Information and communication",
-     "thousands": 242.8
+     "thousands": 242.7
     },
     {
      "quarter": "2025 Q4",
      "date": "2025-12-31",
      "sector": "Information and communication",
-     "thousands": 242
+     "thousands": 241.9
     },
     {
      "quarter": "2026 Q1",
@@ -949,25 +943,25 @@
      "quarter": "2026 Q2",
      "date": "2026-06-30",
      "sector": "Information and communication",
-     "thousands": 240.6
+     "thousands": 240.8
     },
     {
-     "quarter": "2025 Q2",
-     "date": "2025-06-30",
-     "sector": "Manufacturing",
-     "thousands": 567.7
+     "quarter": "2026 Q3",
+     "date": "2026-09-30",
+     "sector": "Information and communication",
+     "thousands": 240.3
     },
     {
      "quarter": "2025 Q3",
      "date": "2025-09-30",
      "sector": "Manufacturing",
-     "thousands": 563.1
+     "thousands": 562.8
     },
     {
      "quarter": "2025 Q4",
      "date": "2025-12-31",
      "sector": "Manufacturing",
-     "thousands": 562.3
+     "thousands": 562.2
     },
     {
      "quarter": "2026 Q1",
@@ -979,19 +973,19 @@
      "quarter": "2026 Q2",
      "date": "2026-06-30",
      "sector": "Manufacturing",
-     "thousands": 560.6
+     "thousands": 561.1
     },
     {
-     "quarter": "2025 Q2",
-     "date": "2025-06-30",
-     "sector": "Professional and technical services",
-     "thousands": 646.3
+     "quarter": "2026 Q3",
+     "date": "2026-09-30",
+     "sector": "Manufacturing",
+     "thousands": 562.6
     },
     {
      "quarter": "2025 Q3",
      "date": "2025-09-30",
      "sector": "Professional and technical services",
-     "thousands": 649.4
+     "thousands": 649.5
     },
     {
      "quarter": "2025 Q4",
@@ -1003,1796 +997,1802 @@
      "quarter": "2026 Q1",
      "date": "2026-03-31",
      "sector": "Professional and technical services",
-     "thousands": 650.8
+     "thousands": 650.7
     },
     {
      "quarter": "2026 Q2",
      "date": "2026-06-30",
      "sector": "Professional and technical services",
-     "thousands": 652
+     "thousands": 652.1
+    },
+    {
+     "quarter": "2026 Q3",
+     "date": "2026-09-30",
+     "sector": "Professional and technical services",
+     "thousands": 653.3
     }
    ]
   },
   "job_openings": {
-   "as_of": "2026-11-01",
+   "as_of": "2026-12-01",
    "stale": false,
    "rows": [
     {
-     "quarter": "2025 Q2",
-     "date": "2025-06-30",
-     "openings_sa": 129100
-    },
-    {
      "quarter": "2025 Q3",
      "date": "2025-09-30",
-     "openings_sa": 129500
+     "openings_sa": 129700
     },
     {
      "quarter": "2025 Q4",
      "date": "2025-12-31",
-     "openings_sa": 130800
+     "openings_sa": 131200
     },
     {
      "quarter": "2026 Q1",
      "date": "2026-03-31",
-     "openings_sa": 127200
+     "openings_sa": 127600
     },
     {
      "quarter": "2026 Q2",
      "date": "2026-06-30",
-     "openings_sa": 139600
+     "openings_sa": 138600
+    },
+    {
+     "quarter": "2026 Q3",
+     "date": "2026-09-30",
+     "openings_sa": 140600
     }
    ]
   }
  },
  "counts": {
-  "on": "2026-11-01",
+  "on": "2026-12-01",
   "window": {
-   "from": "2026-08-01",
-   "to": "2026-10-31",
-   "from_prev": "2025-08-01",
-   "to_prev": "2025-10-31"
+   "from": "2026-09-01",
+   "to": "2026-11-30",
+   "from_prev": "2025-09-01",
+   "to_prev": "2025-11-30"
   },
   "n": {
    "|": [
-    102985,
-    38697,
-    139039,
-    40280
+    104151,
+    35443,
+    145157,
+    39921
    ],
    "|DQZd_uYs_oKb": [
-    1251,
-    548,
-    1665,
-    566
+    1379,
+    476,
+    1692,
+    549
    ],
    "|oDpK_oZ2_WYt": [
-    2542,
-    1055,
-    3301,
-    1125
+    2513,
+    914,
+    3421,
+    1052
    ],
    "|K8iD_VQv_2BA": [
-    553,
-    208,
-    708,
-    215
+    569,
+    193,
+    748,
+    213
    ],
    "|zupA_8Nt_xcD": [
-    2031,
-    827,
-    2882,
-    853
+    2054,
+    707,
+    2928,
+    788
    ],
    "|wjee_qH2_yb6": [
-    2671,
-    969,
-    3266,
-    989
+    2744,
+    827,
+    3431,
+    937
    ],
    "|65Ms_7r1_RTG": [
-    1368,
-    579,
-    1916,
-    595
+    1445,
+    511,
+    2037,
+    574
    ],
    "|MtbE_xWT_eMi": [
-    4050,
-    1607,
-    5332,
-    1659
+    4080,
+    1718,
+    5726,
+    1895
    ],
    "|9QUH_2bb_6Np": [
-    1832,
-    710,
-    2304,
-    734
+    1909,
+    666,
+    2397,
+    787
    ],
    "|tF3y_MF9_h5G": [
-    2373,
-    849,
-    2976,
-    877
+    2454,
+    722,
+    2975,
+    798
    ],
    "|9hXe_F4g_eTG": [
-    3527,
-    1348,
-    5084,
-    1395
+    3524,
+    1224,
+    5375,
+    1410
    ],
    "|CaRE_1nn_cSU": [
-    11262,
-    4147,
-    16086,
-    4305
+    11567,
+    3840,
+    16691,
+    4286
    ],
    "|CifL_Rzy_Mku": [
-    27183,
-    9809,
-    35814,
-    10326
+    27347,
+    8942,
+    37101,
+    10145
    ],
    "|s93u_BEb_sx2": [
-    2254,
-    936,
-    3010,
-    983
+    2243,
+    878,
+    3177,
+    1018
    ],
    "|zBon_eET_fFU": [
-    3723,
-    1461,
-    5093,
-    1504
+    3825,
+    1341,
+    5306,
+    1511
    ],
    "|EVVp_h6U_GSZ": [
-    2218,
-    850,
-    2747,
-    873
+    2083,
+    772,
+    2886,
+    853
    ],
    "|g5Tt_CAV_zBd": [
-    2827,
-    1091,
-    3595,
-    1121
+    2721,
+    892,
+    3585,
+    1030
    ],
    "|NvUF_SP1_1zo": [
-    2335,
-    904,
-    3131,
-    934
+    2359,
+    895,
+    3327,
+    979
    ],
    "|G6DV_fKE_Viz": [
-    2521,
-    971,
-    3271,
-    1003
+    2592,
+    949,
+    3490,
+    1080
    ],
    "|zdoY_6u5_Krt": [
-    16288,
-    6224,
-    21087,
-    6483
+    16661,
+    5582,
+    22303,
+    6280
    ],
    "|xTCk_nT5_Zjm": [
-    2699,
-    1079,
-    3965,
-    1113
+    2786,
+    1045,
+    4106,
+    1151
    ],
    "|oLT3_Q9p_3nn": [
-    5442,
-    2181,
-    6955,
-    2251
+    5612,
+    2183,
+    7421,
+    2408
    ],
    "X82t_awd_Qyc|": [
-    11813,
-    3540,
-    15499,
-    3634
+    12102,
+    3295,
+    16321,
+    3662
    ],
    "X82t_awd_Qyc|DQZd_uYs_oKb": [
-    137,
-    53,
-    173,
-    54
+    177,
+    33,
+    171,
+    39
    ],
    "X82t_awd_Qyc|oDpK_oZ2_WYt": [
-    225,
-    68,
-    233,
-    70
+    234,
+    59,
+    244,
+    65
    ],
    "X82t_awd_Qyc|K8iD_VQv_2BA": [
-    40,
-    9,
-    62,
+    44,
+    8,
+    70,
     9
    ],
    "X82t_awd_Qyc|zupA_8Nt_xcD": [
-    187,
-    71,
-    286,
-    71
+    200,
+    57,
+    302,
+    60
    ],
    "X82t_awd_Qyc|wjee_qH2_yb6": [
-    208,
-    57,
-    264,
-    57
-   ],
-   "X82t_awd_Qyc|65Ms_7r1_RTG": [
-    164,
-    57,
-    265,
-    58
-   ],
-   "X82t_awd_Qyc|MtbE_xWT_eMi": [
-    280,
-    115,
-    477,
-    118
-   ],
-   "X82t_awd_Qyc|9QUH_2bb_6Np": [
-    158,
-    59,
-    230,
+    210,
+    55,
+    285,
     59
    ],
+   "X82t_awd_Qyc|65Ms_7r1_RTG": [
+    158,
+    49,
+    330,
+    57
+   ],
+   "X82t_awd_Qyc|MtbE_xWT_eMi": [
+    290,
+    119,
+    491,
+    124
+   ],
+   "X82t_awd_Qyc|9QUH_2bb_6Np": [
+    183,
+    48,
+    244,
+    58
+   ],
    "X82t_awd_Qyc|tF3y_MF9_h5G": [
-    170,
-    66,
-    224,
-    67
+    207,
+    57,
+    225,
+    65
    ],
    "X82t_awd_Qyc|9hXe_F4g_eTG": [
-    256,
-    113,
-    439,
-    115
+    308,
+    90,
+    451,
+    100
    ],
    "X82t_awd_Qyc|CaRE_1nn_cSU": [
-    1251,
-    381,
-    1717,
-    386
+    1390,
+    392,
+    1824,
+    426
    ],
    "X82t_awd_Qyc|CifL_Rzy_Mku": [
-    4086,
-    1162,
-    5202,
-    1203
+    4143,
+    1083,
+    5546,
+    1217
    ],
    "X82t_awd_Qyc|s93u_BEb_sx2": [
-    214,
-    71,
-    256,
+    227,
+    66,
+    285,
     72
    ],
    "X82t_awd_Qyc|zBon_eET_fFU": [
-    394,
-    114,
-    481,
-    114
+    388,
+    105,
+    512,
+    117
    ],
    "X82t_awd_Qyc|EVVp_h6U_GSZ": [
-    371,
-    73,
-    241,
+    204,
+    70,
+    230,
     73
    ],
    "X82t_awd_Qyc|g5Tt_CAV_zBd": [
-    254,
-    89,
-    367,
-    91
+    245,
+    75,
+    383,
+    80
    ],
    "X82t_awd_Qyc|NvUF_SP1_1zo": [
-    230,
-    72,
-    323,
-    75
+    224,
+    62,
+    344,
+    64
    ],
    "X82t_awd_Qyc|G6DV_fKE_Viz": [
-    236,
-    47,
-    294,
-    50
+    220,
+    39,
+    310,
+    53
    ],
    "X82t_awd_Qyc|zdoY_6u5_Krt": [
-    1752,
-    498,
-    2264,
-    517
+    1804,
+    474,
+    2413,
+    534
    ],
    "X82t_awd_Qyc|xTCk_nT5_Zjm": [
-    267,
-    98,
-    348,
-    100
+    286,
+    88,
+    384,
+    94
    ],
    "X82t_awd_Qyc|oLT3_Q9p_3nn": [
-    634,
-    208,
-    726,
-    215
+    659,
+    215,
+    761,
+    242
    ],
    "j7Cq_ZJe_GkT|": [
-    4218,
-    1962,
-    5388,
-    2045
+    4126,
+    1638,
+    5365,
+    1864
    ],
    "j7Cq_ZJe_GkT|DQZd_uYs_oKb": [
-    35,
-    16,
-    49,
-    19
+    43,
+    11,
+    54,
+    20
    ],
    "j7Cq_ZJe_GkT|oDpK_oZ2_WYt": [
-    142,
-    62,
-    108,
-    65
+    145,
+    47,
+    115,
+    51
    ],
    "j7Cq_ZJe_GkT|K8iD_VQv_2BA": [
     15,
-    5,
-    13,
-    5
+    4,
+    10,
+    4
    ],
    "j7Cq_ZJe_GkT|zupA_8Nt_xcD": [
-    71,
-    34,
-    85,
-    37
+    65,
+    27,
+    72,
+    31
    ],
    "j7Cq_ZJe_GkT|wjee_qH2_yb6": [
-    93,
-    47,
-    114,
-    47
+    79,
+    40,
+    105,
+    45
    ],
    "j7Cq_ZJe_GkT|65Ms_7r1_RTG": [
-    29,
-    23,
-    22,
-    23
+    31,
+    17,
+    16,
+    20
    ],
    "j7Cq_ZJe_GkT|MtbE_xWT_eMi": [
-    123,
-    47,
-    151,
-    48
+    101,
+    44,
+    149,
+    53
    ],
    "j7Cq_ZJe_GkT|9QUH_2bb_6Np": [
-    50,
-    24,
-    73,
-    27
+    62,
+    17,
+    60,
+    20
    ],
    "j7Cq_ZJe_GkT|tF3y_MF9_h5G": [
-    86,
-    21,
-    92,
-    21
+    77,
+    19,
+    91,
+    20
    ],
    "j7Cq_ZJe_GkT|9hXe_F4g_eTG": [
-    235,
-    112,
-    314,
-    114
+    212,
+    94,
+    333,
+    101
    ],
    "j7Cq_ZJe_GkT|CaRE_1nn_cSU": [
-    396,
-    193,
-    534,
-    195
+    395,
+    130,
+    524,
+    159
    ],
    "j7Cq_ZJe_GkT|CifL_Rzy_Mku": [
-    1237,
-    627,
-    1689,
-    667
+    1232,
+    502,
+    1714,
+    567
    ],
    "j7Cq_ZJe_GkT|s93u_BEb_sx2": [
-    85,
-    57,
-    128,
-    64
+    101,
+    52,
+    120,
+    67
    ],
    "j7Cq_ZJe_GkT|zBon_eET_fFU": [
-    142,
-    51,
-    151,
-    52
-   ],
-   "j7Cq_ZJe_GkT|EVVp_h6U_GSZ": [
-    47,
-    23,
-    89,
-    23
-   ],
-   "j7Cq_ZJe_GkT|g5Tt_CAV_zBd": [
-    113,
-    62,
-    113,
+    131,
+    57,
+    148,
     65
    ],
+   "j7Cq_ZJe_GkT|EVVp_h6U_GSZ": [
+    53,
+    23,
+    78,
+    26
+   ],
+   "j7Cq_ZJe_GkT|g5Tt_CAV_zBd": [
+    103,
+    49,
+    95,
+    52
+   ],
    "j7Cq_ZJe_GkT|NvUF_SP1_1zo": [
-    107,
-    39,
-    104,
-    40
+    88,
+    38,
+    84,
+    44
    ],
    "j7Cq_ZJe_GkT|G6DV_fKE_Viz": [
-    112,
-    64,
-    110,
-    64
+    102,
+    50,
+    114,
+    52
    ],
    "j7Cq_ZJe_GkT|zdoY_6u5_Krt": [
-    637,
-    311,
-    850,
-    323
+    674,
+    260,
+    895,
+    298
    ],
    "j7Cq_ZJe_GkT|xTCk_nT5_Zjm": [
-    62,
-    39,
-    95,
-    39
+    63,
+    37,
+    106,
+    41
    ],
    "j7Cq_ZJe_GkT|oLT3_Q9p_3nn": [
-    157,
-    65,
-    154,
-    66
+    138,
+    70,
+    161,
+    76
    ],
    "bh3H_Y3h_5eD|": [
-    5149,
-    2143,
-    6700,
-    2201
+    5568,
+    1906,
+    7169,
+    2083
    ],
    "bh3H_Y3h_5eD|DQZd_uYs_oKb": [
-    67,
-    26,
-    84,
-    27
+    79,
+    24,
+    101,
+    26
    ],
    "bh3H_Y3h_5eD|oDpK_oZ2_WYt": [
-    144,
-    74,
     165,
-    82
+    53,
+    212,
+    62
    ],
    "bh3H_Y3h_5eD|K8iD_VQv_2BA": [
-    47,
-    18,
-    28,
-    19
+    49,
+    13,
+    34,
+    16
    ],
    "bh3H_Y3h_5eD|zupA_8Nt_xcD": [
-    133,
-    46,
-    139,
-    47
+    138,
+    52,
+    163,
+    53
    ],
    "bh3H_Y3h_5eD|wjee_qH2_yb6": [
-    112,
-    53,
-    140,
-    54
+    129,
+    44,
+    144,
+    47
    ],
    "bh3H_Y3h_5eD|65Ms_7r1_RTG": [
-    70,
-    26,
-    110,
+    83,
+    23,
+    116,
     26
    ],
    "bh3H_Y3h_5eD|MtbE_xWT_eMi": [
-    176,
-    85,
-    246,
-    88
+    197,
+    71,
+    268,
+    78
    ],
    "bh3H_Y3h_5eD|9QUH_2bb_6Np": [
-    123,
-    40,
-    128,
+    120,
+    38,
+    140,
     41
    ],
    "bh3H_Y3h_5eD|tF3y_MF9_h5G": [
-    91,
-    49,
-    153,
-    51
+    105,
+    48,
+    158,
+    49
    ],
    "bh3H_Y3h_5eD|9hXe_F4g_eTG": [
-    209,
-    65,
-    254,
-    69
+    203,
+    82,
+    255,
+    89
    ],
    "bh3H_Y3h_5eD|CaRE_1nn_cSU": [
-    504,
-    197,
-    744,
-    202
+    543,
+    226,
+    800,
+    241
    ],
    "bh3H_Y3h_5eD|CifL_Rzy_Mku": [
-    1310,
-    510,
-    1717,
-    525
+    1398,
+    469,
+    1816,
+    519
    ],
    "bh3H_Y3h_5eD|s93u_BEb_sx2": [
-    111,
+    124,
     45,
-    149,
-    47
+    171,
+    52
    ],
    "bh3H_Y3h_5eD|zBon_eET_fFU": [
-    190,
-    78,
-    221,
-    79
+    194,
+    64,
+    220,
+    70
    ],
    "bh3H_Y3h_5eD|EVVp_h6U_GSZ": [
-    103,
-    55,
-    140,
-    57
+    129,
+    45,
+    151,
+    49
    ],
    "bh3H_Y3h_5eD|g5Tt_CAV_zBd": [
-    149,
-    73,
-    203,
-    74
+    168,
+    51,
+    197,
+    52
    ],
    "bh3H_Y3h_5eD|NvUF_SP1_1zo": [
-    137,
-    65,
-    180,
-    66
+    146,
+    64,
+    201,
+    65
    ],
    "bh3H_Y3h_5eD|G6DV_fKE_Viz": [
-    137,
-    56,
-    149,
-    57
-   ],
-   "bh3H_Y3h_5eD|zdoY_6u5_Krt": [
-    834,
-    374,
-    1058,
-    378
-   ],
-   "bh3H_Y3h_5eD|xTCk_nT5_Zjm": [
-    147,
-    77,
-    198,
-    77
-   ],
-   "bh3H_Y3h_5eD|oLT3_Q9p_3nn": [
-    314,
-    132,
-    345,
-    134
-   ],
-   "apaJ_2ja_LuF|": [
-    5753,
-    2376,
-    8924,
-    2566
-   ],
-   "apaJ_2ja_LuF|DQZd_uYs_oKb": [
-    31,
-    17,
-    80,
-    17
-   ],
-   "apaJ_2ja_LuF|oDpK_oZ2_WYt": [
-    49,
-    40,
-    95,
+    144,
+    38,
+    176,
     45
    ],
-   "apaJ_2ja_LuF|K8iD_VQv_2BA": [
-    10,
-    0,
-    16,
-    0
+   "bh3H_Y3h_5eD|zdoY_6u5_Krt": [
+    903,
+    319,
+    1105,
+    345
    ],
-   "apaJ_2ja_LuF|zupA_8Nt_xcD": [
-    59,
-    26,
-    81,
-    26
+   "bh3H_Y3h_5eD|xTCk_nT5_Zjm": [
+    172,
+    46,
+    192,
+    53
    ],
-   "apaJ_2ja_LuF|wjee_qH2_yb6": [
-    50,
-    21,
-    54,
+   "bh3H_Y3h_5eD|oLT3_Q9p_3nn": [
+    341,
+    131,
+    388,
+    144
+   ],
+   "apaJ_2ja_LuF|": [
+    6426,
+    2364,
+    10003,
+    2666
+   ],
+   "apaJ_2ja_LuF|DQZd_uYs_oKb": [
+    35,
+    20,
+    93,
     21
    ],
-   "apaJ_2ja_LuF|65Ms_7r1_RTG": [
-    37,
-    11,
-    75,
-    11
-   ],
-   "apaJ_2ja_LuF|MtbE_xWT_eMi": [
-    122,
-    59,
-    223,
-    62
-   ],
-   "apaJ_2ja_LuF|9QUH_2bb_6Np": [
-    45,
-    16,
-    49,
-    16
-   ],
-   "apaJ_2ja_LuF|tF3y_MF9_h5G": [
-    44,
-    35,
-    93,
-    36
-   ],
-   "apaJ_2ja_LuF|9hXe_F4g_eTG": [
-    86,
-    48,
-    227,
-    50
-   ],
-   "apaJ_2ja_LuF|CaRE_1nn_cSU": [
-    433,
-    203,
-    891,
-    222
-   ],
-   "apaJ_2ja_LuF|CifL_Rzy_Mku": [
-    2520,
-    955,
-    3343,
-    1048
-   ],
-   "apaJ_2ja_LuF|s93u_BEb_sx2": [
-    54,
+   "apaJ_2ja_LuF|oDpK_oZ2_WYt": [
+    56,
     17,
-    90,
-    17
+    92,
+    26
    ],
-   "apaJ_2ja_LuF|zBon_eET_fFU": [
-    95,
-    70,
-    181,
-    74
+   "apaJ_2ja_LuF|K8iD_VQv_2BA": [
+    7,
+    1,
+    16,
+    1
    ],
-   "apaJ_2ja_LuF|EVVp_h6U_GSZ": [
-    44,
+   "apaJ_2ja_LuF|zupA_8Nt_xcD": [
+    71,
+    19,
+    99,
+    21
+   ],
+   "apaJ_2ja_LuF|wjee_qH2_yb6": [
+    66,
     18,
-    91,
+    61,
     18
    ],
+   "apaJ_2ja_LuF|65Ms_7r1_RTG": [
+    43,
+    23,
+    79,
+    23
+   ],
+   "apaJ_2ja_LuF|MtbE_xWT_eMi": [
+    139,
+    69,
+    256,
+    86
+   ],
+   "apaJ_2ja_LuF|9QUH_2bb_6Np": [
+    56,
+    23,
+    60,
+    24
+   ],
+   "apaJ_2ja_LuF|tF3y_MF9_h5G": [
+    66,
+    20,
+    112,
+    22
+   ],
+   "apaJ_2ja_LuF|9hXe_F4g_eTG": [
+    78,
+    44,
+    224,
+    53
+   ],
+   "apaJ_2ja_LuF|CaRE_1nn_cSU": [
+    571,
+    204,
+    973,
+    227
+   ],
+   "apaJ_2ja_LuF|CifL_Rzy_Mku": [
+    2785,
+    985,
+    3660,
+    1115
+   ],
+   "apaJ_2ja_LuF|s93u_BEb_sx2": [
+    55,
+    23,
+    78,
+    24
+   ],
+   "apaJ_2ja_LuF|zBon_eET_fFU": [
+    135,
+    49,
+    197,
+    54
+   ],
+   "apaJ_2ja_LuF|EVVp_h6U_GSZ": [
+    46,
+    27,
+    93,
+    27
+   ],
    "apaJ_2ja_LuF|g5Tt_CAV_zBd": [
-    67,
-    19,
-    114,
-    20
+    59,
+    16,
+    126,
+    18
    ],
    "apaJ_2ja_LuF|NvUF_SP1_1zo": [
-    109,
-    32,
-    123,
+    99,
+    29,
+    151,
     33
    ],
    "apaJ_2ja_LuF|G6DV_fKE_Viz": [
-    82,
-    51,
-    165,
-    58
+    116,
+    50,
+    184,
+    59
    ],
    "apaJ_2ja_LuF|zdoY_6u5_Krt": [
-    946,
-    436,
-    1108,
-    470
+    1081,
+    463,
+    1276,
+    519
    ],
    "apaJ_2ja_LuF|xTCk_nT5_Zjm": [
-    133,
-    61,
-    179,
-    63
+    135,
+    64,
+    213,
+    68
    ],
    "apaJ_2ja_LuF|oLT3_Q9p_3nn": [
-    535,
-    210,
-    686,
-    223
+    562,
+    233,
+    760,
+    255
    ],
    "RPTn_bxG_ExZ|": [
-    11075,
-    3682,
-    16082,
+    10295,
+    3441,
+    16128,
     3862
    ],
    "RPTn_bxG_ExZ|DQZd_uYs_oKb": [
-    115,
-    37,
-    178,
-    39
+    101,
+    40,
+    157,
+    49
    ],
    "RPTn_bxG_ExZ|oDpK_oZ2_WYt": [
-    201,
-    88,
-    338,
-    94
+    173,
+    72,
+    325,
+    82
    ],
    "RPTn_bxG_ExZ|K8iD_VQv_2BA": [
-    18,
-    9,
-    36,
-    9
+    21,
+    6,
+    41,
+    7
    ],
    "RPTn_bxG_ExZ|zupA_8Nt_xcD": [
-    199,
-    72,
-    331,
-    75
+    165,
+    71,
+    329,
+    78
    ],
    "RPTn_bxG_ExZ|wjee_qH2_yb6": [
-    243,
-    88,
-    355,
-    88
+    248,
+    76,
+    348,
+    84
    ],
    "RPTn_bxG_ExZ|65Ms_7r1_RTG": [
     106,
-    45,
-    110,
-    49
+    17,
+    99,
+    21
    ],
    "RPTn_bxG_ExZ|MtbE_xWT_eMi": [
-    391,
-    144,
-    463,
-    148
+    339,
+    128,
+    474,
+    150
    ],
    "RPTn_bxG_ExZ|9QUH_2bb_6Np": [
-    166,
-    53,
-    216,
-    55
+    147,
+    50,
+    207,
+    58
    ],
    "RPTn_bxG_ExZ|tF3y_MF9_h5G": [
-    179,
-    53,
-    262,
-    55
+    154,
+    57,
+    264,
+    63
    ],
    "RPTn_bxG_ExZ|9hXe_F4g_eTG": [
-    267,
-    109,
-    461,
-    112
+    252,
+    73,
+    477,
+    83
    ],
    "RPTn_bxG_ExZ|CaRE_1nn_cSU": [
-    1349,
-    418,
-    2175,
-    438
+    1248,
+    399,
+    2077,
+    440
    ],
    "RPTn_bxG_ExZ|CifL_Rzy_Mku": [
-    3525,
-    1100,
-    4605,
-    1161
+    3202,
+    1066,
+    4694,
+    1215
    ],
    "RPTn_bxG_ExZ|s93u_BEb_sx2": [
-    209,
-    75,
-    318,
-    77
+    200,
+    53,
+    331,
+    74
    ],
    "RPTn_bxG_ExZ|zBon_eET_fFU": [
-    363,
-    110,
-    530,
-    118
+    406,
+    88,
+    553,
+    108
    ],
    "RPTn_bxG_ExZ|EVVp_h6U_GSZ": [
-    259,
-    83,
-    313,
-    87
-   ],
-   "RPTn_bxG_ExZ|g5Tt_CAV_zBd": [
-    229,
-    73,
-    343,
-    73
-   ],
-   "RPTn_bxG_ExZ|NvUF_SP1_1zo": [
-    217,
-    82,
-    286,
+    228,
+    81,
+    303,
     86
    ],
+   "RPTn_bxG_ExZ|g5Tt_CAV_zBd": [
+    203,
+    65,
+    286,
+    74
+   ],
+   "RPTn_bxG_ExZ|NvUF_SP1_1zo": [
+    205,
+    65,
+    300,
+    75
+   ],
    "RPTn_bxG_ExZ|G6DV_fKE_Viz": [
-    277,
-    92,
-    443,
-    97
+    302,
+    90,
+    453,
+    102
    ],
    "RPTn_bxG_ExZ|zdoY_6u5_Krt": [
-    1648,
-    555,
-    2384,
-    587
+    1516,
+    569,
+    2401,
+    618
    ],
    "RPTn_bxG_ExZ|xTCk_nT5_Zjm": [
-    282,
-    112,
-    526,
-    119
+    258,
+    102,
+    516,
+    117
    ],
    "RPTn_bxG_ExZ|oLT3_Q9p_3nn": [
-    540,
-    189,
-    723,
-    194
+    517,
+    216,
+    746,
+    236
    ],
    "PaxQ_o1G_wWH|": [
-    313,
-    141,
-    438,
-    147
+    290,
+    147,
+    430,
+    156
    ],
    "PaxQ_o1G_wWH|DQZd_uYs_oKb": [
-    0,
     1,
-    1,
-    1
-   ],
-   "PaxQ_o1G_wWH|oDpK_oZ2_WYt": [
-    8,
-    2,
-    7,
-    2
-   ],
-   "PaxQ_o1G_wWH|K8iD_VQv_2BA": [
-    0,
     0,
     2,
     0
    ],
-   "PaxQ_o1G_wWH|zupA_8Nt_xcD": [
+   "PaxQ_o1G_wWH|oDpK_oZ2_WYt": [
+    4,
     1,
+    6,
+    1
+   ],
+   "PaxQ_o1G_wWH|K8iD_VQv_2BA": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "PaxQ_o1G_wWH|zupA_8Nt_xcD": [
     0,
-    7,
+    0,
+    4,
     0
    ],
    "PaxQ_o1G_wWH|wjee_qH2_yb6": [
-    8,
-    4,
-    14,
+    6,
+    3,
+    12,
     4
    ],
    "PaxQ_o1G_wWH|65Ms_7r1_RTG": [
-    5,
-    1,
-    5,
-    1
-   ],
-   "PaxQ_o1G_wWH|MtbE_xWT_eMi": [
-    18,
-    3,
-    16,
-    3
-   ],
-   "PaxQ_o1G_wWH|9QUH_2bb_6Np": [
-    6,
-    6,
-    9,
-    6
-   ],
-   "PaxQ_o1G_wWH|tF3y_MF9_h5G": [
-    3,
-    3,
-    8,
-    3
-   ],
-   "PaxQ_o1G_wWH|9hXe_F4g_eTG": [
-    3,
+    4,
     2,
-    9,
+    7,
     2
    ],
+   "PaxQ_o1G_wWH|MtbE_xWT_eMi": [
+    14,
+    10,
+    13,
+    11
+   ],
+   "PaxQ_o1G_wWH|9QUH_2bb_6Np": [
+    7,
+    5,
+    11,
+    5
+   ],
+   "PaxQ_o1G_wWH|tF3y_MF9_h5G": [
+    7,
+    4,
+    3,
+    4
+   ],
+   "PaxQ_o1G_wWH|9hXe_F4g_eTG": [
+    6,
+    0,
+    4,
+    0
+   ],
    "PaxQ_o1G_wWH|CaRE_1nn_cSU": [
-    47,
-    18,
-    54,
-    18
+    53,
+    15,
+    56,
+    17
    ],
    "PaxQ_o1G_wWH|CifL_Rzy_Mku": [
-    93,
-    55,
-    130,
-    59
+    80,
+    48,
+    141,
+    51
    ],
    "PaxQ_o1G_wWH|s93u_BEb_sx2": [
-    9,
+    7,
     1,
-    10,
+    9,
     1
    ],
    "PaxQ_o1G_wWH|zBon_eET_fFU": [
-    9,
-    3,
+    10,
+    8,
     16,
-    3
+    8
    ],
    "PaxQ_o1G_wWH|EVVp_h6U_GSZ": [
-    4,
+    2,
     1,
-    5,
+    3,
     1
    ],
    "PaxQ_o1G_wWH|g5Tt_CAV_zBd": [
     6,
-    3,
-    8,
-    3
-   ],
-   "PaxQ_o1G_wWH|NvUF_SP1_1zo": [
-    3,
-    1,
-    5,
-    1
-   ],
-   "PaxQ_o1G_wWH|G6DV_fKE_Viz": [
-    4,
     1,
     6,
     1
    ],
+   "PaxQ_o1G_wWH|NvUF_SP1_1zo": [
+    3,
+    2,
+    4,
+    2
+   ],
+   "PaxQ_o1G_wWH|G6DV_fKE_Viz": [
+    3,
+    0,
+    8,
+    0
+   ],
    "PaxQ_o1G_wWH|zdoY_6u5_Krt": [
-    54,
-    24,
-    85,
-    25
+    51,
+    35,
+    84,
+    37
    ],
    "PaxQ_o1G_wWH|xTCk_nT5_Zjm": [
-    4,
-    1,
-    7,
-    1
+    5,
+    5,
+    9,
+    5
    ],
    "PaxQ_o1G_wWH|oLT3_Q9p_3nn": [
-    26,
-    9,
+    17,
+    2,
     11,
-    9
+    2
    ],
    "ScKy_FHB_7wT|": [
-    4628,
-    1995,
-    6311,
-    2149
+    4040,
+    1646,
+    5854,
+    1942
    ],
    "ScKy_FHB_7wT|DQZd_uYs_oKb": [
-    44,
-    40,
-    73,
+    48,
+    31,
+    64,
     41
    ],
    "ScKy_FHB_7wT|oDpK_oZ2_WYt": [
-    161,
-    62,
-    204,
-    77
+    128,
+    41,
+    162,
+    60
    ],
    "ScKy_FHB_7wT|K8iD_VQv_2BA": [
-    13,
+    10,
     8,
-    30,
-    8
+    29,
+    10
    ],
    "ScKy_FHB_7wT|zupA_8Nt_xcD": [
-    101,
-    49,
-    106,
-    55
+    95,
+    22,
+    100,
+    29
    ],
    "ScKy_FHB_7wT|wjee_qH2_yb6": [
-    118,
-    50,
-    174,
-    53
-   ],
-   "ScKy_FHB_7wT|65Ms_7r1_RTG": [
-    142,
-    89,
-    201,
-    93
-   ],
-   "ScKy_FHB_7wT|MtbE_xWT_eMi": [
-    156,
-    57,
-    197,
+    113,
+    56,
+    176,
     62
    ],
+   "ScKy_FHB_7wT|65Ms_7r1_RTG": [
+    131,
+    59,
+    197,
+    71
+   ],
+   "ScKy_FHB_7wT|MtbE_xWT_eMi": [
+    117,
+    57,
+    186,
+    61
+   ],
    "ScKy_FHB_7wT|9QUH_2bb_6Np": [
-    97,
-    45,
-    111,
-    47
+    83,
+    39,
+    128,
+    43
    ],
    "ScKy_FHB_7wT|tF3y_MF9_h5G": [
-    73,
-    41,
-    116,
-    44
+    63,
+    32,
+    89,
+    34
    ],
    "ScKy_FHB_7wT|9hXe_F4g_eTG": [
-    180,
-    76,
-    280,
-    80
+    158,
+    70,
+    252,
+    81
    ],
    "ScKy_FHB_7wT|CaRE_1nn_cSU": [
-    511,
-    213,
-    683,
-    238
-   ],
-   "ScKy_FHB_7wT|CifL_Rzy_Mku": [
-    1350,
-    525,
-    1796,
-    553
-   ],
-   "ScKy_FHB_7wT|s93u_BEb_sx2": [
-    67,
-    30,
-    109,
-    33
-   ],
-   "ScKy_FHB_7wT|zBon_eET_fFU": [
-    130,
-    65,
-    198,
-    69
-   ],
-   "ScKy_FHB_7wT|EVVp_h6U_GSZ": [
-    96,
-    62,
-    138,
-    70
-   ],
-   "ScKy_FHB_7wT|g5Tt_CAV_zBd": [
-    141,
-    57,
-    192,
-    59
-   ],
-   "ScKy_FHB_7wT|NvUF_SP1_1zo": [
-    70,
-    40,
-    88,
-    45
-   ],
-   "ScKy_FHB_7wT|G6DV_fKE_Viz": [
-    73,
-    27,
-    121,
-    28
-   ],
-   "ScKy_FHB_7wT|zdoY_6u5_Krt": [
-    845,
-    351,
-    1046,
-    375
-   ],
-   "ScKy_FHB_7wT|xTCk_nT5_Zjm": [
-    74,
-    35,
-    144,
-    40
-   ],
-   "ScKy_FHB_7wT|oLT3_Q9p_3nn": [
-    114,
-    52,
-    198,
-    56
-   ],
-   "NYW6_mP6_vwf|": [
-    14986,
-    6166,
-    19348,
-    6332
-   ],
-   "NYW6_mP6_vwf|DQZd_uYs_oKb": [
-    199,
-    88,
-    274,
-    90
-   ],
-   "NYW6_mP6_vwf|oDpK_oZ2_WYt": [
-    507,
-    202,
-    608,
+    448,
+    168,
+    631,
     205
    ],
-   "NYW6_mP6_vwf|K8iD_VQv_2BA": [
-    172,
-    64,
-    216,
-    68
+   "ScKy_FHB_7wT|CifL_Rzy_Mku": [
+    1159,
+    442,
+    1640,
+    515
    ],
-   "NYW6_mP6_vwf|zupA_8Nt_xcD": [
-    474,
-    181,
-    653,
-    183
+   "ScKy_FHB_7wT|s93u_BEb_sx2": [
+    72,
+    25,
+    98,
+    30
    ],
-   "NYW6_mP6_vwf|wjee_qH2_yb6": [
-    451,
-    163,
-    589,
-    166
+   "ScKy_FHB_7wT|zBon_eET_fFU": [
+    135,
+    44,
+    186,
+    53
    ],
-   "NYW6_mP6_vwf|65Ms_7r1_RTG": [
-    369,
-    155,
-    476,
-    159
+   "ScKy_FHB_7wT|EVVp_h6U_GSZ": [
+    115,
+    45,
+    137,
+    51
    ],
-   "NYW6_mP6_vwf|MtbE_xWT_eMi": [
-    436,
-    202,
-    645,
-    206
+   "ScKy_FHB_7wT|g5Tt_CAV_zBd": [
+    113,
+    55,
+    174,
+    62
    ],
-   "NYW6_mP6_vwf|9QUH_2bb_6Np": [
-    350,
-    140,
-    401,
-    143
+   "ScKy_FHB_7wT|NvUF_SP1_1zo": [
+    71,
+    26,
+    83,
+    33
    ],
-   "NYW6_mP6_vwf|tF3y_MF9_h5G": [
-    295,
-    133,
-    391,
-    140
-   ],
-   "NYW6_mP6_vwf|9hXe_F4g_eTG": [
-    789,
-    266,
-    845,
-    270
-   ],
-   "NYW6_mP6_vwf|CaRE_1nn_cSU": [
-    1725,
-    713,
-    2180,
-    728
-   ],
-   "NYW6_mP6_vwf|CifL_Rzy_Mku": [
-    2423,
-    1137,
-    3377,
-    1189
-   ],
-   "NYW6_mP6_vwf|s93u_BEb_sx2": [
-    378,
-    184,
-    538,
-    199
-   ],
-   "NYW6_mP6_vwf|zBon_eET_fFU": [
-    847,
-    357,
-    1027,
-    364
-   ],
-   "NYW6_mP6_vwf|EVVp_h6U_GSZ": [
-    337,
-    164,
-    466,
-    166
-   ],
-   "NYW6_mP6_vwf|g5Tt_CAV_zBd": [
-    655,
-    253,
-    660,
-    257
-   ],
-   "NYW6_mP6_vwf|NvUF_SP1_1zo": [
-    645,
-    239,
-    799,
-    245
-   ],
-   "NYW6_mP6_vwf|G6DV_fKE_Viz": [
-    413,
-    160,
-    522,
-    161
-   ],
-   "NYW6_mP6_vwf|zdoY_6u5_Krt": [
-    2181,
-    865,
-    2747,
-    879
-   ],
-   "NYW6_mP6_vwf|xTCk_nT5_Zjm": [
-    434,
-    177,
-    610,
-    177
-   ],
-   "NYW6_mP6_vwf|oLT3_Q9p_3nn": [
-    760,
-    350,
-    889,
-    361
-   ],
-   "wTEr_CBC_bqh|": [
-    5695,
-    1994,
-    6646,
-    2074
-   ],
-   "wTEr_CBC_bqh|DQZd_uYs_oKb": [
-    79,
-    31,
-    101,
+   "ScKy_FHB_7wT|G6DV_fKE_Viz": [
+    65,
+    27,
+    120,
     31
    ],
+   "ScKy_FHB_7wT|zdoY_6u5_Krt": [
+    705,
+    301,
+    983,
+    362
+   ],
+   "ScKy_FHB_7wT|xTCk_nT5_Zjm": [
+    73,
+    44,
+    135,
+    47
+   ],
+   "ScKy_FHB_7wT|oLT3_Q9p_3nn": [
+    89,
+    48,
+    200,
+    54
+   ],
+   "NYW6_mP6_vwf|": [
+    15807,
+    6392,
+    21118,
+    7153
+   ],
+   "NYW6_mP6_vwf|DQZd_uYs_oKb": [
+    229,
+    84,
+    274,
+    91
+   ],
+   "NYW6_mP6_vwf|oDpK_oZ2_WYt": [
+    540,
+    189,
+    645,
+    213
+   ],
+   "NYW6_mP6_vwf|K8iD_VQv_2BA": [
+    177,
+    68,
+    236,
+    73
+   ],
+   "NYW6_mP6_vwf|zupA_8Nt_xcD": [
+    495,
+    184,
+    685,
+    199
+   ],
+   "NYW6_mP6_vwf|wjee_qH2_yb6": [
+    465,
+    154,
+    689,
+    177
+   ],
+   "NYW6_mP6_vwf|65Ms_7r1_RTG": [
+    411,
+    176,
+    506,
+    193
+   ],
+   "NYW6_mP6_vwf|MtbE_xWT_eMi": [
+    461,
+    335,
+    837,
+    361
+   ],
+   "NYW6_mP6_vwf|9QUH_2bb_6Np": [
+    365,
+    175,
+    433,
+    218
+   ],
+   "NYW6_mP6_vwf|tF3y_MF9_h5G": [
+    327,
+    118,
+    402,
+    142
+   ],
+   "NYW6_mP6_vwf|9hXe_F4g_eTG": [
+    773,
+    295,
+    1022,
+    329
+   ],
+   "NYW6_mP6_vwf|CaRE_1nn_cSU": [
+    1749,
+    744,
+    2426,
+    802
+   ],
+   "NYW6_mP6_vwf|CifL_Rzy_Mku": [
+    2603,
+    1114,
+    3414,
+    1234
+   ],
+   "NYW6_mP6_vwf|s93u_BEb_sx2": [
+    386,
+    222,
+    538,
+    245
+   ],
+   "NYW6_mP6_vwf|zBon_eET_fFU": [
+    900,
+    387,
+    1111,
+    432
+   ],
+   "NYW6_mP6_vwf|EVVp_h6U_GSZ": [
+    358,
+    181,
+    557,
+    206
+   ],
+   "NYW6_mP6_vwf|g5Tt_CAV_zBd": [
+    648,
+    214,
+    776,
+    262
+   ],
+   "NYW6_mP6_vwf|NvUF_SP1_1zo": [
+    679,
+    284,
+    881,
+    305
+   ],
+   "NYW6_mP6_vwf|G6DV_fKE_Viz": [
+    451,
+    164,
+    572,
+    210
+   ],
+   "NYW6_mP6_vwf|zdoY_6u5_Krt": [
+    2352,
+    776,
+    3040,
+    889
+   ],
+   "NYW6_mP6_vwf|xTCk_nT5_Zjm": [
+    492,
+    189,
+    627,
+    199
+   ],
+   "NYW6_mP6_vwf|oLT3_Q9p_3nn": [
+    844,
+    352,
+    952,
+    386
+   ],
+   "wTEr_CBC_bqh|": [
+    5222,
+    1741,
+    6495,
+    1950
+   ],
+   "wTEr_CBC_bqh|DQZd_uYs_oKb": [
+    86,
+    38,
+    90,
+    40
+   ],
    "wTEr_CBC_bqh|oDpK_oZ2_WYt": [
-    77,
-    35,
-    113,
-    35
+    71,
+    39,
+    102,
+    44
    ],
    "wTEr_CBC_bqh|K8iD_VQv_2BA": [
-    13,
-    3,
-    5,
+    10,
+    2,
+    4,
     3
    ],
    "wTEr_CBC_bqh|zupA_8Nt_xcD": [
-    82,
-    29,
-    88,
+    74,
+    27,
+    71,
     29
    ],
    "wTEr_CBC_bqh|wjee_qH2_yb6": [
-    252,
-    92,
-    233,
-    94
+    246,
+    65,
+    231,
+    71
    ],
    "wTEr_CBC_bqh|65Ms_7r1_RTG": [
-    23,
-    8,
-    39,
-    8
+    19,
+    9,
+    36,
+    9
    ],
    "wTEr_CBC_bqh|MtbE_xWT_eMi": [
-    672,
-    232,
-    781,
-    239
+    648,
+    239,
+    754,
+    266
    ],
    "wTEr_CBC_bqh|9QUH_2bb_6Np": [
     136,
-    58,
-    182,
-    58
+    35,
+    161,
+    38
    ],
    "wTEr_CBC_bqh|tF3y_MF9_h5G": [
-    638,
-    139,
-    524,
-    142
+    600,
+    105,
+    490,
+    110
    ],
    "wTEr_CBC_bqh|9hXe_F4g_eTG": [
-    167,
-    44,
-    158,
-    49
+    121,
+    29,
+    148,
+    38
    ],
    "wTEr_CBC_bqh|CaRE_1nn_cSU": [
-    573,
-    196,
-    803,
-    205
+    552,
+    192,
+    807,
+    206
    ],
    "wTEr_CBC_bqh|CifL_Rzy_Mku": [
-    824,
-    237,
-    968,
-    259
+    725,
+    205,
+    989,
+    249
    ],
    "wTEr_CBC_bqh|s93u_BEb_sx2": [
-    147,
-    71,
-    146,
-    73
+    137,
+    55,
+    131,
+    63
    ],
    "wTEr_CBC_bqh|zBon_eET_fFU": [
-    94,
-    44,
-    153,
-    46
+    82,
+    39,
+    141,
+    43
    ],
    "wTEr_CBC_bqh|EVVp_h6U_GSZ": [
-    141,
-    39,
-    166,
-    39
+    135,
+    45,
+    170,
+    51
    ],
    "wTEr_CBC_bqh|g5Tt_CAV_zBd": [
-    115,
-    27,
-    97,
-    27
+    77,
+    20,
+    76,
+    23
    ],
    "wTEr_CBC_bqh|NvUF_SP1_1zo": [
-    85,
-    43,
-    118,
+    80,
+    41,
+    105,
     43
    ],
    "wTEr_CBC_bqh|G6DV_fKE_Viz": [
-    134,
-    75,
-    154,
-    75
+    137,
+    49,
+    157,
+    58
    ],
    "wTEr_CBC_bqh|zdoY_6u5_Krt": [
-    956,
-    404,
-    1118,
-    425
+    952,
+    322,
+    1139,
+    355
    ],
    "wTEr_CBC_bqh|xTCk_nT5_Zjm": [
-    106,
+    96,
     53,
-    239,
-    55
+    226,
+    65
    ],
    "wTEr_CBC_bqh|oLT3_Q9p_3nn": [
-    239,
-    104,
-    337,
-    109
+    211,
+    100,
+    361,
+    114
    ],
    "yhCP_AqT_tns|": [
-    4243,
-    1937,
-    6291,
-    2021
+    4388,
+    1776,
+    6639,
+    2006
    ],
    "yhCP_AqT_tns|DQZd_uYs_oKb": [
-    57,
-    33,
-    103,
-    33
+    64,
+    26,
+    92,
+    27
    ],
    "yhCP_AqT_tns|oDpK_oZ2_WYt": [
-    101,
-    34,
-    183,
-    35
+    67,
+    36,
+    184,
+    40
    ],
    "yhCP_AqT_tns|K8iD_VQv_2BA": [
-    12,
-    5,
-    34,
-    5
+    14,
+    7,
+    31,
+    7
    ],
    "yhCP_AqT_tns|zupA_8Nt_xcD": [
-    109,
-    43,
-    180,
-    45
+    106,
+    29,
+    153,
+    34
    ],
    "yhCP_AqT_tns|wjee_qH2_yb6": [
-    87,
-    55,
-    138,
-    56
+    101,
+    36,
+    142,
+    37
    ],
    "yhCP_AqT_tns|65Ms_7r1_RTG": [
-    39,
-    23,
-    71,
-    24
+    44,
+    12,
+    72,
+    13
    ],
    "yhCP_AqT_tns|MtbE_xWT_eMi": [
-    183,
-    108,
-    286,
+    190,
+    104,
+    315,
     112
    ],
    "yhCP_AqT_tns|9QUH_2bb_6Np": [
-    74,
-    42,
-    118,
-    43
+    90,
+    31,
+    123,
+    33
    ],
    "yhCP_AqT_tns|tF3y_MF9_h5G": [
-    81,
-    33,
+    88,
+    24,
     142,
-    34
+    26
    ],
    "yhCP_AqT_tns|9hXe_F4g_eTG": [
-    227,
-    93,
-    310,
-    97
+    239,
+    82,
+    380,
+    93
    ],
    "yhCP_AqT_tns|CaRE_1nn_cSU": [
-    429,
-    206,
-    668,
-    212
+    467,
+    204,
+    682,
+    236
    ],
    "yhCP_AqT_tns|CifL_Rzy_Mku": [
-    1048,
-    436,
-    1481,
-    458
+    1053,
+    417,
+    1668,
+    496
    ],
    "yhCP_AqT_tns|s93u_BEb_sx2": [
-    132,
-    54,
-    164,
-    56
+    136,
+    56,
+    183,
+    65
    ],
    "yhCP_AqT_tns|zBon_eET_fFU": [
-    114,
-    60,
-    203,
-    63
+    131,
+    69,
+    198,
+    75
    ],
    "yhCP_AqT_tns|EVVp_h6U_GSZ": [
-    108,
+    101,
     34,
-    120,
+    112,
     36
    ],
    "yhCP_AqT_tns|g5Tt_CAV_zBd": [
-    118,
+    107,
     44,
-    165,
-    47
+    152,
+    53
    ],
    "yhCP_AqT_tns|NvUF_SP1_1zo": [
-    82,
-    39,
-    139,
-    40
+    99,
+    43,
+    154,
+    46
    ],
    "yhCP_AqT_tns|G6DV_fKE_Viz": [
-    131,
-    61,
-    147,
+    141,
+    58,
+    152,
     62
    ],
    "yhCP_AqT_tns|zdoY_6u5_Krt": [
-    715,
-    357,
-    982,
-    377
+    758,
+    318,
+    1015,
+    351
    ],
    "yhCP_AqT_tns|xTCk_nT5_Zjm": [
-    116,
-    52,
-    201,
-    54
+    119,
+    50,
+    211,
+    58
    ],
    "yhCP_AqT_tns|oLT3_Q9p_3nn": [
-    214,
-    99,
-    258,
-    106
+    201,
+    88,
+    286,
+    99
    ],
    "Uuf1_GMh_Uvw|": [
-    335,
-    221,
-    578,
-    243
+    305,
+    209,
+    560,
+    241
    ],
    "Uuf1_GMh_Uvw|DQZd_uYs_oKb": [
+    3,
     2,
-    1,
-    5,
-    1
+    3,
+    2
    ],
    "Uuf1_GMh_Uvw|oDpK_oZ2_WYt": [
-    10,
-    3,
-    12,
+    5,
+    4,
+    14,
     4
    ],
    "Uuf1_GMh_Uvw|K8iD_VQv_2BA": [
     1,
     0,
-    0,
+    1,
     0
    ],
    "Uuf1_GMh_Uvw|zupA_8Nt_xcD": [
     1,
-    4,
     9,
-    4
+    12,
+    11
    ],
    "Uuf1_GMh_Uvw|wjee_qH2_yb6": [
-    6,
-    8,
     11,
-    8
+    6,
+    7,
+    6
    ],
    "Uuf1_GMh_Uvw|65Ms_7r1_RTG": [
-    3,
-    3,
-    4,
-    3
+    5,
+    1,
+    5,
+    1
    ],
    "Uuf1_GMh_Uvw|MtbE_xWT_eMi": [
-    19,
-    5,
     16,
-    5
+    12,
+    16,
+    12
    ],
    "Uuf1_GMh_Uvw|9QUH_2bb_6Np": [
     5,
-    3,
-    9,
+    2,
+    12,
     3
    ],
    "Uuf1_GMh_Uvw|tF3y_MF9_h5G": [
-    2,
-    0,
-    8,
-    0
+    3,
+    1,
+    4,
+    1
    ],
    "Uuf1_GMh_Uvw|9hXe_F4g_eTG": [
     11,
-    6,
-    16,
+    5,
+    11,
     6
    ],
    "Uuf1_GMh_Uvw|CaRE_1nn_cSU": [
-    36,
-    39,
-    85,
-    41
+    44,
+    20,
+    83,
+    23
    ],
    "Uuf1_GMh_Uvw|CifL_Rzy_Mku": [
-    141,
-    81,
-    246,
-    94
+    117,
+    78,
+    240,
+    95
    ],
    "Uuf1_GMh_Uvw|s93u_BEb_sx2": [
-    5,
-    5,
-    5,
-    5
-   ],
-   "Uuf1_GMh_Uvw|zBon_eET_fFU": [
-    20,
-    7,
-    21,
-    7
-   ],
-   "Uuf1_GMh_Uvw|EVVp_h6U_GSZ": [
-    4,
-    4,
-    8,
-    4
-   ],
-   "Uuf1_GMh_Uvw|g5Tt_CAV_zBd": [
-    7,
     2,
     7,
-    3
+    5,
+    7
+   ],
+   "Uuf1_GMh_Uvw|zBon_eET_fFU": [
+    10,
+    14,
+    18,
+    14
+   ],
+   "Uuf1_GMh_Uvw|EVVp_h6U_GSZ": [
+    5,
+    0,
+    5,
+    0
+   ],
+   "Uuf1_GMh_Uvw|g5Tt_CAV_zBd": [
+    4,
+    0,
+    5,
+    2
    ],
    "Uuf1_GMh_Uvw|NvUF_SP1_1zo": [
     1,
-    0,
-    6,
-    0
-   ],
-   "Uuf1_GMh_Uvw|G6DV_fKE_Viz": [
     2,
     6,
-    8,
+    2
+   ],
+   "Uuf1_GMh_Uvw|G6DV_fKE_Viz": [
+    3,
+    6,
+    11,
     6
    ],
    "Uuf1_GMh_Uvw|zdoY_6u5_Krt": [
     45,
-    30,
-    65,
-    33
+    25,
+    69,
+    29
    ],
    "Uuf1_GMh_Uvw|xTCk_nT5_Zjm": [
     5,
-    5,
-    10,
-    7
+    3,
+    7,
+    5
    ],
    "Uuf1_GMh_Uvw|oLT3_Q9p_3nn": [
     5,
-    7,
-    12,
-    7
+    10,
+    13,
+    10
    ],
    "9puE_nYg_crq|": [
-    862,
-    339,
-    1123,
-    354
+    909,
+    292,
+    1232,
+    327
    ],
    "9puE_nYg_crq|DQZd_uYs_oKb": [
-    8,
-    8,
-    6,
-    8
+    16,
+    5,
+    10,
+    6
    ],
    "9puE_nYg_crq|oDpK_oZ2_WYt": [
-    14,
-    8,
-    23,
-    11
-   ],
-   "9puE_nYg_crq|K8iD_VQv_2BA": [
-    0,
-    1,
     12,
-    1
-   ],
-   "9puE_nYg_crq|zupA_8Nt_xcD": [
-    13,
-    8,
-    16,
-    8
-   ],
-   "9puE_nYg_crq|wjee_qH2_yb6": [
-    15,
-    10,
+    7,
     26,
     10
    ],
-   "9puE_nYg_crq|65Ms_7r1_RTG": [
-    4,
+   "9puE_nYg_crq|K8iD_VQv_2BA": [
+    2,
     1,
-    12,
+    7,
     1
    ],
-   "9puE_nYg_crq|MtbE_xWT_eMi": [
-    27,
+   "9puE_nYg_crq|zupA_8Nt_xcD": [
     19,
-    28,
-    20
-   ],
-   "9puE_nYg_crq|9QUH_2bb_6Np": [
-    6,
-    5,
-    23,
-    5
-   ],
-   "9puE_nYg_crq|tF3y_MF9_h5G": [
-    11,
-    6,
-    21,
-    7
-   ],
-   "9puE_nYg_crq|9hXe_F4g_eTG": [
-    22,
-    3,
-    30,
-    3
-   ],
-   "9puE_nYg_crq|CaRE_1nn_cSU": [
-    88,
-    27,
-    158,
-    27
-   ],
-   "9puE_nYg_crq|CifL_Rzy_Mku": [
-    318,
-    126,
-    339,
-    132
-   ],
-   "9puE_nYg_crq|s93u_BEb_sx2": [
-    12,
-    5,
-    16,
-    5
-   ],
-   "9puE_nYg_crq|zBon_eET_fFU": [
-    20,
-    9,
-    50,
-    9
-   ],
-   "9puE_nYg_crq|EVVp_h6U_GSZ": [
-    13,
     4,
     16,
     4
    ],
-   "9puE_nYg_crq|g5Tt_CAV_zBd": [
-    21,
-    8,
-    22,
-    8
+   "9puE_nYg_crq|wjee_qH2_yb6": [
+    17,
+    5,
+    35,
+    5
    ],
-   "9puE_nYg_crq|NvUF_SP1_1zo": [
-    3,
-    7,
-    18,
-    7
-   ],
-   "9puE_nYg_crq|G6DV_fKE_Viz": [
-    19,
+   "9puE_nYg_crq|65Ms_7r1_RTG": [
     4,
+    4,
+    15,
+    4
+   ],
+   "9puE_nYg_crq|MtbE_xWT_eMi": [
+    28,
+    19,
+    31,
+    19
+   ],
+   "9puE_nYg_crq|9QUH_2bb_6Np": [
+    9,
+    3,
+    20,
+    5
+   ],
+   "9puE_nYg_crq|tF3y_MF9_h5G": [
+    17,
+    3,
+    19,
+    3
+   ],
+   "9puE_nYg_crq|9hXe_F4g_eTG": [
+    25,
+    4,
+    41,
+    4
+   ],
+   "9puE_nYg_crq|CaRE_1nn_cSU": [
+    84,
+    31,
+    165,
+    35
+   ],
+   "9puE_nYg_crq|CifL_Rzy_Mku": [
+    323,
+    102,
+    368,
+    117
+   ],
+   "9puE_nYg_crq|s93u_BEb_sx2": [
+    13,
+    3,
     24,
     5
    ],
-   "9puE_nYg_crq|zdoY_6u5_Krt": [
-    148,
-    38,
-    170,
-    40
+   "9puE_nYg_crq|zBon_eET_fFU": [
+    24,
+    5,
+    51,
+    5
    ],
-   "9puE_nYg_crq|xTCk_nT5_Zjm": [
-    23,
-    7,
-    15,
+   "9puE_nYg_crq|EVVp_h6U_GSZ": [
+    13,
+    4,
+    17,
+    4
+   ],
+   "9puE_nYg_crq|g5Tt_CAV_zBd": [
+    28,
+    8,
+    24,
     8
    ],
-   "9puE_nYg_crq|oLT3_Q9p_3nn": [
-    48,
+   "9puE_nYg_crq|NvUF_SP1_1zo": [
+    9,
+    6,
+    16,
+    7
+   ],
+   "9puE_nYg_crq|G6DV_fKE_Viz": [
+    22,
+    8,
+    29,
+    8
+   ],
+   "9puE_nYg_crq|zdoY_6u5_Krt": [
+    136,
+    31,
+    189,
+    34
+   ],
+   "9puE_nYg_crq|xTCk_nT5_Zjm": [
+    20,
+    5,
     18,
-    41,
-    18
+    7
+   ],
+   "9puE_nYg_crq|oLT3_Q9p_3nn": [
+    52,
+    23,
+    44,
+    24
    ],
    "bH5L_uXD_ZAX|": [
-    164,
-    93,
-    299,
-    94
+    189,
+    60,
+    352,
+    65
    ],
    "bH5L_uXD_ZAX|DQZd_uYs_oKb": [
-    13,
-    19,
-    17,
-    19
+    21,
+    8,
+    22,
+    10
    ],
    "bH5L_uXD_ZAX|oDpK_oZ2_WYt": [
-    5,
-    3,
-    3,
-    3
+    9,
+    1,
+    4,
+    1
    ],
    "bH5L_uXD_ZAX|K8iD_VQv_2BA": [
-    1,
-    1,
-    1,
-    1
+    2,
+    0,
+    2,
+    0
    ],
    "bH5L_uXD_ZAX|zupA_8Nt_xcD": [
     0,
@@ -2801,21 +2801,21 @@
     0
    ],
    "bH5L_uXD_ZAX|wjee_qH2_yb6": [
-    9,
+    10,
     3,
-    25,
+    24,
     3
    ],
    "bH5L_uXD_ZAX|65Ms_7r1_RTG": [
-    8,
-    1,
+    9,
     0,
-    1
+    5,
+    0
    ],
    "bH5L_uXD_ZAX|MtbE_xWT_eMi": [
     1,
     0,
-    4,
+    5,
     0
    ],
    "bH5L_uXD_ZAX|9QUH_2bb_6Np": [
@@ -2831,52 +2831,52 @@
     0
    ],
    "bH5L_uXD_ZAX|9hXe_F4g_eTG": [
-    26,
-    9,
-    35,
-    9
+    22,
+    5,
+    33,
+    5
    ],
    "bH5L_uXD_ZAX|CaRE_1nn_cSU": [
-    3,
     0,
-    6,
-    0
+    1,
+    7,
+    1
    ],
    "bH5L_uXD_ZAX|CifL_Rzy_Mku": [
-    20,
-    15,
-    48,
-    16
+    36,
+    11,
+    58,
+    12
    ],
    "bH5L_uXD_ZAX|s93u_BEb_sx2": [
     0,
-    0,
+    1,
     2,
-    0
+    1
    ],
    "bH5L_uXD_ZAX|zBon_eET_fFU": [
-    35,
-    11,
-    45,
-    11
+    31,
+    6,
+    51,
+    6
    ],
    "bH5L_uXD_ZAX|EVVp_h6U_GSZ": [
-    2,
-    2,
     0,
+    2,
+    2,
     2
    ],
    "bH5L_uXD_ZAX|g5Tt_CAV_zBd": [
-    1,
-    1,
-    4,
-    1
+    0,
+    2,
+    3,
+    2
    ],
    "bH5L_uXD_ZAX|NvUF_SP1_1zo": [
-    5,
-    1,
+    2,
+    0,
     6,
-    1
+    0
    ],
    "bH5L_uXD_ZAX|G6DV_fKE_Viz": [
     1,
@@ -2885,1078 +2885,1078 @@
     0
    ],
    "bH5L_uXD_ZAX|zdoY_6u5_Krt": [
-    13,
-    18,
-    70,
-    18
+    25,
+    12,
+    83,
+    14
    ],
    "bH5L_uXD_ZAX|xTCk_nT5_Zjm": [
     3,
     1,
-    16,
+    23,
     1
    ],
    "bH5L_uXD_ZAX|oLT3_Q9p_3nn": [
-    18,
-    8,
-    12,
-    8
-   ],
-   "VuuL_7CH_adj|": [
-    496,
-    279,
-    768,
-    287
-   ],
-   "VuuL_7CH_adj|DQZd_uYs_oKb": [
-    6,
+    17,
     7,
-    8,
+    16,
     7
    ],
+   "VuuL_7CH_adj|": [
+    476,
+    309,
+    828,
+    386
+   ],
+   "VuuL_7CH_adj|DQZd_uYs_oKb": [
+    10,
+    7,
+    10,
+    9
+   ],
    "VuuL_7CH_adj|oDpK_oZ2_WYt": [
-    19,
-    8,
-    38,
-    8
+    23,
+    5,
+    39,
+    7
    ],
    "VuuL_7CH_adj|K8iD_VQv_2BA": [
-    3,
     6,
-    3,
-    6
+    7,
+    5,
+    7
    ],
    "VuuL_7CH_adj|zupA_8Nt_xcD": [
-    10,
-    4,
-    20,
+    9,
+    3,
+    17,
     5
    ],
    "VuuL_7CH_adj|wjee_qH2_yb6": [
-    16,
+    10,
+    4,
+    25,
+    8
+   ],
+   "VuuL_7CH_adj|65Ms_7r1_RTG": [
+    8,
+    2,
+    19,
+    4
+   ],
+   "VuuL_7CH_adj|MtbE_xWT_eMi": [
     9,
+    7,
     24,
     9
    ],
-   "VuuL_7CH_adj|65Ms_7r1_RTG": [
-    5,
-    10,
-    13,
-    10
-   ],
-   "VuuL_7CH_adj|MtbE_xWT_eMi": [
-    12,
-    5,
-    26,
-    5
-   ],
    "VuuL_7CH_adj|9QUH_2bb_6Np": [
-    8,
     7,
-    28,
-    8
+    16,
+    34,
+    19
    ],
    "VuuL_7CH_adj|tF3y_MF9_h5G": [
-    17,
-    8,
-    15,
-    8
+    14,
+    5,
+    13,
+    6
    ],
    "VuuL_7CH_adj|9hXe_F4g_eTG": [
-    11,
-    9,
-    22,
-    9
+    16,
+    8,
+    17,
+    10
    ],
    "VuuL_7CH_adj|CaRE_1nn_cSU": [
-    70,
-    33,
-    117,
-    34
+    68,
+    65,
+    139,
+    73
    ],
    "VuuL_7CH_adj|CifL_Rzy_Mku": [
-    104,
-    59,
-    149,
-    60
+    96,
+    64,
+    161,
+    86
    ],
    "VuuL_7CH_adj|s93u_BEb_sx2": [
-    14,
-    15,
-    27,
+    12,
+    11,
+    28,
     15
    ],
    "VuuL_7CH_adj|zBon_eET_fFU": [
-    27,
-    9,
-    37,
-    9
+    28,
+    11,
+    40,
+    13
    ],
    "VuuL_7CH_adj|EVVp_h6U_GSZ": [
-    28,
-    3,
-    26,
-    3
+    16,
+    14,
+    25,
+    16
    ],
    "VuuL_7CH_adj|g5Tt_CAV_zBd": [
-    12,
-    11,
-    32,
-    12
+    16,
+    4,
+    27,
+    5
    ],
    "VuuL_7CH_adj|NvUF_SP1_1zo": [
-    12,
-    9,
-    19,
-    9
-   ],
-   "VuuL_7CH_adj|G6DV_fKE_Viz": [
-    3,
-    8,
-    8,
-    8
-   ],
-   "VuuL_7CH_adj|zdoY_6u5_Krt": [
-    66,
-    30,
-    88,
-    30
-   ],
-   "VuuL_7CH_adj|xTCk_nT5_Zjm": [
-    12,
-    4,
-    16,
-    5
-   ],
-   "VuuL_7CH_adj|oLT3_Q9p_3nn": [
-    17,
     10,
-    25,
+    9,
+    16,
     10
    ],
-   "kJeN_wmw_9wX|": [
-    785,
-    291,
-    1133,
-    295
-   ],
-   "kJeN_wmw_9wX|DQZd_uYs_oKb": [
+   "VuuL_7CH_adj|G6DV_fKE_Viz": [
+    6,
     10,
-    7,
     9,
+    11
+   ],
+   "VuuL_7CH_adj|zdoY_6u5_Krt": [
+    60,
+    29,
+    94,
+    41
+   ],
+   "VuuL_7CH_adj|xTCk_nT5_Zjm": [
+    10,
+    4,
+    24,
     7
    ],
-   "kJeN_wmw_9wX|oDpK_oZ2_WYt": [
-    10,
-    5,
+   "VuuL_7CH_adj|oLT3_Q9p_3nn": [
+    18,
     13,
-    5
+    25,
+    15
+   ],
+   "kJeN_wmw_9wX|": [
+    855,
+    316,
+    1262,
+    351
+   ],
+   "kJeN_wmw_9wX|DQZd_uYs_oKb": [
+    14,
+    0,
+    15,
+    0
+   ],
+   "kJeN_wmw_9wX|oDpK_oZ2_WYt": [
+    14,
+    10,
+    13,
+    11
    ],
    "kJeN_wmw_9wX|K8iD_VQv_2BA": [
-    5,
-    3,
-    8,
-    3
+    6,
+    1,
+    6,
+    1
    ],
    "kJeN_wmw_9wX|zupA_8Nt_xcD": [
-    9,
-    5,
+    12,
+    1,
     16,
-    5
+    1
    ],
    "kJeN_wmw_9wX|wjee_qH2_yb6": [
-    13,
-    4,
-    11,
-    4
+    18,
+    0,
+    17,
+    0
    ],
    "kJeN_wmw_9wX|65Ms_7r1_RTG": [
-    7,
-    5,
-    8,
+    14,
+    4,
+    11,
     5
    ],
    "kJeN_wmw_9wX|MtbE_xWT_eMi": [
-    7,
+    8,
     6,
-    23,
+    27,
     6
    ],
    "kJeN_wmw_9wX|9QUH_2bb_6Np": [
-    9,
-    3,
-    15,
+    12,
+    2,
+    22,
     3
    ],
    "kJeN_wmw_9wX|tF3y_MF9_h5G": [
-    6,
-    6,
-    8,
-    6
+    10,
+    1,
+    9,
+    1
    ],
    "kJeN_wmw_9wX|9hXe_F4g_eTG": [
+    24,
     21,
-    11,
-    37,
-    11
+    41,
+    22
    ],
    "kJeN_wmw_9wX|CaRE_1nn_cSU": [
-    74,
-    35,
-    128,
-    36
+    94,
+    53,
+    145,
+    56
    ],
    "kJeN_wmw_9wX|CifL_Rzy_Mku": [
-    171,
-    68,
-    263,
-    70
+    197,
+    71,
+    270,
+    83
    ],
    "kJeN_wmw_9wX|s93u_BEb_sx2": [
-    21,
-    5,
-    25,
-    5
+    17,
+    6,
+    29,
+    7
    ],
    "kJeN_wmw_9wX|zBon_eET_fFU": [
-    140,
-    36,
-    155,
-    36
-   ],
-   "kJeN_wmw_9wX|EVVp_h6U_GSZ": [
-    9,
-    3,
-    21,
-    3
-   ],
-   "kJeN_wmw_9wX|g5Tt_CAV_zBd": [
-    43,
-    23,
-    68,
-    23
-   ],
-   "kJeN_wmw_9wX|NvUF_SP1_1zo": [
-    13,
-    2,
-    12,
-    2
-   ],
-   "kJeN_wmw_9wX|G6DV_fKE_Viz": [
-    19,
-    5,
-    22,
-    5
-   ],
-   "kJeN_wmw_9wX|zdoY_6u5_Krt": [
-    134,
-    32,
-    170,
+    132,
+    31,
+    177,
     32
    ],
-   "kJeN_wmw_9wX|xTCk_nT5_Zjm": [
+   "kJeN_wmw_9wX|EVVp_h6U_GSZ": [
+    12,
+    11,
+    24,
+    11
+   ],
+   "kJeN_wmw_9wX|g5Tt_CAV_zBd": [
+    48,
     22,
-    9,
-    23,
+    71,
+    24
+   ],
+   "kJeN_wmw_9wX|NvUF_SP1_1zo": [
+    6,
+    5,
+    16,
+    5
+   ],
+   "kJeN_wmw_9wX|G6DV_fKE_Viz": [
+    24,
+    8,
+    21,
+    12
+   ],
+   "kJeN_wmw_9wX|zdoY_6u5_Krt": [
+    111,
+    40,
+    184,
+    47
+   ],
+   "kJeN_wmw_9wX|xTCk_nT5_Zjm": [
+    21,
+    8,
+    28,
     9
    ],
    "kJeN_wmw_9wX|oLT3_Q9p_3nn": [
-    34,
-    14,
-    67,
-    14
+    47,
+    20,
+    87,
+    20
    ],
    "MVqp_eS8_kDZ|": [
-    8118,
-    3027,
-    11587,
-    3073
+    8606,
+    3003,
+    12580,
+    3326
    ],
    "MVqp_eS8_kDZ|DQZd_uYs_oKb": [
-    122,
-    36,
-    92,
-    39
+    113,
+    41,
+    107,
+    46
    ],
    "MVqp_eS8_kDZ|oDpK_oZ2_WYt": [
-    220,
-    81,
-    288,
+    218,
+    77,
+    300,
     83
    ],
    "MVqp_eS8_kDZ|K8iD_VQv_2BA": [
-    45,
-    27,
-    41,
-    27
+    58,
+    20,
+    49,
+    21
    ],
    "MVqp_eS8_kDZ|zupA_8Nt_xcD": [
-    217,
-    95,
-    317,
-    97
+    229,
+    71,
+    353,
+    81
    ],
    "MVqp_eS8_kDZ|wjee_qH2_yb6": [
-    315,
-    103,
-    413,
-    106
+    337,
+    87,
+    443,
+    102
    ],
    "MVqp_eS8_kDZ|65Ms_7r1_RTG": [
-    147,
+    167,
     44,
-    182,
-    44
+    187,
+    49
    ],
    "MVqp_eS8_kDZ|MtbE_xWT_eMi": [
-    301,
-    113,
-    457,
-    117
+    360,
+    128,
+    503,
+    139
    ],
    "MVqp_eS8_kDZ|9QUH_2bb_6Np": [
-    153,
-    55,
-    177,
-    58
+    165,
+    42,
+    175,
+    53
    ],
    "MVqp_eS8_kDZ|tF3y_MF9_h5G": [
-    193,
-    71,
-    258,
-    72
-   ],
-   "MVqp_eS8_kDZ|9hXe_F4g_eTG": [
-    289,
-    124,
-    523,
-    126
-   ],
-   "MVqp_eS8_kDZ|CaRE_1nn_cSU": [
-    1012,
-    360,
-    1513,
-    366
-   ],
-   "MVqp_eS8_kDZ|CifL_Rzy_Mku": [
-    1850,
-    666,
-    2674,
-    673
-   ],
-   "MVqp_eS8_kDZ|s93u_BEb_sx2": [
-    229,
-    87,
-    272,
-    87
-   ],
-   "MVqp_eS8_kDZ|zBon_eET_fFU": [
-    320,
-    130,
-    432,
-    131
-   ],
-   "MVqp_eS8_kDZ|EVVp_h6U_GSZ": [
-    187,
-    74,
-    292,
-    74
-   ],
-   "MVqp_eS8_kDZ|g5Tt_CAV_zBd": [
-    263,
-    95,
-    351,
-    96
-   ],
-   "MVqp_eS8_kDZ|NvUF_SP1_1zo": [
-    162,
-    62,
-    219,
-    63
-   ],
-   "MVqp_eS8_kDZ|G6DV_fKE_Viz": [
-    143,
-    57,
-    234,
-    59
-   ],
-   "MVqp_eS8_kDZ|zdoY_6u5_Krt": [
-    1389,
-    509,
-    1797,
-    517
-   ],
-   "MVqp_eS8_kDZ|xTCk_nT5_Zjm": [
-    207,
-    86,
-    302,
+    211,
+    77,
+    278,
     86
    ],
+   "MVqp_eS8_kDZ|9hXe_F4g_eTG": [
+    314,
+    130,
+    561,
+    163
+   ],
+   "MVqp_eS8_kDZ|CaRE_1nn_cSU": [
+    1119,
+    390,
+    1677,
+    428
+   ],
+   "MVqp_eS8_kDZ|CifL_Rzy_Mku": [
+    1881,
+    713,
+    2838,
+    776
+   ],
+   "MVqp_eS8_kDZ|s93u_BEb_sx2": [
+    212,
+    86,
+    315,
+    92
+   ],
+   "MVqp_eS8_kDZ|zBon_eET_fFU": [
+    326,
+    121,
+    469,
+    134
+   ],
+   "MVqp_eS8_kDZ|EVVp_h6U_GSZ": [
+    204,
+    51,
+    302,
+    58
+   ],
+   "MVqp_eS8_kDZ|g5Tt_CAV_zBd": [
+    254,
+    84,
+    380,
+    92
+   ],
+   "MVqp_eS8_kDZ|NvUF_SP1_1zo": [
+    178,
+    58,
+    240,
+    59
+   ],
+   "MVqp_eS8_kDZ|G6DV_fKE_Viz": [
+    148,
+    81,
+    260,
+    86
+   ],
+   "MVqp_eS8_kDZ|zdoY_6u5_Krt": [
+    1518,
+    461,
+    2041,
+    507
+   ],
+   "MVqp_eS8_kDZ|xTCk_nT5_Zjm": [
+    232,
+    70,
+    336,
+    75
+   ],
    "MVqp_eS8_kDZ|oLT3_Q9p_3nn": [
-    340,
-    161,
-    641,
-    161
+    345,
+    170,
+    650,
+    194
    ],
    "whao_Q6A_ScE|": [
-    3781,
-    1259,
-    4252,
-    1297
+    3620,
+    1106,
+    4266,
+    1302
    ],
    "whao_Q6A_ScE|DQZd_uYs_oKb": [
-    37,
-    8,
-    51,
-    8
+    21,
+    7,
+    47,
+    10
    ],
    "whao_Q6A_ScE|oDpK_oZ2_WYt": [
-    73,
-    32,
-    99,
-    32
+    57,
+    30,
+    100,
+    34
    ],
    "whao_Q6A_ScE|K8iD_VQv_2BA": [
-    10,
+    5,
     4,
-    14,
+    20,
     4
    ],
    "whao_Q6A_ScE|zupA_8Nt_xcD": [
-    31,
-    12,
-    74,
-    12
-   ],
-   "whao_Q6A_ScE|wjee_qH2_yb6": [
-    139,
-    39,
-    116,
-    42
-   ],
-   "whao_Q6A_ScE|65Ms_7r1_RTG": [
-    23,
-    20,
-    57,
-    21
-   ],
-   "whao_Q6A_ScE|MtbE_xWT_eMi": [
-    141,
-    48,
-    108,
-    49
-   ],
-   "whao_Q6A_ScE|9QUH_2bb_6Np": [
-    66,
-    20,
-    77,
-    21
-   ],
-   "whao_Q6A_ScE|tF3y_MF9_h5G": [
-    43,
-    17,
-    57,
-    17
-   ],
-   "whao_Q6A_ScE|9hXe_F4g_eTG": [
+    25,
+    10,
     79,
-    28,
-    166,
-    28
-   ],
-   "whao_Q6A_ScE|CaRE_1nn_cSU": [
-    425,
-    127,
-    476,
-    135
-   ],
-   "whao_Q6A_ScE|CifL_Rzy_Mku": [
-    1419,
-    448,
-    1376,
-    459
-   ],
-   "whao_Q6A_ScE|s93u_BEb_sx2": [
-    77,
-    37,
-    115,
-    37
-   ],
-   "whao_Q6A_ScE|zBon_eET_fFU": [
-    134,
-    41,
-    178,
-    42
-   ],
-   "whao_Q6A_ScE|EVVp_h6U_GSZ": [
-    75,
-    30,
-    67,
-    31
-   ],
-   "whao_Q6A_ScE|g5Tt_CAV_zBd": [
-    85,
-    32,
-    109,
-    32
-   ],
-   "whao_Q6A_ScE|NvUF_SP1_1zo": [
-    36,
-    11,
-    73,
-    11
-   ],
-   "whao_Q6A_ScE|G6DV_fKE_Viz": [
-    112,
-    31,
-    82,
-    31
-   ],
-   "whao_Q6A_ScE|zdoY_6u5_Krt": [
-    426,
-    158,
-    514,
-    164
-   ],
-   "whao_Q6A_ScE|xTCk_nT5_Zjm": [
-    64,
-    17,
-    103,
-    18
-   ],
-   "whao_Q6A_ScE|oLT3_Q9p_3nn": [
-    184,
-    55,
-    206,
-    57
-   ],
-   "E7hm_BLq_fqZ|": [
-    1181,
-    446,
-    1761,
-    475
-   ],
-   "E7hm_BLq_fqZ|DQZd_uYs_oKb": [
-    16,
-    9,
-    36,
-    9
-   ],
-   "E7hm_BLq_fqZ|oDpK_oZ2_WYt": [
-    36,
-    18,
-    57,
-    19
-   ],
-   "E7hm_BLq_fqZ|K8iD_VQv_2BA": [
-    5,
-    5,
-    18,
-    5
-   ],
-   "E7hm_BLq_fqZ|zupA_8Nt_xcD": [
-    33,
-    6,
-    58,
-    6
-   ],
-   "E7hm_BLq_fqZ|wjee_qH2_yb6": [
-    34,
-    14,
-    39,
     14
    ],
-   "E7hm_BLq_fqZ|65Ms_7r1_RTG": [
-    9,
-    1,
+   "whao_Q6A_ScE|wjee_qH2_yb6": [
+    114,
+    39,
+    106,
+    46
+   ],
+   "whao_Q6A_ScE|65Ms_7r1_RTG": [
+    25,
+    8,
+    62,
+    12
+   ],
+   "whao_Q6A_ScE|MtbE_xWT_eMi": [
+    156,
+    47,
+    106,
+    50
+   ],
+   "whao_Q6A_ScE|9QUH_2bb_6Np": [
+    58,
+    32,
+    76,
+    38
+   ],
+   "whao_Q6A_ScE|tF3y_MF9_h5G": [
+    49,
+    10,
+    63,
+    13
+   ],
+   "whao_Q6A_ScE|9hXe_F4g_eTG": [
+    68,
+    33,
+    155,
+    39
+   ],
+   "whao_Q6A_ScE|CaRE_1nn_cSU": [
+    384,
+    109,
+    471,
+    131
+   ],
+   "whao_Q6A_ScE|CifL_Rzy_Mku": [
+    1398,
+    364,
+    1348,
+    431
+   ],
+   "whao_Q6A_ScE|s93u_BEb_sx2": [
+    80,
+    29,
+    122,
+    38
+   ],
+   "whao_Q6A_ScE|zBon_eET_fFU": [
+    115,
+    36,
+    177,
+    45
+   ],
+   "whao_Q6A_ScE|EVVp_h6U_GSZ": [
+    69,
     23,
-    1
+    88,
+    25
+   ],
+   "whao_Q6A_ScE|g5Tt_CAV_zBd": [
+    75,
+    22,
+    108,
+    26
+   ],
+   "whao_Q6A_ScE|NvUF_SP1_1zo": [
+    34,
+    15,
+    71,
+    17
+   ],
+   "whao_Q6A_ScE|G6DV_fKE_Viz": [
+    90,
+    31,
+    86,
+    36
+   ],
+   "whao_Q6A_ScE|zdoY_6u5_Krt": [
+    418,
+    149,
+    549,
+    168
+   ],
+   "whao_Q6A_ScE|xTCk_nT5_Zjm": [
+    67,
+    16,
+    98,
+    20
+   ],
+   "whao_Q6A_ScE|oLT3_Q9p_3nn": [
+    198,
+    50,
+    205,
+    59
+   ],
+   "E7hm_BLq_fqZ|": [
+    1222,
+    439,
+    1714,
+    492
+   ],
+   "E7hm_BLq_fqZ|DQZd_uYs_oKb": [
+    24,
+    6,
+    34,
+    6
+   ],
+   "E7hm_BLq_fqZ|oDpK_oZ2_WYt": [
+    29,
+    17,
+    61,
+    18
+   ],
+   "E7hm_BLq_fqZ|K8iD_VQv_2BA": [
+    7,
+    0,
+    15,
+    0
+   ],
+   "E7hm_BLq_fqZ|zupA_8Nt_xcD": [
+    30,
+    9,
+    49,
+    9
+   ],
+   "E7hm_BLq_fqZ|wjee_qH2_yb6": [
+    38,
+    8,
+    34,
+    8
+   ],
+   "E7hm_BLq_fqZ|65Ms_7r1_RTG": [
+    5,
+    3,
+    19,
+    3
    ],
    "E7hm_BLq_fqZ|MtbE_xWT_eMi": [
     48,
-    23,
-    41,
-    24
+    17,
+    44,
+    17
    ],
    "E7hm_BLq_fqZ|9QUH_2bb_6Np": [
     29,
-    10,
-    31,
-    11
-   ],
-   "E7hm_BLq_fqZ|tF3y_MF9_h5G": [
-    18,
-    11,
-    26,
-    12
-   ],
-   "E7hm_BLq_fqZ|9hXe_F4g_eTG": [
-    73,
-    24,
-    93,
-    26
-   ],
-   "E7hm_BLq_fqZ|CaRE_1nn_cSU": [
-    95,
-    33,
-    156,
-    35
-   ],
-   "E7hm_BLq_fqZ|CifL_Rzy_Mku": [
-    319,
-    106,
-    444,
-    118
-   ],
-   "E7hm_BLq_fqZ|s93u_BEb_sx2": [
-    29,
     13,
-    70,
+    33,
     13
    ],
+   "E7hm_BLq_fqZ|tF3y_MF9_h5G": [
+    27,
+    7,
+    26,
+    8
+   ],
+   "E7hm_BLq_fqZ|9hXe_F4g_eTG": [
+    70,
+    28,
+    101,
+    31
+   ],
+   "E7hm_BLq_fqZ|CaRE_1nn_cSU": [
+    96,
+    36,
+    152,
+    39
+   ],
+   "E7hm_BLq_fqZ|CifL_Rzy_Mku": [
+    329,
+    117,
+    420,
+    143
+   ],
+   "E7hm_BLq_fqZ|s93u_BEb_sx2": [
+    33,
+    11,
+    77,
+    14
+   ],
    "E7hm_BLq_fqZ|zBon_eET_fFU": [
-    40,
+    45,
     18,
-    61,
+    52,
     19
    ],
    "E7hm_BLq_fqZ|EVVp_h6U_GSZ": [
-    30,
-    11,
-    30,
-    11
+    24,
+    9,
+    32,
+    9
    ],
    "E7hm_BLq_fqZ|g5Tt_CAV_zBd": [
-    37,
-    19,
-    61,
-    21
+    42,
+    12,
+    52,
+    13
    ],
    "E7hm_BLq_fqZ|NvUF_SP1_1zo": [
-    40,
-    9,
-    60,
-    9
+    36,
+    5,
+    47,
+    7
    ],
    "E7hm_BLq_fqZ|G6DV_fKE_Viz": [
     36,
-    10,
-    42,
-    10
+    14,
+    53,
+    15
    ],
    "E7hm_BLq_fqZ|zdoY_6u5_Krt": [
-    156,
-    71,
-    240,
-    75
+    172,
+    58,
+    224,
+    65
    ],
    "E7hm_BLq_fqZ|xTCk_nT5_Zjm": [
-    32,
-    11,
-    53,
-    11
-   ],
-   "E7hm_BLq_fqZ|oLT3_Q9p_3nn": [
-    54,
-    19,
-    80,
+    28,
+    20,
+    61,
     20
    ],
+   "E7hm_BLq_fqZ|oLT3_Q9p_3nn": [
+    63,
+    24,
+    78,
+    27
+   ],
    "ASGV_zcE_bWf|": [
-    5588,
-    2142,
-    6639,
-    2277
+    5606,
+    1887,
+    6748,
+    2211
    ],
    "ASGV_zcE_bWf|DQZd_uYs_oKb": [
     41,
-    21,
-    37,
-    21
+    13,
+    43,
+    16
    ],
    "ASGV_zcE_bWf|oDpK_oZ2_WYt": [
-    93,
-    31,
-    101,
-    34
+    83,
+    35,
+    110,
+    42
    ],
    "ASGV_zcE_bWf|K8iD_VQv_2BA": [
-    32,
+    25,
     8,
-    9,
-    9
+    10,
+    10
    ],
    "ASGV_zcE_bWf|zupA_8Nt_xcD": [
-    50,
-    19,
-    70,
-    21
-   ],
-   "ASGV_zcE_bWf|wjee_qH2_yb6": [
-    155,
-    56,
-    148,
-    57
-   ],
-   "ASGV_zcE_bWf|65Ms_7r1_RTG": [
-    32,
-    20,
-    34,
-    21
-   ],
-   "ASGV_zcE_bWf|MtbE_xWT_eMi": [
-    424,
-    120,
-    460,
-    130
-   ],
-   "ASGV_zcE_bWf|9QUH_2bb_6Np": [
-    82,
-    23,
-    78,
-    23
-   ],
-   "ASGV_zcE_bWf|tF3y_MF9_h5G": [
-    173,
-    59,
-    219,
-    63
-   ],
-   "ASGV_zcE_bWf|9hXe_F4g_eTG": [
-    154,
-    69,
-    228,
-    73
-   ],
-   "ASGV_zcE_bWf|CaRE_1nn_cSU": [
-    687,
-    279,
-    875,
-    297
-   ],
-   "ASGV_zcE_bWf|CifL_Rzy_Mku": [
-    1540,
-    620,
-    1880,
-    659
-   ],
-   "ASGV_zcE_bWf|s93u_BEb_sx2": [
-    141,
-    62,
-    148,
-    71
-   ],
-   "ASGV_zcE_bWf|zBon_eET_fFU": [
-    123,
-    58,
-    187,
-    64
-   ],
-   "ASGV_zcE_bWf|EVVp_h6U_GSZ": [
-    50,
-    23,
-    75,
-    23
-   ],
-   "ASGV_zcE_bWf|g5Tt_CAV_zBd": [
-    118,
-    45,
-    134,
-    47
-   ],
-   "ASGV_zcE_bWf|NvUF_SP1_1zo": [
-    64,
-    25,
-    72,
-    27
-   ],
-   "ASGV_zcE_bWf|G6DV_fKE_Viz": [
-    97,
-    30,
-    114,
+    55,
+    24,
+    79,
     31
    ],
-   "ASGV_zcE_bWf|zdoY_6u5_Krt": [
-    1016,
-    361,
-    1206,
-    381
+   "ASGV_zcE_bWf|wjee_qH2_yb6": [
+    154,
+    48,
+    145,
+    53
    ],
-   "ASGV_zcE_bWf|xTCk_nT5_Zjm": [
-    188,
+   "ASGV_zcE_bWf|65Ms_7r1_RTG": [
+    38,
+    14,
+    43,
+    15
+   ],
+   "ASGV_zcE_bWf|MtbE_xWT_eMi": [
+    390,
+    130,
+    446,
+    142
+   ],
+   "ASGV_zcE_bWf|9QUH_2bb_6Np": [
+    98,
+    13,
+    84,
+    18
+   ],
+   "ASGV_zcE_bWf|tF3y_MF9_h5G": [
+    165,
     55,
-    171,
+    205,
     60
    ],
-   "ASGV_zcE_bWf|oLT3_Q9p_3nn": [
-    235,
+   "ASGV_zcE_bWf|9hXe_F4g_eTG": [
+    146,
+    42,
+    206,
+    51
+   ],
+   "ASGV_zcE_bWf|CaRE_1nn_cSU": [
+    728,
+    214,
+    854,
+    254
+   ],
+   "ASGV_zcE_bWf|CifL_Rzy_Mku": [
+    1654,
+    550,
+    1912,
+    648
+   ],
+   "ASGV_zcE_bWf|s93u_BEb_sx2": [
+    138,
+    53,
+    181,
+    69
+   ],
+   "ASGV_zcE_bWf|zBon_eET_fFU": [
+    119,
+    37,
+    192,
+    49
+   ],
+   "ASGV_zcE_bWf|EVVp_h6U_GSZ": [
+    53,
+    22,
+    94,
+    29
+   ],
+   "ASGV_zcE_bWf|g5Tt_CAV_zBd": [
     103,
-    221,
-    108
+    33,
+    124,
+    38
+   ],
+   "ASGV_zcE_bWf|NvUF_SP1_1zo": [
+    66,
+    24,
+    87,
+    28
+   ],
+   "ASGV_zcE_bWf|G6DV_fKE_Viz": [
+    86,
+    33,
+    137,
+    38
+   ],
+   "ASGV_zcE_bWf|zdoY_6u5_Krt": [
+    952,
+    303,
+    1202,
+    349
+   ],
+   "ASGV_zcE_bWf|xTCk_nT5_Zjm": [
+    168,
+    78,
+    176,
+    87
+   ],
+   "ASGV_zcE_bWf|oLT3_Q9p_3nn": [
+    228,
+    110,
+    243,
+    122
    ],
    "GazW_2TU_kJw|": [
-    8766,
-    3699,
-    12266,
-    3786
+    8547,
+    3324,
+    12779,
+    3664
    ],
    "GazW_2TU_kJw|DQZd_uYs_oKb": [
-    114,
-    68,
-    163,
-    71
+    126,
+    64,
+    161,
+    67
    ],
    "GazW_2TU_kJw|oDpK_oZ2_WYt": [
-    298,
-    127,
-    393,
-    131
+    318,
+    100,
+    437,
+    111
    ],
    "GazW_2TU_kJw|K8iD_VQv_2BA": [
-    108,
-    38,
-    135,
-    39
+    104,
+    37,
+    138,
+    41
    ],
    "GazW_2TU_kJw|zupA_8Nt_xcD": [
-    190,
-    115,
-    241,
-    116
+    195,
+    83,
+    239,
+    91
    ],
    "GazW_2TU_kJw|wjee_qH2_yb6": [
-    253,
-    86,
-    290,
-    88
+    255,
+    92,
+    315,
+    108
    ],
    "GazW_2TU_kJw|65Ms_7r1_RTG": [
-    117,
-    48,
-    151,
-    48
+    115,
+    63,
+    149,
+    69
    ],
    "GazW_2TU_kJw|MtbE_xWT_eMi": [
-    321,
-    177,
-    426,
-    180
+    343,
+    157,
+    470,
+    175
    ],
    "GazW_2TU_kJw|9QUH_2bb_6Np": [
-    167,
-    83,
-    246,
-    85
+    171,
+    69,
+    257,
+    80
    ],
    "GazW_2TU_kJw|tF3y_MF9_h5G": [
-    143,
-    75,
-    225,
-    76
+    136,
+    65,
+    223,
+    70
    ],
    "GazW_2TU_kJw|9hXe_F4g_eTG": [
-    280,
-    103,
-    432,
-    107
+    286,
+    100,
+    451,
+    132
    ],
    "GazW_2TU_kJw|CaRE_1nn_cSU": [
-    1091,
-    419,
-    1475,
-    429
+    1017,
+    394,
+    1533,
+    432
    ],
    "GazW_2TU_kJw|CifL_Rzy_Mku": [
-    1969,
-    776,
-    2830,
-    800
+    1835,
+    710,
+    2931,
+    763
    ],
    "GazW_2TU_kJw|s93u_BEb_sx2": [
-    221,
-    100,
-    300,
-    102
+    201,
+    77,
+    334,
+    81
    ],
    "GazW_2TU_kJw|zBon_eET_fFU": [
-    319,
-    163,
-    486,
-    166
+    298,
+    145,
+    489,
+    159
    ],
    "GazW_2TU_kJw|EVVp_h6U_GSZ": [
-    200,
-    98,
-    305,
+    183,
+    95,
+    323,
     99
    ],
    "GazW_2TU_kJw|g5Tt_CAV_zBd": [
-    306,
-    118,
-    370,
-    124
+    311,
+    91,
+    360,
+    110
    ],
    "GazW_2TU_kJw|NvUF_SP1_1zo": [
-    212,
-    91,
-    309,
+    205,
+    81,
+    335,
     93
    ],
    "GazW_2TU_kJw|G6DV_fKE_Viz": [
-    220,
-    82,
-    264,
-    83
+    194,
+    87,
+    258,
+    92
    ],
    "GazW_2TU_kJw|zdoY_6u5_Krt": [
-    1505,
-    645,
-    2207,
-    657
+    1516,
+    586,
+    2346,
+    642
    ],
    "GazW_2TU_kJw|xTCk_nT5_Zjm": [
-    302,
-    120,
-    426,
-    121
+    284,
+    108,
+    410,
+    115
    ],
    "GazW_2TU_kJw|oLT3_Q9p_3nn": [
-    400,
-    187,
-    532,
-    190
+    411,
+    143,
+    551,
+    159
    ],
    "6Hq3_tKo_V57|": [
-    4881,
-    2517,
-    6676,
-    2663
+    5586,
+    2316,
+    7024,
+    2635
    ],
    "6Hq3_tKo_V57|DQZd_uYs_oKb": [
-    118,
-    44,
-    125,
-    46
+    127,
+    47,
+    142,
+    60
    ],
    "6Hq3_tKo_V57|oDpK_oZ2_WYt": [
-    149,
-    108,
-    220,
-    124
+    162,
+    109,
+    230,
+    128
    ],
    "6Hq3_tKo_V57|K8iD_VQv_2BA": [
-    3,
-    3,
-    25,
-    3
+    5,
+    2,
+    23,
+    2
    ],
    "6Hq3_tKo_V57|zupA_8Nt_xcD": [
-    61,
-    35,
-    105,
-    38
+    70,
+    31,
+    90,
+    34
    ],
    "6Hq3_tKo_V57|wjee_qH2_yb6": [
-    94,
-    43,
+    117,
+    24,
     88,
-    44
+    32
    ],
    "6Hq3_tKo_V57|65Ms_7r1_RTG": [
-    29,
-    10,
-    58,
-    10
+    25,
+    12,
+    64,
+    12
    ],
    "6Hq3_tKo_V57|MtbE_xWT_eMi": [
-    192,
-    100,
-    259,
-    102
+    225,
+    98,
+    311,
+    110
    ],
    "6Hq3_tKo_V57|9QUH_2bb_6Np": [
-    102,
-    45,
-    103,
-    49
+    106,
+    35,
+    117,
+    42
    ],
    "6Hq3_tKo_V57|tF3y_MF9_h5G": [
-    107,
-    51,
-    133,
-    51
+    128,
+    38,
+    158,
+    40
    ],
    "6Hq3_tKo_V57|9hXe_F4g_eTG": [
-    142,
-    88,
-    205,
-    95
+    192,
+    65,
+    212,
+    75
    ],
    "6Hq3_tKo_V57|CaRE_1nn_cSU": [
-    464,
-    209,
-    648,
-    218
+    518,
+    228,
+    667,
+    258
    ],
    "6Hq3_tKo_V57|CifL_Rzy_Mku": [
-    915,
-    512,
-    1258,
-    551
+    1101,
+    467,
+    1280,
+    540
    ],
    "6Hq3_tKo_V57|s93u_BEb_sx2": [
-    99,
+    91,
     39,
-    122,
-    41
+    116,
+    43
    ],
    "6Hq3_tKo_V57|zBon_eET_fFU": [
-    167,
-    81,
-    280,
-    82
+    185,
+    59,
+    308,
+    68
    ],
    "6Hq3_tKo_V57|EVVp_h6U_GSZ": [
-    110,
-    77,
-    138,
-    80
+    133,
+    54,
+    140,
+    61
    ],
    "6Hq3_tKo_V57|g5Tt_CAV_zBd": [
-    87,
-    74,
-    175,
-    78
+    111,
+    69,
+    160,
+    81
    ],
    "6Hq3_tKo_V57|NvUF_SP1_1zo": [
-    102,
-    67,
-    172,
-    70
+    118,
+    63,
+    180,
+    69
    ],
    "6Hq3_tKo_V57|G6DV_fKE_Viz": [
-    270,
+    301,
     138,
-    360,
-    146
+    378,
+    152
    ],
    "6Hq3_tKo_V57|zdoY_6u5_Krt": [
-    819,
-    379,
-    919,
-    408
+    911,
+    339,
+    973,
+    396
    ],
    "6Hq3_tKo_V57|xTCk_nT5_Zjm": [
-    216,
-    131,
-    283,
-    134
+    249,
+    110,
+    306,
+    117
    ],
    "6Hq3_tKo_V57|oLT3_Q9p_3nn": [
-    574,
-    278,
-    790,
-    286
+    651,
+    308,
+    882,
+    334
    ]
   }
  }
