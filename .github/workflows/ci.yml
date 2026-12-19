@@ -52,8 +52,6 @@ jobs:
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    env:
-      JF_SHOTS: ${{ runner.temp }}/screenshots
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -69,7 +67,9 @@ jobs:
           pip install -r tests/requirements.txt
           python3 -m playwright install --with-deps chromium
           sudo apt-get update -q && sudo apt-get install -y --no-install-recommends qpdf
-          mkdir -p "$JF_SHOTS"
+          # The runner context isn't allowed in job-level env, so the screenshot folder is set here
+          echo "JF_SHOTS=$RUNNER_TEMP/screenshots" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/screenshots"
       - name: Build
         run: python3 build.py
       - name: Search, tracking and UI
