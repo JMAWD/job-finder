@@ -62,6 +62,12 @@ NURSE = [ad('301', 'Sjuksköterska, akuten', 'Sahlgrenska Vård AB', '5560000021
          ad('306', 'Sjuksköterska, Västerås', 'Kontorshotell Vård AB', '5560000026', GBG, 'Location: Västerås, Sweden. On-site: 100% (No remote).', field='Hälso- och sjukvård'),
          # The other way round: an address in Stockholm, and the text says the job is in Mölndal
          ad('307', 'Sjuksköterska, mottagning', 'Huvudkontoret Vård AB', '5560000027', STO, 'Arbetsort: Mölndal. Vi söker en sjuksköterska.', field='Hälso- och sjukvård')]
+# Audit item JF-003: one ad carries addresses no link may use. Harmless here (void(0)); the page must still not link them
+NURSE[0]['employer']['url'] = 'javascript:void(0)'
+NURSE[0]['webpage_url'] = 'data:text/html,hello'
+NURSE[0]['application_details'] = {'url': ' JaVaScRiPt:void(0)', 'email': 'jobb@sahlgrenska.example?cc=someone@else.example'}
+SAFE_HREFS = """() => [...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href'))
+  .filter(h => !/^(https?:|mailto:|tel:|#|blob:)/i.test(h.trim()))"""
 NURSE_LINKS = [{"id": "l9", "headline": "Sjuksköterska", "brief": "Stockholm.", "occupation_group": {"concept_id": "g_rn", "label": "x"}, "occupation_field": {"concept_id": "h", "label": "Hälso- och sjukvård"},
                 "employer": {"name": "Huvudstadens Vård AB"}, "workplace_addresses": [{"municipality": "Stockholm", "municipality_concept_id": "mSTO", "region_concept_id": "rST", "country": "Sverige"}],
                 "publication_date": day(-1) + "T00:00:00", "source_links": [{"label": "ledigajobb.se", "url": "https://ledigajobb.se/l9"}]}]
@@ -288,6 +294,11 @@ async def place_checks(browser, errors):
     names = sorted(x.split('\n')[0] for x in await pg.locator('article.co h2').all_inner_texts())
     check('ads whose address is far away are left out, a nearby one without coordinates kept', names == ['Huvudkontoret Vård', 'Linnéstadens Vård', 'Mölndal Hemvård', 'Sahlgrenska Vård'], names)
     check('an ad whose text puts it in Västerås is left out, though its address is in Göteborg', 'Kontorshotell' not in await pg.locator('#list').inner_text())
+    sv = pg.locator('article.co', has_text='Sahlgrenska Vård'); await sv.locator('button.exp').click(); await pg.wait_for_timeout(200)
+    check('no link anywhere uses a scheme other than http, https, mailto or tel', await pg.evaluate(SAFE_HREFS) == [], await pg.evaluate(SAFE_HREFS))
+    hrefs = await sv.evaluate("c => [...c.querySelectorAll('a[href]')].map(a => a.getAttribute('href'))")
+    check('an ad with an unusable address links to Platsbanken instead', 'https://arbetsformedlingen.se/platsbanken/annonser/301' in hrefs, hrefs)
+    check('an unusable apply address or email gives no apply button, and no employer site link', not any('void' in h or 'sahlgrenska.example' in h for h in hrefs) and 'How to apply' not in await sv.inner_text(), hrefs)
     hk = pg.locator('article.co', has_text='Huvudkontoret Vård'); await hk.locator('button.exp').click(); await pg.wait_for_timeout(200)
     check('the place from the text is shown, with the address it gave', 'Mölndal (address given: Stockholm)' in await hk.inner_text(), await hk.inner_text())
     check('no Stockholm from the other job sites either', not any('rST' in u for u in CALLS) and 'Huvudstadens' not in await pg.locator('#list').inner_text(), CALLS)
@@ -463,6 +474,12 @@ async def main():
         async with pg.expect_download() as dl: await ax.locator('button[data-ax=csv]').click()
         csv = pathlib.Path(await (await dl.value).path()).read_text(encoding='utf-8-sig')
         check('the CSV too', csv.splitlines()[0].startswith('Date applied,Employer,Role') and 'Gammal AB' in csv)
+        cases = ['https://acme.example', 'http://acme.example/jobb?id=1', 'javascript:void(0)', ' JAVASCRIPT:void(0)', 'data:text/html,x', 'vbscript:x',
+                 'https://acme.example/a b', 'https://acme.example/\u0000x', '//acme.example', '/relative', 'https:', '', None, 42]
+        got = await pg.evaluate('cs => cs.map(webUrl)', cases)
+        check('webUrl keeps http and https addresses exactly and turns everything else into ""', got == ['https://acme.example', 'http://acme.example/jobb?id=1'] + [''] * 12, list(zip(cases, got)))
+        got = await pg.evaluate('cs => cs.map(linkHref)', ['mailto:jobb@acme.example', 'MAILTO:jobb@acme.example', 'mailto:jobb@acme.example?cc=x@y.example', 'mailto:not-an-address', 'https://acme.example'])
+        check('linkHref allows one well-formed mailto address too', got == ['mailto:jobb@acme.example', 'mailto:jobb@acme.example', '', '', 'https://acme.example'], got)
         # Audit item JF-004: a cell a spreadsheet would read as a formula is written so it opens as plain text. In the CSV
         # it starts with an apostrophe (OWASP's advice); the Excel file keeps the exact text, because its cells are text
         import csv as csvmod
@@ -579,6 +596,7 @@ async def main():
         await pg.fill('#kw-input', ''); await pg.dispatch_event('#kw-input', 'input')
         check('the hint goes away when the box is cleared', await pg.locator('#kw-hint').inner_text() == '')
 
+        check('after everything above, no link uses a scheme other than http, https, mailto or tel', await pg.evaluate(SAFE_HREFS) == [], await pg.evaluate(SAFE_HREFS))
         await place_checks(browser, errors)
         await beta_checks(browser, errors)
         check('no script errors', not errors, errors)

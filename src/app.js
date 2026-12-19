@@ -572,6 +572,21 @@ const telHref = p => "tel:" + (p || "").replace(/[^\d+]/g, "");
 const inboxName = e => { const l = (e || "").split("@")[0].replace(/[._-]+/g, " ").trim(); return l ? l[0].toUpperCase() + l.slice(1) : "Inbox"; };
 const siteLabel = l => { try { const h = new URL(l.url).host.replace(/^www\./, ""); return SITE_NAMES[h] || h; } catch { return l.label || ""; } };
 const adUrl = id => `https://arbetsformedlingen.se/platsbanken/annonser/${id}`;
+// Links from outside (JobTech, the event calendars, a restored backup) go into href attributes, where escaping alone
+// doesn't stop a javascript: or data: address. webUrl keeps an absolute http or https address exactly as written and
+// turns anything else into "". linkHref also allows mailto: with one well-formed address, as the apply fields use.
+const EMAIL_OK = /^[^\s@<>"'()\\,;:?&=#/%]+@[^\s@<>"'()\\,;:?&=#/%]+\.[^\s@<>"'()\\,;:?&=#/%]+$/;
+function webUrl(u) {
+  const s = typeof u === "string" ? u.trim() : "";
+  if (!s || /[\u0000-\u001f\u007f\s]/.test(s)) return "";
+  try { const x = new URL(s); return (x.protocol === "https:" || x.protocol === "http:") && x.host ? s : ""; } catch { return ""; }
+}
+const emailOk = e => typeof e === "string" && EMAIL_OK.test(e.trim()) ? e.trim() : "";
+function linkHref(u) {
+  const s = typeof u === "string" ? u.trim() : "";
+  if (/^mailto:/i.test(s)) { const e = emailOk(s.slice(7)); return e ? "mailto:" + e : ""; }
+  return webUrl(s);
+}
 const durLabel = d => (DUR[d] || [d, d])[L()];
 const hoursLabel = h => HOURS[h] ? t(HOURS[h]) : h;
 const kindLabel = k => t("k." + k);
@@ -947,7 +962,7 @@ function adContacts(h, agency) {
   const out = [];
   for (const x of arr(h.application_contacts)) {
     if (!x || UNION.test(`${x.description || ""} ${x.contact_type || ""} ${x.name || ""}`)) continue;
-    const n = (x.name || "").trim(), e = (x.email || "").trim(), p = (x.telephone || "").trim(), ti = (x.contact_type || x.description || "").trim();
+    const n = (x.name || "").trim(), e = emailOk(x.email), p = (x.telephone || "").trim(), ti = (x.contact_type || x.description || "").trim();
     if (!n && !e && !p) continue;
     const generic = e && GENERIC_MAIL.test(e.split("@")[0]);
     out.push({ n: n || (generic ? inboxName(e) : e), t: ti, kind: agency ? "recruiter" : (generic && !n ? "inbox" : classify(ti)), e, p });
@@ -982,10 +997,10 @@ function adLang(text) {
 function fromPB(h) {
   const wa = h.workplace_address || {}, emp = h.employer || {}, desc = (h.description?.text || "").replace(/\s+/g, " ").trim();
   const agency = STAFFING.test(emp.name || "");
-  return placeFromText({ id: String(h.id), src: "pb", title: cleanTitle(h.headline), employer: emp.name || "", workplace: emp.workplace || "", org: emp.organization_number || "", site: emp.url || "", logo: h.logo_url || "",
+  return placeFromText({ id: String(h.id), src: "pb", title: cleanTitle(h.headline), employer: emp.name || "", workplace: emp.workplace || "", org: emp.organization_number || "", site: webUrl(emp.url), logo: h.logo_url || "",
     muni: wa.municipality || "", muniId: wa.municipality_concept_id || "", region: wa.region || "", regionId: wa.region_concept_id || "",
-    pub: (h.publication_date || "").slice(0, 10), deadline: (h.application_deadline || "").slice(0, 10), url: h.webpage_url || adUrl(h.id),
-    apply: h.application_details?.url || "", applyEmail: h.application_details?.email || "",
+    pub: (h.publication_date || "").slice(0, 10), deadline: (h.application_deadline || "").slice(0, 10), url: webUrl(h.webpage_url) || adUrl(h.id),
+    apply: webUrl(h.application_details?.url), applyEmail: emailOk(h.application_details?.email),
     occ: h.occupation?.label || "", group: h.occupation_group?.label || "", groupId: h.occupation_group?.concept_id || "", field: h.occupation_field?.label || "", fieldId: h.occupation_field?.concept_id || "",
     duration: h.duration?.label || "", hours: h.working_hours_type?.label || "", vacancies: h.number_of_vacancies || 1, exp: h.experience_required,
     agency, client: !agency && CLIENT_TEXT.test(desc), contacts: adContacts(h, agency), snippet: desc.slice(0, 500), _desc: desc, adLang: adLang(`${h.headline} ${desc}`), _text: fold(`${h.headline} ${desc} ${emp.name || ""}`),
@@ -995,7 +1010,7 @@ function fromLinks(h) {
   const wa = (h.workplace_addresses || [])[0] || {}, link = (h.source_links || [])[0] || {}, emp = h.employer?.name || "", brief = (h.brief || "").replace(/\s+/g, " ").trim();
   return { id: "L:" + h.id, src: "links", title: cleanTitle(h.headline), employer: emp, workplace: "", org: "", site: "", logo: "",
     muni: wa.municipality || "", muniId: wa.municipality_concept_id || "", region: wa.region || "", regionId: wa.region_concept_id || "",
-    pub: (h.publication_date || "").slice(0, 10), deadline: "", url: link.url || "", source: siteLabel(link), apply: "", applyEmail: "",
+    pub: (h.publication_date || "").slice(0, 10), deadline: "", url: webUrl(link.url), source: siteLabel(link), apply: "", applyEmail: "",
     occ: "", group: h.occupation_group?.label || "", groupId: h.occupation_group?.concept_id || "", field: h.occupation_field?.label || "", fieldId: h.occupation_field?.concept_id || "",
     duration: "", hours: "", vacancies: 1, exp: null, agency: STAFFING.test(emp), client: CLIENT_TEXT.test(brief), contacts: [], snippet: brief.slice(0, 500), _desc: brief, _text: fold(`${h.headline} ${brief} ${emp}`) };
 }
@@ -1366,7 +1381,7 @@ function sideHtml(c) {
   const h = c.org && hist.get(c.org);
   const facts = [];
   if (c.org) facts.push(`<div>${esc(t("orgnr"))} <span class="mono">${esc(fmtOrg(c.org))}</span></div>`);
-  if (c.site) facts.push(`<div><a href="${esc(c.site)}" target="_blank" rel="noopener">${esc(c.site.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</a></div>`);
+  if (webUrl(c.site)) facts.push(`<div><a href="${esc(webUrl(c.site))}" target="_blank" rel="noopener">${esc(c.site.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</a></div>`);
   if (c.org) facts.push(`<div>${histLoading.has(c.org) ? esc(t("hist.loading")) : h && !h.failed ? t("hist.total", { n: +h.total || 0 }) : h && h.failed ? `${esc(t("hist.failed"))} <button class="linkbtn" type="button" data-act="hist-retry">${esc(t("hist.retry"))}</button>` : esc(t("hist.later"))}</div>`);
   if (c.agency) facts.push(`<div>${esc(t("agency.fact"))}</div>`);
   return `<aside class="side">
@@ -1433,11 +1448,11 @@ function roleHtml(c, a) {
   const n = similarCount(a);
   const histLine = a.src === "links" || n === null ? "" : `<div class="hist">${esc(n > 0 ? tn(n, "hist.n1", "hist.nN") : t("hist.first"))}</div>`;
   const app = apps[a.id] || {};
-  const applyHref = a.apply || (a.applyEmail ? `mailto:${a.applyEmail}` : "");
+  const applyHref = linkHref(a.apply || (a.applyEmail ? `mailto:${a.applyEmail}` : ""));
   const contacts = (a.contacts || []).filter(p => p.kind !== "inbox");
   const ln = links[c.key] || {};
   return `<article class="role" data-ad="${esc(a.id)}">
-    <div class="role-head"><a class="role-title" href="${esc(a.url || adUrl(a.id))}" target="_blank" rel="noopener">${esc(a.title)}<span class="ext" aria-hidden="true">↗</span></a></div>
+    <div class="role-head"><a class="role-title" href="${esc(webUrl(a.url) || adUrl(a.id))}" target="_blank" rel="noopener">${esc(a.title)}<span class="ext" aria-hidden="true">↗</span></a></div>
     <div class="role-meta">${metaHtml(a)}</div>
     ${matches.length ? `<div class="matches">${esc(t("matches"))} ${matches.join("")}</div>` : ""}
     ${a.snippet ? `<p class="snippet">${highlight(snippetFor(a, ts), a.terms)}</p>` : ""}
@@ -1446,7 +1461,7 @@ function roleHtml(c, a) {
     <div class="track">
       <div class="row">${statusSelect(a.id, app.status || "")}
         ${applyHref ? `<a class="btn ghost sm" href="${esc(applyHref)}" target="_blank" rel="noopener">${esc(t("howapply"))}</a>` : ""}
-        <a class="btn ghost sm" href="${esc(a.url || adUrl(a.id))}" target="_blank" rel="noopener">${esc(t("readad"))}</a>${translateBtn(a.id)}${tailorBtn(a.id)}</div>
+        <a class="btn ghost sm" href="${esc(webUrl(a.url) || adUrl(a.id))}" target="_blank" rel="noopener">${esc(t("readad"))}</a>${translateBtn(a.id)}${tailorBtn(a.id)}</div>
       ${app.status || app.note ? noteHtml(a.id, a.title, app.note) : ""}${app.status ? nextHtml(a.id, app.status, app.snap || snapOf(a)) : ""}
       ${bkPromptHtml(a.id)}
     </div>
@@ -1682,10 +1697,10 @@ function renderApps() {
     return `<div class="app-group"><h3>${esc(t(s))} · ${list.length}</h3><div class="app-list">${list.map(([id, x]) => {
       const sn = x.snap || {}, live = results?.ads.some(a => a.id === id);
       return `<div class="app" data-ad="${esc(id)}">
-        <div class="role-head"><a class="role-title" href="${esc(sn.url || adUrl(id))}" target="_blank" rel="noopener">${esc(sn.title || t("role"))}<span class="ext" aria-hidden="true">↗</span></a></div>
+        <div class="role-head"><a class="role-title" href="${esc(webUrl(sn.url) || adUrl(id))}" target="_blank" rel="noopener">${esc(sn.title || t("role"))}<span class="ext" aria-hidden="true">↗</span></a></div>
         <div class="role-meta"><b>${esc(sn.company || "")}</b>${sn.muni ? `<span>${esc(sn.muni)}</span>` : ""}${sn.deadline ? deadlineHtml(sn.deadline, ["Rejected", "Not interested"].includes(s)) : ""}${x.appliedAt && SENT.has(s) ? `<span>${esc(t("app.applied", { date: fmtDate(localDay(new Date(x.appliedAt))) }))}</span>` : ""}${x.followedUp && SENT.has(s) ? `<span>${esc(t("app.followed", { date: fmtDate(x.followedUp) }))}</span>` : ""}<span>${esc(t("updated", { date: fmtDate(localDay(new Date(x.updatedAt || Date.now()))) }))}</span>${live ? "" : `<span>${esc(t("notlive"))}</span>`}</div>
         ${(sn.contacts || []).length ? `<div class="role-contact">${esc(t("contact"))} ${sn.contacts.map(p => `<b>${esc(p.n)}</b>${p.e ? ` <a href="mailto:${esc(p.e)}">${esc(p.e)}</a>` : ""}`).join("; ")}</div>` : ""}
-        <div class="track"><div class="row">${statusSelect(id, s)}${sn.apply ? `<a class="btn ghost sm" href="${esc(sn.apply)}" target="_blank" rel="noopener">${esc(t("howapply"))}</a>` : ""}${tailorBtn(id)}</div>
+        <div class="track"><div class="row">${statusSelect(id, s)}${linkHref(sn.apply) ? `<a class="btn ghost sm" href="${esc(linkHref(sn.apply))}" target="_blank" rel="noopener">${esc(t("howapply"))}</a>` : ""}${tailorBtn(id)}</div>
           ${noteHtml(id, sn.title || t("role"), x.note)}${nextHtml(id, s, sn)}${bkPromptHtml(id)}</div>
       </div>`; }).join("")}</div></div>`;
   }).join("") : `<div class="empty"><strong>${esc(t("apps.empty.title"))}</strong>${esc(t("apps.empty.text"))}</div>`;
@@ -2019,7 +2034,7 @@ function welcomeHtml() {
       const meta = [sn.company, t("wb.ago", { n: f.days }), f.closed && t("wb.closed", { date: fmtDate(f.closed) })].filter(Boolean).join(" · ");
       const reach = who?.e ? `<a class="btn ghost sm" href="mailto:${esc(who.e)}?subject=${esc(encodeURIComponent(t("wb.subject", { role: sn.title || "" })))}">${esc(t("wb.mail", { name: who.n }))}</a>`
         : who?.p ? `<a class="btn ghost sm" href="${esc(telHref(who.p))}">${esc(t("wb.call", { name: who.n }))}</a>` : "";
-      return `<li data-ad="${esc(f.id)}"><div class="wb-role"><a href="${esc(sn.url || adUrl(f.id))}" target="_blank" rel="noopener">${esc(sn.title || t("role"))}</a><span>${esc(meta)}</span></div>
+      return `<li data-ad="${esc(f.id)}"><div class="wb-role"><a href="${esc(webUrl(sn.url) || adUrl(f.id))}" target="_blank" rel="noopener">${esc(sn.title || t("role"))}</a><span>${esc(meta)}</span></div>
         ${done ? `<p class="wb-ok" role="status" tabindex="-1">${esc(t(done === "noted" ? "wb.noted" : "wb.snoozed"))}</p>`
           : `<div class="row">${reach}<button class="btn sm" type="button" data-wb="done" data-ad="${esc(f.id)}">${esc(t("wb.done"))}</button><button class="btn ghost sm" type="button" data-wb="later" data-ad="${esc(f.id)}">${esc(t("wb.later"))}</button></div>`}</li>`;
     }).join("")}</ul>${items.length > shown.length ? `<button class="linkbtn" type="button" data-wb="apps">${esc(t("wb.moreapps", { n: items.length - shown.length }))}</button>` : ""}</div>`);
