@@ -546,6 +546,9 @@ async def main():
             # Closing returns focus, and everything is still there next time
             await pg.keyboard.press('Escape')
             check('Escape closes the panel', not await dlg.evaluate('d => d.open'))
+            # The dialog's close event, which moves the focus, runs as its own task after Escape, so give it a moment
+            try: await pg.wait_for_function("() => document.activeElement?.dataset?.tailor === '101'", timeout=3000)
+            except Exception: pass
             check('focus back on the button', await pg.evaluate("document.activeElement.dataset.tailor") == '101')
             check('button shows that texts exist', await btn.locator('.tl-dot').count() == 1)
             await btn.click(); await pg.wait_for_selector('#tailor .tl-out')

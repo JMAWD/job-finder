@@ -197,6 +197,9 @@ async def main():
               and 'Arbetsgivarna anställer fortfarande' in txt and 'räknar med' not in txt, txt)
         await pg.keyboard.press('Escape')
         check('Escape closes it', not await dlg.is_visible())
+        # The dialog's close event, which moves the focus, runs as its own task after Escape, so give it a moment
+        try: await pg.wait_for_function("() => document.activeElement?.dataset?.ad === 'h2'", timeout=3000)
+        except Exception: pass
         check('and focus goes back to the role that was changed', await pg.evaluate("document.activeElement.dataset.ad") == 'h2')
         await pg.set_viewport_size({'width': 375, 'height': 800}); await pg.select_option('#apps select[data-ad="h0"]', 'Applied'); await pg.select_option('#apps select[data-ad="h0"]', 'Rejected')
         await pg.wait_for_timeout(300)
