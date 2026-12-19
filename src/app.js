@@ -1889,7 +1889,15 @@ document.querySelector(".tabs").addEventListener("keydown", e => {
 $("goto-backup").addEventListener("click", () => { selectTab("app"); $("backup")?.scrollIntoView({ block: "start" }); $("bk-down")?.focus(); });
 
 /* ---------- CSV export ---------- */
-function csvCell(v) { const s = String(v ?? ""); return /[",\n;]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }
+// A cell that starts with = + - @, a tab or a carriage return (also after spaces) is a formula to Excel, LibreOffice and
+// Google Sheets, so it gets an apostrophe in front and quotes, as OWASP advises, and opens as plain text. The saved data
+// keeps the real value; the Excel export writes every cell as text and needs none of this.
+const CSV_FORMULA = /^[\s]*[=+\-@]|^[\t\r]/;
+function csvCell(v) {
+  const s = String(v ?? "");
+  if (CSV_FORMULA.test(s)) return `"'${s.replace(/"/g, '""')}"`;
+  return /[",\r\n;]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
 function exportRows() {
   const rows = [t("csv")];
   for (const c of visible()) {
