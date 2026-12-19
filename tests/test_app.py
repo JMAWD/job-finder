@@ -5,14 +5,15 @@
 
 The JobTech services are replaced with fixed answers, so the tests run offline and give the same result every time.
 Screenshots of the example data are written to docs/screenshots/."""
-import asyncio, json, pathlib, re, sys
+import asyncio, os, json, pathlib, re, sys
 from datetime import date, datetime, timedelta
 from urllib.parse import urlparse, parse_qs
 from playwright.async_api import async_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGE = (ROOT / 'index.html').as_uri()
-SHOTS = ROOT / 'docs' / 'screenshots'
+# JF_SHOTS sends the screenshots elsewhere (CI uses a temp folder), so a test run leaves docs/screenshots alone
+SHOTS = pathlib.Path(os.environ['JF_SHOTS']) if os.environ.get('JF_SHOTS') else ROOT / 'docs' / 'screenshots'
 TODAY = date.today()
 day = lambda n: (TODAY + timedelta(days=n)).isoformat()
 
@@ -411,7 +412,9 @@ async def main():
         }""", [ago(3), ago(15), ago(8), day(-1), day(10)])
         STATE['fresh'] = True
         await pg.reload()
-        counted = lambda word: f"(p => p && !p.textContent.includes('{word}'))(document.querySelector('#welcome .wb-ads p'))"
+        # A plain function, not an arrow called in place: Playwright reads a string that starts with "(p =>" as a function
+        # and calls it with no argument, so the check never saw the card
+        counted = lambda word: f"() => {{ const p = document.querySelector('#welcome .wb-ads p'); return !!p && !p.textContent.includes('{word}'); }}"
         await pg.wait_for_function(counted('Checking'), timeout=15000)
         txt = await wbx.inner_text()
         check('welcome back greets a return visit', txt.startswith('Welcome back.'), txt)

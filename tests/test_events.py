@@ -5,7 +5,7 @@
 The job ad services are the same fixed answers as in test_app.py. Stockholmsmässan, Malmömässan and Visit Sweden are
 replaced with small example calendars, and Kistamässan can't be reached, so the tests also cover a calendar that fails.
 The search is for software engineer in Göteborg, whose ads are all in Data/IT."""
-import asyncio, json, pathlib, sys
+import asyncio, os, json, pathlib, sys
 from datetime import date, timedelta
 from playwright.async_api import async_playwright
 
@@ -14,7 +14,8 @@ from test_app import jobsearch, joblinks, history, check, passed
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGE = (ROOT / 'index.html').as_uri()
-SHOTS = ROOT / 'docs' / 'screenshots'
+# JF_SHOTS sends the screenshots elsewhere (CI uses a temp folder), so a test run leaves docs/screenshots alone
+SHOTS = pathlib.Path(os.environ['JF_SHOTS']) if os.environ.get('JF_SHOTS') else ROOT / 'docs' / 'screenshots'
 TODAY = date.today()
 day = lambda n: (TODAY + timedelta(days=n)).isoformat()
 

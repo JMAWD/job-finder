@@ -1,0 +1,101 @@
+# Checks every pull request before it can be merged. Nothing here deploys, publishes or needs a secret: the job sources
+# and the AI are replaced with fixed answers (tests/fake_ai.mjs and the routes in the tests), so no real CV, ad or AI
+# call is involved.
+#   build    the committed page and server/titles.json are exactly what build.py makes from src/
+#   server   the server's tests on Node 22, the version the Scaleway function runs
+#   browser  every Python and Playwright suite, with screenshots kept out of docs/screenshots
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build from src/
+        run: python3 build.py
+      - name: Committed output matches the build
+        run: |
+          if ! git diff --exit-code --stat -- index.html "Job Finder.html" server/titles.json; then
+            echo "::error::The committed page or server/titles.json is not what build.py makes. Run python3 build.py and commit the result."
+            exit 1
+          fi
+          untracked=$(git status --porcelain --untracked-files=all)
+          [ -z "$untracked" ] || { echo "::error::build.py left files git doesn't know about:"; echo "$untracked"; exit 1; }
+
+  server:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Server tests
+        working-directory: server
+        run: node --test
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      JF_SHOTS: ${{ runner.temp }}/screenshots
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tests/requirements.txt
+      - name: Install test packages and Chromium
+        run: |
+          pip install -r tests/requirements.txt
+          python3 -m playwright install --with-deps chromium
+          sudo apt-get update -q && sudo apt-get install -y --no-install-recommends qpdf
+          mkdir -p "$JF_SHOTS"
+      - name: Build
+        run: python3 build.py
+      - name: Search, tracking and UI
+        run: python3 tests/test_app.py
+      - name: Step 2 (tailoring)
+        run: python3 tests/test_tailor.py
+      - name: Mentor
+        run: python3 tests/test_mentor.py
+      - name: Market tab
+        run: python3 tests/test_market.py
+      - name: Market counts
+        run: python3 tests/test_market_counts.py
+      - name: Fairs and events
+        run: python3 tests/test_events.py
+      - name: Swedish text
+        run: python3 tests/test_swedish.py
+      - name: The tests changed nothing in the repository
+        if: always()
+        run: |
+          changed=$(git status --porcelain --untracked-files=all)
+          [ -z "$changed" ] || { echo "::error::A test run changed files in the repository:"; echo "$changed"; exit 1; }
+      - name: Keep the screenshots for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: ${{ runner.temp }}/screenshots
+          if-no-files-found: ignore
+          retention-days: 7

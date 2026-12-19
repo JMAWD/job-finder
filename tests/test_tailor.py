@@ -13,7 +13,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from test_app import jobsearch, joblinks, history, search, ok, SW, check, passed, EVENT_HOSTS, no_events
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SHOTS = ROOT / 'docs' / 'screenshots'
+# JF_SHOTS sends the screenshots elsewhere (CI uses a temp folder), so a test run leaves docs/screenshots alone
+SHOTS = pathlib.Path(os.environ['JF_SHOTS']) if os.environ.get('JF_SHOTS') else ROOT / 'docs' / 'screenshots'
 CODE = 'TESTA-CODE2'
 SERVER, FAKE = 'http://127.0.0.1:8787', 'http://127.0.0.1:8799'
 AD_TEXT = ('Om tjänsten\nVi söker en software engineer som kan FMEA och kvalitet. Du kommer att arbeta med riskanalys, '

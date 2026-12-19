@@ -67,6 +67,7 @@ Full suite only before a release.
 - 2026-10-27: Release workflow: merging a version bump deploys to Scaleway and publishes the release (`RELEASING.md`).
 - 2026-11-01 (1.8.3): Ads whose text states another place than their address are placed by the text (`statedMunis`, `placeFromText`, `inPlace` in `src/app.js`).
 - 2026-11-11 (1.8.4): Dated export of sent applications on My applications, for Arbetsförmedlingen (`exportAppsHtml`, `appRows`, `sentApps` in `src/app.js`).
+- 2026-12-19: Pull-request CI runs the build check and every test suite (`.github/workflows/ci.yml`); test packages pinned in `tests/requirements.txt`; `JF_SHOTS` keeps screenshots out of the repo; market test pinned to the 20 Oct figures.
 
 ## Parked
 - Moving step 2, Mentor and server to a private repo (on hold).

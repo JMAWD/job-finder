@@ -136,7 +136,7 @@ I built it with Claude as my coding assistant. The tests run the real page again
 ## Tests
 
 ```
-pip install playwright pypdf python-docx && playwright install chromium
+pip install -r tests/requirements.txt && python3 -m playwright install chromium
 python3 build.py && python3 tests/test_app.py
 python3 tests/test_market.py          # the Market tab and the pop-up after a few rejections
 python3 tests/test_market_counts.py   # the monthly count, without the network
@@ -146,6 +146,8 @@ python3 tests/test_events.py          # fairs and events, with example venue cal
 python3 tests/test_swedish.py         # Swedish word forms, duplicates, filters, the Excel file and the phone layout
 cd server && node --test              # the server on its own, the fact check's property tests, the style check and the eval's plumbing
 ```
+
+Every pull request runs all of these in GitHub Actions (`.github/workflows/ci.yml`): the build must match the committed page and `server/titles.json`, the server tests run on Node 22, and every Python suite runs in Chromium with the pinned packages in `tests/requirements.txt` and `qpdf`. Nothing in CI needs a secret or calls the real AI. Set `JF_SHOTS` to a folder to write the screenshots there instead of `docs/screenshots/`; CI does this so a test run changes nothing in the repository, and keeps the screenshots as a download for a week.
 
 The demo video is made the same way, with made-up ads and a stand-in AI: `python3 demo/record.py && python3 demo/compose.py` writes `demo/out/job-finder-demo.mp4`, and `python3 demo/record.py sv && python3 demo/compose.py sv` makes the Swedish version. `python3 demo/record.py new && python3 demo/compose.py new` makes a one-minute English video of what's new, about ten seconds a feature: fairs and events, know before you apply, the whole tailored CV and its fact check, telling it what your CV forgot (with a cut to the PDF), the Mentor's course links and the Market (`demo/out/job-finder-demo-new.mp4`).
 

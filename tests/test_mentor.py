@@ -15,7 +15,8 @@ from test_app import joblinks, history, ok, ad, GBG, check, passed, EVENT_HOSTS,
 from test_tailor import ad_or_search, make_docx, post, last_ai, CODE, SERVER, FAKE, CV
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SHOTS = ROOT / 'docs' / 'screenshots'
+# JF_SHOTS sends the screenshots elsewhere (CI uses a temp folder), so a test run leaves docs/screenshots alone
+SHOTS = pathlib.Path(os.environ['JF_SHOTS']) if os.environ.get('JF_SHOTS') else ROOT / 'docs' / 'screenshots'
 # Twelve quality engineer ads: nine mention FMEA and three mention Python, so the skill shares are 75% and 25%
 QA = [ad(f'2{i:02d}', 'Kvalitetsingenjör', f'Firma {i} AB', f'55600010{i:02d}', GBG,
          ('Vi söker en kvalitetsingenjör med erfarenhet av FMEA. ' if i < 9 else 'Vi söker en kvalitetsingenjör. ') + ('Python är ett plus.' if i < 3 else '')) for i in range(12)]

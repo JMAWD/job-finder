@@ -6,7 +6,7 @@ The page reads its ad counts from data/market.json, which market.py fills on the
 fixed set of counts in a copy of the built page instead. The IT figures are the real counts for July to September 2026
 (6,251 closed and 947 open IT ads against 14,495 a year earlier; 114,236 and 13,922 for all ads against 233,853), so the
 expected answer is the real one: IT down about 24% while new postings across Sweden fell about 17%."""
-import asyncio, json, pathlib, sys, tempfile
+import asyncio, os, json, pathlib, sys, tempfile
 from datetime import date, datetime, timedelta
 from urllib.parse import urlparse, parse_qs
 from playwright.async_api import async_playwright
@@ -15,7 +15,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from test_app import jobsearch, joblinks, history, check, passed, EVENT_HOSTS, no_events
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SHOTS = ROOT / 'docs' / 'screenshots'
+# JF_SHOTS sends the screenshots elsewhere (CI uses a temp folder), so a test run leaves docs/screenshots alone
+SHOTS = pathlib.Path(os.environ['JF_SHOTS']) if os.environ.get('JF_SHOTS') else ROOT / 'docs' / 'screenshots'
 IT, HEALTH, MILITARY = 'apaJ_2ja_LuF', 'NYW6_mP6_vwf', 'bH5L_uXD_ZAX'
 # "field|county" -> closed ads in the archive, ads still open, the same months a year earlier, all open ads on the 1st
 COUNTS = {'on': '2026-10-01', 'window': {'from': '2026-07-01', 'to': '2026-09-30', 'from_prev': '2025-07-01', 'to_prev': '2025-09-30'},
@@ -24,6 +25,7 @@ COUNTS = {'on': '2026-10-01', 'window': {'from': '2026-07-01', 'to': '2026-09-30
                 f'{MILITARY}|rSK': [150, 20, 290, 40]}}
 REGIONS = [['Skåne län', 'rSK'], ['Västra Götalands län', 'rVG'], ['Stockholms län', 'rST']]
 tmp = pathlib.Path(tempfile.mkdtemp())
+DATASETS = json.loads((ROOT / 'tests' / 'fixtures' / 'market-datasets-2026-10-20.json').read_text(encoding='utf-8'))
 
 def page_with(counts):
     """A copy of the built page with these counts in place of this month's"""
@@ -31,6 +33,9 @@ def page_with(counts):
     i = next(i for i, l in enumerate(lines) if l.startswith('const MK = '))
     mk = json.loads(lines[i][len('const MK = '):].rstrip(';'))
     mk['counts'], mk['regions'] = counts, REGIONS if counts else mk['regions']
+    # The national figures are pinned too: the monthly job rewrites data/market.json, and the checks below expect the
+    # figures as compiled on 20 October 2026
+    mk.update(DATASETS)
     lines[i] = 'const MK = ' + json.dumps(mk, ensure_ascii=False) + ';'
     path = tmp / (f'market-{len(list(tmp.iterdir()))}.html')
     path.write_text('\n'.join(lines), encoding='utf-8')
