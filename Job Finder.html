@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wr2eOxaYWOSk2bpUXli6qZu1D19nar7ED9mwo5K5jp8=' 'sha256-oq49ZyGVWGZdxpTAaR8msq6H6O1kN3ASMmHNs9Zmq0g=' 'sha256-WogDZeBQghdY1aV7B7fFboeLZ4HonQPaibljiWZBn2A=' 'sha256-BOT1ikp6IBlB4s/37JwJ2E8OAIZUWq3Pm05hqNKRWt8='; style-src 'unsafe-inline'; img-src data:; connect-src https://jobsearch.api.jobtechdev.se https://links.api.jobtechdev.se https://historical.api.jobtechdev.se https://stockholmsmassan.se https://www.kistamassan.se https://www.malmomassan.se https://data.visitsweden.com https://jobfinderaokuqyuj-tailor.functions.fnc.fr-par.scw.cloud; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wr2eOxaYWOSk2bpUXli6qZu1D19nar7ED9mwo5K5jp8=' 'sha256-oq49ZyGVWGZdxpTAaR8msq6H6O1kN3ASMmHNs9Zmq0g=' 'sha256-WogDZeBQghdY1aV7B7fFboeLZ4HonQPaibljiWZBn2A=' 'sha256-rDTQ579BMDR1jZJ57tzNx8r/j0I+QtErIJvnyJLNeHU='; style-src 'unsafe-inline'; img-src data:; connect-src https://jobsearch.api.jobtechdev.se https://links.api.jobtechdev.se https://historical.api.jobtechdev.se https://stockholmsmassan.se https://www.kistamassan.se https://www.malmomassan.se https://data.visitsweden.com https://jobfinderaokuqyuj-tailor.functions.fnc.fr-par.scw.cloud; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Job Finder</title>
 <meta name="description" content="Free job search for Sweden. Search Platsbanken and other job sites by place and keywords, see who is hiring, and keep track of your applications. No account needed.">
@@ -2036,6 +2036,7 @@ const I18N = {
     "När du trycker på Skapa skickas ditt CV, annonsen, dina önskemål och det du lagt till i ditt CV till Job Finders server och vidare till en AI-modell hos Scaleway i Paris. Översätt annons skickar bara annonstexten; ditt CV behövs inte och skickas inte. Servern sparar ingen kopia. Ditt CV och svaren sparas bara i den här webbläsaren."],
   "tl.e.nocode": ["Enter your access code first.", "Skriv in din åtkomstkod först."],
   "tl.e.code": ["That access code wasn't accepted. Check it, or ask for a new one.", "Åtkomstkoden godkändes inte. Kontrollera den eller be om en ny."],
+  "tl.e.attempts": ["Too many wrong access codes from this connection. Wait 15 minutes, then try again with the code you were given.", "För många felaktiga åtkomstkoder från den här anslutningen. Vänta 15 minuter och försök sedan igen med koden du fick."],
   "tl.e.limit": ["Your code has reached its limit ({perHour} an hour, {perDay} a day). Try again later.", "Din kod har nått sin gräns ({perHour} i timmen, {perDay} per dag). Försök igen senare."],
   "tl.e.cv": ["Your CV needs at least 200 characters. Paste the whole CV.", "Ditt CV behöver minst 200 tecken. Klistra in hela CV:t."],
   "tl.e.ad": ["There's almost nothing in the ad box. Paste the ad text.", "Annonsrutan är nästan tom. Klistra in annonstexten."],
@@ -4480,7 +4481,7 @@ function redrawTranslation(id, focusSel = ".translation-panel") {
   const role = document.querySelector(`article.role[data-ad="${CSS.escape(id)}"]`), company = role?.closest("article.co");
   if (company) rerenderCompany(company.dataset.id, focusSel);
 }
-const TRANSLATE_ERRORS = { bad_code: "tr.e.code", limit_reached: "tr.e.limit", ad_too_short: "tr.e.ad", too_long: "tr.e.ad", body_too_large: "tr.e.big", origin_not_allowed: "tr.e.origin", ai_timeout: "tr.e.timeout", ai_busy: "tr.e.service", ai_error: "tr.e.service", ai_empty: "tr.e.service", ai_unreachable: "tr.e.network" };
+const TRANSLATE_ERRORS = { bad_code: "tr.e.code", too_many_attempts: "tl.e.attempts", limit_reached: "tr.e.limit", ad_too_short: "tr.e.ad", too_long: "tr.e.ad", body_too_large: "tr.e.big", origin_not_allowed: "tr.e.origin", ai_timeout: "tr.e.timeout", ai_busy: "tr.e.service", ai_error: "tr.e.service", ai_empty: "tr.e.service", ai_unreachable: "tr.e.network" };
 async function runTranslation(id, code) {
   const job = jobFor(id); if (!job || !code) return;
   const state = { lang, busy: true, askCode: false, error: "", text: "" };
@@ -4889,7 +4890,7 @@ function closeTailor() {
   if (tl?.ctrl) tl.ctrl.abort();
   const d = $("tailor"); if (d.open) d.close();
 }
-const TL_ERRORS = { bad_code: "tl.e.code", limit_reached: "tl.e.limit", cv_too_short: "tl.e.cv", ad_too_short: "tl.e.ad", too_long: "tl.e.long", body_too_large: "tl.e.big", origin_not_allowed: "tl.e.origin", bad_json: "tl.e.other", bad_task: "tl.e.other",
+const TL_ERRORS = { bad_code: "tl.e.code", too_many_attempts: "tl.e.attempts", limit_reached: "tl.e.limit", cv_too_short: "tl.e.cv", ad_too_short: "tl.e.ad", too_long: "tl.e.long", body_too_large: "tl.e.big", origin_not_allowed: "tl.e.origin", bad_json: "tl.e.other", bad_task: "tl.e.other",
   bad_body: "tl.e.other", unknown_field: "tl.e.other", bad_field: "tl.e.other", use_json: "tl.e.other", internal_error: "tl.e.service" };
 async function generate() {
   if (!tl || tl.busy) return;

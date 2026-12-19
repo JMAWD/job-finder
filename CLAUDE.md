@@ -76,6 +76,7 @@ Full suite only before a release.
 - 2026-12-19: Backup restore reads and checks the whole file before changing anything (`readBackup`, `cleanSnap` in `src/app.js`): 20 MB cap, version check, `__proto__`/`constructor`/`prototype` keys dropped.
 - 2026-12-19: CV files read through `readCvFile` (`src/tailor.js`, used by step 2 and the Mentor): 10 MB file, 8 MB unpacked, 100,000 characters; zip offsets checked.
 - 2026-12-19: Content Security Policy in the page (`csp.py`, applied by `build.py`); fact and style checks built in as their own scripts (`JF_MODULES`), no `new Function`; policy tested in `tests/test_csp.py`, other suites use `bypass_csp`. New fetch hosts go in `csp.CONNECT`.
+- 2026-12-19: Wrong access codes throttled per address, 10 in 15 minutes (`badCode`, `clientAddr` in `server/handler.js`); page message `tl.e.attempts`.
 
 ## Parked
 - Moving step 2, Mentor and server to a private repo (on hold).

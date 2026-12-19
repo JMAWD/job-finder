@@ -26,3 +26,12 @@ This is how the live server was set up. Repeat it if you ever need a second one.
 **Costs:** with Mistral Medium 3.5 one text costs about €0.005 to €0.02, depending on how long the CV and ad are (the first live match check used 439 tokens in and 460 out, under €0.01). At beta volumes the function itself stays inside Scaleway's free monthly allowance.
 
 **If the key leaks:** IAM → Applications → job-finder-tailor → API keys → delete it, generate a new one and replace AI_KEY. The leaked key could only have been used to run AI models on your bill.
+
+## Wrong access codes
+After 10 wrong codes from one address in 15 minutes, the function refuses every request from that address until the
+15 minutes have passed (`too_many_attempts`, with `retryAfter` in seconds), and the page says to wait. The address is
+taken from the last entry in `X-Forwarded-For`, the one the platform's proxy adds; earlier entries are whatever the
+client sent. Only a hash of it is kept, in memory, for the 15 minutes, and it is never logged. Like the usage limits,
+the count lives in the running instance, so a cold start clears it. **Check once** that Scaleway's gateway adds exactly
+one entry for the caller's address: if it adds its own hops after it, the throttle would count those instead.
+

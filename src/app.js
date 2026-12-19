@@ -144,6 +144,7 @@ const I18N = {
     "När du trycker på Skapa skickas ditt CV, annonsen, dina önskemål och det du lagt till i ditt CV till Job Finders server och vidare till en AI-modell hos Scaleway i Paris. Översätt annons skickar bara annonstexten; ditt CV behövs inte och skickas inte. Servern sparar ingen kopia. Ditt CV och svaren sparas bara i den här webbläsaren."],
   "tl.e.nocode": ["Enter your access code first.", "Skriv in din åtkomstkod först."],
   "tl.e.code": ["That access code wasn't accepted. Check it, or ask for a new one.", "Åtkomstkoden godkändes inte. Kontrollera den eller be om en ny."],
+  "tl.e.attempts": ["Too many wrong access codes from this connection. Wait 15 minutes, then try again with the code you were given.", "För många felaktiga åtkomstkoder från den här anslutningen. Vänta 15 minuter och försök sedan igen med koden du fick."],
   "tl.e.limit": ["Your code has reached its limit ({perHour} an hour, {perDay} a day). Try again later.", "Din kod har nått sin gräns ({perHour} i timmen, {perDay} per dag). Försök igen senare."],
   "tl.e.cv": ["Your CV needs at least 200 characters. Paste the whole CV.", "Ditt CV behöver minst 200 tecken. Klistra in hela CV:t."],
   "tl.e.ad": ["There's almost nothing in the ad box. Paste the ad text.", "Annonsrutan är nästan tom. Klistra in annonstexten."],

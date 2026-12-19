@@ -524,3 +524,33 @@ test("a correction call's tokens are reported with the first call's", async () =
   assert.equal(m.repairTokens, undefined);
   assert.deepEqual(JSON.parse(logs.at(-1)).totalTokens, { in: 900, out: 120 });
 });
+
+// Audit item JF-001: wrong access codes are throttled per address, so codes can't be guessed in bulk. Only a hash of the
+// address is kept, for 15 minutes, in memory, and it is never logged
+// The platform's proxy adds the real address at the end of X-Forwarded-For; anything before it came from the client
+const from = (ip, body, claimed = "192.0.2.1") => handle({ httpMethod: "POST", headers: { Origin: "https://jobs.example", "content-type": "application/json", "X-Forwarded-For": `${claimed}, ${ip}` }, body: JSON.stringify(body) });
+test("after 10 wrong codes from one address, the next request is refused for 15 minutes, even with the right code", async () => {
+  _test.usage.clear(); sent.length = 0; logs.length = 0;
+  for (let i = 0; i < 10; i++) assert.equal((await from("203.0.113.7", ok({ code: "WRONG-CODE" + i }))).statusCode, 401);
+  const r = await from("203.0.113.7", ok({ code: "WRONG-CODE-X" }));
+  assert.equal(r.statusCode, 429); assert.equal(json(r).error, "too_many_attempts"); assert.equal(json(r).retryAfter, 900);
+  assert.equal((await from("203.0.113.7", ok())).statusCode, 429, "the right code doesn't unlock it either");
+  assert.equal((await from("203.0.113.7", ok(), "192.0.2.99")).statusCode, 429, "changing the address the client claims doesn't get round it");
+  assert.equal(sent.length, 0, "nothing reached the AI");
+  assert.equal((await from("198.51.100.4", ok())).statusCode, 200, "another address is unaffected");
+  assert.doesNotMatch(logs.join("\n") + JSON.stringify([..._test.usage.keys()]), /203\.0\.113\.7|198\.51\.100\.4/, "no address is logged or kept as it is");
+});
+test("the right code doesn't count as an attempt, and the block ends after 15 minutes", async () => {
+  _test.usage.clear(); sent.length = 0;
+  for (let i = 0; i < 9; i++) await from("203.0.113.8", ok({ code: "WRONG-CODE" + i }));
+  assert.equal((await from("203.0.113.8", ok())).statusCode, 200, "nine wrong codes and the right one still works");
+  await from("203.0.113.8", ok({ code: "WRONG-CODE9" }));
+  assert.equal((await from("203.0.113.8", ok())).statusCode, 429);
+  const t0 = Date.now();
+  assert.equal(_test.badCode(_test.addrKey("203.0.113.8"), t0 + 16 * 60000, false), null, "16 minutes later it's open again");
+});
+test("a request with no address is not throttled, so one person can't lock everyone out", async () => {
+  _test.usage.clear(); sent.length = 0;
+  for (let i = 0; i < 12; i++) await call(ok({ code: "WRONG-CODE" + i }));
+  assert.equal((await call(ok())).statusCode, 200);
+});
