@@ -1,6 +1,7 @@
 # Python packages for the test suites and market.py. Pinned so CI and a local run use the same versions.
 #   pip install -r tests/requirements.txt && python3 -m playwright install chromium
-# test_tailor.py also uses the qpdf command when it is installed (apt install qpdf, brew install qpdf); CI always has it.
+# test_tailor.py also uses qpdf and LibreOffice (soffice) when they are installed and skips those checks without them; CI
+# installs both, so every check runs there.
 playwright==1.63.0
 pypdf==6.17.0
 python-docx==1.2.0

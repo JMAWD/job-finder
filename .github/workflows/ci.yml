@@ -66,7 +66,7 @@ jobs:
         run: |
           pip install -r tests/requirements.txt
           python3 -m playwright install --with-deps chromium
-          sudo apt-get update -q && sudo apt-get install -y --no-install-recommends qpdf
+          sudo apt-get update -q && sudo apt-get install -y --no-install-recommends qpdf libreoffice-writer-nogui
           # The runner context isn't allowed in job-level env, so the screenshot folder is set here
           echo "JF_SHOTS=$RUNNER_TEMP/screenshots" >> "$GITHUB_ENV"
           mkdir -p "$RUNNER_TEMP/screenshots"
