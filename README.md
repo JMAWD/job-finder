@@ -41,7 +41,7 @@
 - After a few rejections: when you mark your third application as Rejected, a pop-up says what the market figures mean for your field, for example that IT ads are down about a quarter on a year ago while unemployment is 8.6%, so even strong candidates hear no more often than usual. It then suggests the Mentor for ideas on becoming a stronger candidate. It comes back after every three more rejections, at most once every two weeks.
 - One CV for everything: the Mentor and step 2 read the same copy, saved in your browser.
 - Four colour themes, picked with the split circles at the top of Find jobs: seafoam and sunshine, lavender and peach, ocean and mint, or terracotta and sand. One click recolours every view, step 2 and the Mentor, in light and dark mode, and the choice is kept for your next visit.
-- Swedish and English, works on phones, exports to CSV and to an Excel file (a CSV opens in one column in Excel set up for Sweden; a CSV cell that a spreadsheet would read as a formula starts with an apostrophe so it opens as text, while the Excel file keeps the exact text), and lets you download and restore a backup of your saved data, including your CV, tailored texts and the Mentor's advice.
+- Swedish and English, works on phones, exports to CSV and to an Excel file (a CSV opens in one column in Excel set up for Sweden; a CSV cell that a spreadsheet would read as a formula starts with an apostrophe so it opens as text, while the Excel file keeps the exact text), and lets you download and restore a backup of your saved data (a restore checks the whole file first, so a broken or foreign file changes nothing), including your CV, tailored texts and the Mentor's advice.
 
 ![Tailoring a cover letter](docs/screenshots/tailor-en.png)
 
