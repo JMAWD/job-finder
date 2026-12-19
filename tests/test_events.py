@@ -81,7 +81,9 @@ async def main():
     errors = []
     async with async_playwright() as p:
         browser = await p.chromium.launch()
-        ctx = await browser.new_context(locale='en-US', viewport={'width': 1280, 'height': 1100})
+        # bypass_csp: Playwright's string checks run through eval, which the page's policy forbids. The policy itself is
+        # tested with the real page in tests/test_csp.py
+        ctx = await browser.new_context(bypass_csp=True, locale='en-US', viewport={'width': 1280, 'height': 1100})
         await setup(ctx)
         pg = await ctx.new_page(); pg.on('pageerror', lambda e: errors.append(str(e)))
         await pg.goto(PAGE)
@@ -148,7 +150,7 @@ async def main():
         check('a county search gets distances too, and a trade fair as far away as Stockholm is left out', 'Øredev Developers Conference' in got and 'Datacenter Forum Stockholm' not in got
               and 'km away' in await pg.locator('#events').inner_text(), got)
 
-        phone = await browser.new_context(locale='en-US', viewport={'width': 375, 'height': 812}, is_mobile=True)
+        phone = await browser.new_context(bypass_csp=True, locale='en-US', viewport={'width': 375, 'height': 812}, is_mobile=True)
         await setup(phone)
         ph = await phone.new_page(); ph.on('pageerror', lambda e: errors.append(str(e)))
         await ph.goto(PAGE); await search(ph, 'Göteborg', 'software engineer')

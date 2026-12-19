@@ -59,7 +59,9 @@ async def search(pg):
 async def main():
     async with async_playwright() as p:
         browser = await p.chromium.launch()
-        ctx = await browser.new_context(locale='en-US', viewport={'width': 1280, 'height': 1000}, accept_downloads=True)
+        # bypass_csp: Playwright's string checks run through eval, which the page's policy forbids. The policy itself is
+        # tested with the real page in tests/test_csp.py
+        ctx = await browser.new_context(bypass_csp=True, locale='en-US', viewport={'width': 1280, 'height': 1000}, accept_downloads=True)
         await ctx.route('https://jobsearch.api.jobtechdev.se/**', jobsearch)
         await ctx.route('https://links.api.jobtechdev.se/**', joblinks)
         await ctx.route('https://historical.api.jobtechdev.se/**', history)

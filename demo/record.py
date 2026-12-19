@@ -422,7 +422,9 @@ async def main():
             except Exception: time.sleep(0.1)
         async with async_playwright() as p:
             browser = await p.chromium.launch()
-            ctx = await browser.new_context(locale=TX['locale'], viewport={'width': W, 'height': W}, device_scale_factor=SCALE, color_scheme='light')
+            # bypass_csp: Playwright's string checks run through eval, which the page's policy forbids. The policy itself is
+            # tested with the real page in tests/test_csp.py
+            ctx = await browser.new_context(bypass_csp=True, locale=TX['locale'], viewport={'width': W, 'height': W}, device_scale_factor=SCALE, color_scheme='light')
             await ctx.add_init_script(f"""if (!localStorage.getItem('jf-cv')) {{ localStorage.setItem('jf-cv', {json.dumps(json.dumps(CV))});
                 localStorage.setItem('jf-code', '"{CODE}"'); localStorage.setItem('jf-lang', '"{LANG}"'); localStorage.setItem('jf-palette', '"seafoam"'); }}""")
             await ctx.route('https://jobsearch.api.jobtechdev.se/**', jobsearch)

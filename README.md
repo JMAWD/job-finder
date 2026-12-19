@@ -144,8 +144,11 @@ python3 tests/test_tailor.py          # step 2, against the real server code and
 python3 tests/test_mentor.py          # the Mentor, the same way
 python3 tests/test_events.py          # fairs and events, with example venue calendars
 python3 tests/test_swedish.py         # Swedish word forms, duplicates, filters, the Excel file and the phone layout
+python3 tests/test_csp.py             # the page's Content Security Policy, with the real page: nothing the app does breaks it, injected script doesn't run
 cd server && node --test              # the server on its own, the fact check's property tests, the style check and the eval's plumbing
 ```
+
+The page carries a Content Security Policy (`csp.py`, written in by `build.py`): it runs only its own scripts, each allowed by its hash, talks only to JobTech, the four event calendars and the tailoring server, and needs no eval, because the fact check and style check are built in as their own scripts rather than compiled from text. The other suites open the page with the policy off, since Playwright's string checks use eval; `tests/test_csp.py` keeps it on. A new address the page fetches from goes in `csp.CONNECT`.
 
 Every pull request runs all of these in GitHub Actions (`.github/workflows/ci.yml`): the build must match the committed page and `server/titles.json`, the server tests run on Node 22, and every Python suite runs in Chromium with the pinned packages in `tests/requirements.txt`, `qpdf` and LibreOffice, so no check is skipped. Nothing in CI needs a secret or calls the real AI. Set `JF_SHOTS` to a folder to write the screenshots there instead of `docs/screenshots/`; CI does this so a test run changes nothing in the repository, and keeps the screenshots as a download for a week.
 
