@@ -148,6 +148,28 @@ async def main():
             cv_loaded = await pg.input_value('#tl-cv')
             check('CV read from a compressed Word file', cv_loaded.startswith('Kvalitetsingenjör\n') and '- FMEA\n- 8D' in cv_loaded, cv_loaded[:200])
             check('Word load confirmed', 'Loaded my-cv.docx' in await dlg.locator('#tl-cvmsg').inner_text())
+            # Audit item JF-004: files that are too big, expand too far or are broken fail with a message and leave the CV as it was
+            saved_cv = "localStorage.getItem('jf-cv')"
+            before_cv, before_box = await pg.evaluate(saved_cv), await pg.input_value('#tl-cv')
+            bomb = tmp / 'bomb.docx'   # about 60 KB on disk, 60 MB once unpacked
+            with zipfile.ZipFile(bomb, 'w', zipfile.ZIP_DEFLATED) as z:
+                z.writestr('word/document.xml', '<?xml version="1.0"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>'
+                           + 'A' * (60 * 1024 * 1024) + '</w:t></w:r></w:p></w:body></w:document>')
+            await pg.set_input_files('#tl-file', str(bomb)); await pg.wait_for_timeout(1500)
+            check('a Word file that unpacks to too much is refused, the CV kept', 'too large' in await dlg.locator('#tl-cvmsg').inner_text()
+                  and await pg.evaluate(saved_cv) == before_cv and await pg.input_value('#tl-cv') == before_box, await dlg.locator('#tl-cvmsg').inner_text())
+            await pg.set_input_files('#tl-file', {'name': 'huge.txt', 'mimeType': 'text/plain', 'buffer': b'CV ' * (4 * 1024 * 1024)}); await pg.wait_for_timeout(500)
+            check('a text file over 10 MB is refused, the CV kept', 'too large' in await dlg.locator('#tl-cvmsg').inner_text() and await pg.evaluate(saved_cv) == before_cv)
+            await pg.set_input_files('#tl-file', {'name': 'long.txt', 'mimeType': 'text/plain', 'buffer': ('Erfarenhet. ' * 12000).encode()}); await pg.wait_for_timeout(500)
+            check('a text file with more than 100,000 characters is refused, the CV kept', 'too large' in await dlg.locator('#tl-cvmsg').inner_text() and await pg.evaluate(saved_cv) == before_cv)
+            broken = bomb.read_bytes()[:-30] + bytes(30)   # the end of the zip, where it says where its files are, is gone
+            await pg.set_input_files('#tl-file', {'name': 'broken.docx', 'mimeType': 'application/octet-stream', 'buffer': broken}); await pg.wait_for_timeout(500)
+            check('a broken Word file fails with the usual message, the CV kept', "Couldn't read that file" in await dlg.locator('#tl-cvmsg').inner_text() and await pg.evaluate(saved_cv) == before_cv)
+            liar = bytearray(cvdoc.read_bytes()); eocd = liar.rfind(b'PK\x05\x06'); liar[eocd + 16:eocd + 20] = (len(liar) + 5000).to_bytes(4, 'little')
+            await pg.set_input_files('#tl-file', {'name': 'liar.docx', 'mimeType': 'application/octet-stream', 'buffer': bytes(liar)}); await pg.wait_for_timeout(500)
+            check('a Word file that points outside itself fails safely, the CV kept', "Couldn't read that file" in await dlg.locator('#tl-cvmsg').inner_text() and await pg.evaluate(saved_cv) == before_cv)
+            await pg.set_input_files('#tl-file', str(cvdoc)); await pg.wait_for_timeout(300)
+            check('a normal Word file still loads after all that', 'Loaded my-cv.docx' in await dlg.locator('#tl-cvmsg').inner_text() and await pg.input_value('#tl-cv') == cv_loaded)
 
             await dlg.locator('[data-tl=go]').click()
             await pg.wait_for_selector('#tailor .tl-err', timeout=10000)

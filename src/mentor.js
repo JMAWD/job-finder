@@ -372,11 +372,9 @@ function mtSearch(q, all) {
 function mtSaveCv() { const el = $("mt-cv"); if (el && el.value !== mtCv()) store.set("jf-cv", el.value); }
 async function mtLoadFile(e) {
   const f = e.target.files[0]; if (!f) return;
-  try {
-    const text = /\.docx$/i.test(f.name) ? await docxText(await f.arrayBuffer()) : /\.pdf$/i.test(f.name) ? null : await f.text();
-    if (text === null) mt.cvMsg = t("tl.pdf");
-    else { store.set("jf-cv", text); mt.cvMsg = t("tl.loaded", { name: f.name }); mt.editing = true; }
-  } catch { mt.cvMsg = t("tl.loadfail"); }
+  const r = await readCvFile(f);
+  if (r.error) mt.cvMsg = t(r.error);
+  else { store.set("jf-cv", r.text); mt.cvMsg = t("tl.loaded", { name: f.name }); mt.editing = true; }
   e.target.value = "";
   renderMentorSide("#mt-cv"); renderMentorMain();
 }
