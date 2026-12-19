@@ -100,8 +100,10 @@ $("f").addEventListener("submit", async e => {
       const secs = ((performance.now() - t0) / 1000).toFixed(1);
       if (!r.ok) { col.querySelector(".meta").innerHTML = `<span class="err">${esc(ERR[j.error] || `Error ${r.status}`)}</span>`; return; }
       if (j.model && j.model !== id) col.querySelector("h2").insertAdjacentHTML("beforeend", ` <span class="meta">(server used ${esc(j.model)}: add this model to AI_MODELS)</span>`);
-      const cost = j.tokens ? (j.tokens.in * pi + j.tokens.out * po) / 1e6 : null;
-      col.querySelector(".meta").textContent = `${secs} s` + (j.tokens ? ` · ${j.tokens.in} tokens in, ${j.tokens.out} out · about €${cost.toFixed(3)}` : "");
+      // A correction call, when the fact check asked for one, is part of the cost
+      const tk = j.tokens ? { in: j.tokens.in + (j.repairTokens?.in || 0), out: j.tokens.out + (j.repairTokens?.out || 0) } : null;
+      const cost = tk ? (tk.in * pi + tk.out * po) / 1e6 : null;
+      col.querySelector(".meta").textContent = `${secs} s` + (tk ? ` · ${tk.in} tokens in, ${tk.out} out${j.repairTokens ? " (with the correction call)" : ""} · about €${cost.toFixed(3)}` : "");
       col.querySelector(".out").innerHTML = md(j.text);
     } catch { col.querySelector(".meta").innerHTML = `<span class="err">Couldn't reach the server. Check the address, and open this file in Chrome or Edge.</span>`; }
   }));
