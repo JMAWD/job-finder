@@ -463,6 +463,23 @@ async def main():
         async with pg.expect_download() as dl: await ax.locator('button[data-ax=csv]').click()
         csv = pathlib.Path(await (await dl.value).path()).read_text(encoding='utf-8-sig')
         check('the CSV too', csv.splitlines()[0].startswith('Date applied,Employer,Role') and 'Gammal AB' in csv)
+        # Audit item JF-004: a cell a spreadsheet would read as a formula is written so it opens as plain text. In the CSV
+        # it starts with an apostrophe (OWASP's advice); the Excel file keeps the exact text, because its cells are text
+        import csv as csvmod
+        tricky = ['=1+1', '+46 70 123 45 67', '-2+3', '@SUM(A1)', ' =1+1', '\t=1+1', '\r=1+1', '=HYPERLINK("http://x.example","y"),z',
+                  'Volvo Cars', '2026-03-05', 'Senior engineer, -embedded', '']
+        out = await pg.evaluate('cells => cells.map(csvCell).join(",")', tricky)
+        back = next(csvmod.reader(io.StringIO(out, newline='')))
+        risky = [c for c in tricky if c.lstrip(' \t\r')[:1] in ('=', '+', '-', '@') or c[:1] in ('\t', '\r')]
+        check('CSV: formula-like cells open as text', all(b == "'" + c for b, c in zip(back, tricky) if c in risky), list(zip(tricky, back)))
+        check('CSV: everything else is exactly as it was', all(b == c for b, c in zip(back, tricky) if c not in risky), list(zip(tricky, back)))
+        xl = await pg.evaluate('async cells => Array.from(new Uint8Array(await xlsxBlob([["A"], ...cells.map(c => [c])]).arrayBuffer()))', tricky)
+        import openpyxl
+        ws = openpyxl.load_workbook(io.BytesIO(bytes(xl))).active
+        vals = [ws.cell(row=i + 2, column=1) for i in range(len(tricky))]
+        # (XML reads a carriage return back as a newline, so that one cell is compared that way)
+        check('Excel: every cell is text, and the text is exactly what was there', all(c.data_type in ('s', 'inlineStr', 'n') and (c.value or '') == t.replace('\r', '\n') for c, t in zip(vals, tricky) if t)
+              and all(c.data_type != 'f' for c in vals), [(c.value, c.data_type) for c in vals])
         await ax.locator('button[data-ax=all]').click()
         check('all clears the range', '4 applications' in await ax.inner_text() and await ax.locator('input[data-ax=from]').input_value() == '')
         await pg.evaluate('''() => { const apps = JSON.parse(localStorage.getItem('jf-apps')); delete apps['900']; delete apps['901']; localStorage.setItem('jf-apps', JSON.stringify(apps)); }''')
