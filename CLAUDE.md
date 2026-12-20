@@ -71,6 +71,7 @@ Full suite only before a release.
 - 2026-12-19: Server checks the request's size, type and fields before anything else (`badShape`, `bodyText` and the outer `handle` in `server/handler.js`); page messages `tl.e.big` and `tr.e.big`.
 - 2026-12-19: Correction-call tokens reported as `repairTokens` in the answer and the log, with `totalTokens` in the log; `server/compare.html` counts them in its cost.
 - 2026-12-19: CSV export neutralises formula-like cells (`csvCell`, `CSV_FORMULA` in `src/app.js`); Excel export already safe (text cells).
+- 2026-12-19: Links from JobTech, event calendars and backups pass `webUrl` or `linkHref` (`src/app.js`) when read and again where they become an href: http, https and one checked mailto only.
 
 ## Parked
 - Moving step 2, Mentor and server to a private repo (on hold).

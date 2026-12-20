@@ -489,9 +489,9 @@ function aiNoteHtml(textKey, partName, titleKey = "ai.title") {
 }
 // The apply button: the employer's own page or email, or for other job sites the ad on that site
 function applyHtml(job, big) {
-  const href = job.apply || (job.src === "links" ? job.url : "");
+  const href = linkHref(job.apply) || (job.src === "links" ? webUrl(job.url) : "");
   if (!href) return "";
-  const label = job.apply ? t("howapply") : t("tl.applyon", { site: job.source || t("othersite") });
+  const label = linkHref(job.apply) ? t("howapply") : t("tl.applyon", { site: job.source || t("othersite") });
   return `<a class="btn ${big ? "" : "ghost "}sm" href="${esc(href)}" target="_blank" rel="noopener" data-tl="apply">${esc(label)}</a>`;
 }
 // The server's fact check (server/factcheck.js). Answers saved before it existed have none, and show nothing.
@@ -673,7 +673,7 @@ function adWarnHtml() {
   const long = tl.adWarn === "long";
   return `<section class="tl-adwarn" role="alert"><p><b>${esc(t(long ? "xc.long.t" : "xc.short.t", { n: fmtCount(tl.adWarnLen || 0), max: fmtCount(MAX_AD) }))}</b></p>
     <p>${esc(t(long ? "xc.long" : tl.adWarnWhy === "links" ? "xc.links" : "xc.short", { site: tl.source || t("othersite") }))}</p>
-    <div class="row"><button class="btn sm" type="button" data-tl="excerpt">${esc(t("xc.use"))}</button>${long || !tl.url ? "" : `<a class="btn ghost sm" href="${esc(tl.url)}" target="_blank" rel="noopener">${esc(t("xc.open"))}</a>`}</div></section>`;
+    <div class="row"><button class="btn sm" type="button" data-tl="excerpt">${esc(t("xc.use"))}</button>${long || !webUrl(tl.url) ? "" : `<a class="btn ghost sm" href="${esc(webUrl(tl.url))}" target="_blank" rel="noopener">${esc(t("xc.open"))}</a>`}</div></section>`;
 }
 const trimmedAd = text => { const m = checks(); return m?.trimAd ? m.trimAd(text, MAX_AD) : text.slice(0, MAX_AD); };
 
@@ -761,7 +761,7 @@ function tailorHtml() {
   const code = store.get("jf-code", "");
   const outLang = e.lang || tl.lang || lang;
   return `<div class="tl-head">
-      <div><div class="tl-eyebrow">${esc(t("tl.eyebrow"))}</div><h2 id="tl-title">${esc(job.title)}</h2><div class="tl-sub">${esc([job.employer, job.muni].filter(Boolean).join(" · "))} · <a href="${esc(job.url)}" target="_blank" rel="noopener">${esc(t("readad"))}</a></div>
+      <div><div class="tl-eyebrow">${esc(t("tl.eyebrow"))}</div><h2 id="tl-title">${esc(job.title)}</h2><div class="tl-sub">${esc([job.employer, job.muni].filter(Boolean).join(" · "))}${webUrl(job.url) ? ` · <a href="${esc(webUrl(job.url))}" target="_blank" rel="noopener">${esc(t("readad"))}</a>` : ""}</div>
         ${applyHtml(job, false) ? `<div class="tl-headapply">${applyHtml(job, false)}</div>` : ""}</div>
       <button class="tl-close" type="button" data-tl="close" aria-label="${esc(t("tl.close"))}">×</button>
     </div>

@@ -28,7 +28,9 @@ STOCKHOLM = {"events": [
     sm(2, 'Comic Con Stockholm', 12, ['Gaming', 'Underhållning'], 'Publikmässa', length=3),
     sm(3, 'Byggmaterialdagen', 15, ['Bygg och Fastighet'], 'Fackmässa'),
     sm(4, 'Embedded Expo Väst', 30, ['Industri'], 'Fackmässa', venue='Åbymässan', excerpt='Träffa företag som söker en software engineer eller en elektronikkonstruktör.', length=2),
-    sm(5, 'Sy- &#038; Hantverksfestivalen', -5, ['Fritid och konsument'], 'Publikmässa', length=3)], "next_rest_url": None}
+    sm(5, 'Sy- &#038; Hantverksfestivalen', -5, ['Fritid och konsument'], 'Publikmässa', length=3),
+    # Audit item JF-003: an event in the field whose address isn't http or https (harmless here) is left out altogether
+    {**sm(6, 'Elektronikdagen Göteborg', 20, ['Industri'], 'Fackmässa', venue='Svenska Mässan', excerpt='För dig som är software engineer.'), 'url': 'javascript:void(0)'}], "next_rest_url": None}
 
 def wp(id, title, start, excerpt='', cancelled=False, length=1):
     return {"id": id, "title": {"rendered": title}, "link": f"https://www.malmomassan.se/calendar/{id}/", "excerpt": {"rendered": f"<p>{excerpt}</p>"},
@@ -92,6 +94,8 @@ async def main():
         check('events in the field, soonest first, four at a time', got == ['Øredev Developers Conference', 'Jobbmässa i Göteborg', 'Embedded Expo Väst', 'Datacenter Forum Stockholm'], got)
         text = await pg.locator('#events').inner_text()
         check('the count of all matching events', (await pg.locator('#events .ev-n').inner_text()) == '5')
+        bad = await pg.evaluate("() => [...document.querySelectorAll('#events a[href]')].map(a => a.getAttribute('href')).filter(h => !/^https?:/i.test(h))")
+        check('an event whose address is not http or https is left out, and no event link uses another scheme', bad == [] and 'Elektronikdagen' not in await pg.locator('#events').inner_text(), bad)
         check('the panel comes after the first three employers, so the jobs come first', await pg.evaluate("""(() => { const ev = document.getElementById('events'), cards = [...document.querySelectorAll('#list > article.co')];
           return ev.parentElement.id === 'list' && cards.length > 0 && ev.previousElementSibling === cards[Math.min(2, cards.length - 1)]; })()"""))
         check('public fairs, other fields, school fairs, cancelled and past events are left out',

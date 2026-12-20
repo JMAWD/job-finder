@@ -102,7 +102,7 @@ async function evStockholm() {
     for (const e of json.events || []) {
       if (e.hide_from_listings) continue;
       const venue = deHtml(e.venue?.venue) || "Stockholmsmässan", v = EV_VENUES[fold(venue)] || { city: venue }, title = deHtml(e.title);
-      out.push({ id: "sm" + e.id, src: "sm", title, url: e.url, start: (e.start_date || "").slice(0, 10), end: (e.end_date || e.start_date || "").slice(0, 10),
+      out.push({ id: "sm" + e.id, src: "sm", title, url: webUrl(e.url), start: (e.start_date || "").slice(0, 10), end: (e.end_date || e.start_date || "").slice(0, 10),
         venue, city: v.city, lat: v.lat, lon: v.lon, cats: (e.categories || []).map(c => deHtml(c.name)),
         kind: evKind((e.tags || []).map(x => deHtml(x.name)).join(" "), title), text: evText(e.excerpt || e.description) });
     }
@@ -118,7 +118,7 @@ async function evWordpress(src, host, venueKey, venue) {
     for (const e of json) {
       const m = e.meta_box || {}, title = deHtml(e.title?.rendered), start = (m.event_start_date_min || "").slice(0, 10);
       if (!start || m.hide_from_archive === "1" || m.is_cancelled === "1") continue;
-      out.push({ id: src + e.id, src, title, url: e.link, start, end: (m.event_end_date_max || start).slice(0, 10), venue, city: v.city, lat: v.lat, lon: v.lon,
+      out.push({ id: src + e.id, src, title, url: webUrl(e.link), start, end: (m.event_end_date_max || start).slice(0, 10), venue, city: v.city, lat: v.lat, lon: v.lon,
         cats: [], kind: evKind("", title, "trade"), text: evText(e.excerpt?.rendered) });
     }
     if (page >= +(r.headers.get("x-wp-totalpages") || 1)) break;
@@ -137,7 +137,7 @@ async function evVisitSweden() {
     const start = String(val(e["schema:startDate"])).slice(0, 10); if (!start) continue;
     const geo = g.find(n => n["@id"] && n["@id"] === val(e["schema:geo"])) || {}, place = g.find(n => n["schema:addressLocality"]);
     const lat = +val(geo["schema:latitude"]), lon = +val(geo["schema:longitude"]), title = deHtml(val(e["schema:name"]));
-    out.push({ id: "vs" + (c.entryId || e["@id"]), src: "vs", title, url: String(val(e["schema:url"])) || "", start, end: String(val(e["schema:endDate"]) || start).slice(0, 10),
+    out.push({ id: "vs" + (c.entryId || e["@id"]), src: "vs", title, url: webUrl(String(val(e["schema:url"]) || "")), start, end: String(val(e["schema:endDate"]) || start).slice(0, 10),
       venue: "", city: place ? deHtml(val(place["schema:addressLocality"])) : "", lat: lat || undefined, lon: lon || undefined, cats: [], kind: "jobfair", text: evText(val(e["schema:description"])) });
   }
   return out;
@@ -227,7 +227,7 @@ function evItemHtml(e) {
   const where = [e.venue, e.city && !fold(e.venue).includes(fold(e.city)) ? e.city : ""].filter(Boolean).join(", ");
   const dist = e.km === null ? "" : e.km <= EV_NEAR_KM ? t("ev.near") : t("ev.km", { n: e.km });
   return `<li class="ev"><div class="ev-day" aria-hidden="true"><b>${d}</b><span>${esc(MONTHS[L()][m - 1])}</span></div>
-    <div class="ev-main"><a class="ev-name" href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>
+    <div class="ev-main">${webUrl(e.url) ? `<a class="ev-name" href="${esc(webUrl(e.url))}" target="_blank" rel="noopener">${esc(e.title)}</a>` : `<span class="ev-name">${esc(e.title)}</span>`}
       <div class="ev-meta"><span class="kind">${esc(t("ev.k." + e.kind))}</span><span>${esc([evDates(e), where, dist].filter(Boolean).join(" · "))}</span></div>
       <div class="ev-why">${esc(e.why)}</div></div></li>`;
 }
