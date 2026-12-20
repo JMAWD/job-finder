@@ -14,6 +14,8 @@ from urllib.parse import urlsplit
 # config.json.
 CONNECT = ['https://jobsearch.api.jobtechdev.se', 'https://links.api.jobtechdev.se', 'https://historical.api.jobtechdev.se',
            'https://stockholmsmassan.se', 'https://www.kistamassan.se', 'https://www.malmomassan.se', 'https://data.visitsweden.com']
+# Employer logos, from Arbetsförmedlingen's logo service (logo_url in JobTech's ads)
+IMG = ['https://arbetsformedlingen.se']
 PLACEHOLDER = '<!--__CSP__-->'
 META = re.compile(r'<meta http-equiv="Content-Security-Policy" content="[^"]*">')
 SCRIPT = re.compile(r'<script>(.*?)</script>', re.S)
@@ -33,7 +35,7 @@ def policy(page, extra=()):
         "default-src 'none'",
         f'script-src {hashes}',
         "style-src 'unsafe-inline'",      # the page's own <style> and style="" attributes; no style sheets from elsewhere
-        'img-src data:',                  # the icon is a data: address
+        'img-src data: ' + ' '.join(IMG),  # the icon is a data: address; employer logos come from IMG
         f'connect-src {connect}',
         "base-uri 'none'",
         "form-action 'none'",

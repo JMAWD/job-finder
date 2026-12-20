@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wr2eOxaYWOSk2bpUXli6qZu1D19nar7ED9mwo5K5jp8=' 'sha256-oq49ZyGVWGZdxpTAaR8msq6H6O1kN3ASMmHNs9Zmq0g=' 'sha256-WogDZeBQghdY1aV7B7fFboeLZ4HonQPaibljiWZBn2A=' 'sha256-BOT1ikp6IBlB4s/37JwJ2E8OAIZUWq3Pm05hqNKRWt8='; style-src 'unsafe-inline'; img-src data:; connect-src https://jobsearch.api.jobtechdev.se https://links.api.jobtechdev.se https://historical.api.jobtechdev.se https://stockholmsmassan.se https://www.kistamassan.se https://www.malmomassan.se https://data.visitsweden.com https://jobfinderaokuqyuj-tailor.functions.fnc.fr-par.scw.cloud; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wr2eOxaYWOSk2bpUXli6qZu1D19nar7ED9mwo5K5jp8=' 'sha256-oq49ZyGVWGZdxpTAaR8msq6H6O1kN3ASMmHNs9Zmq0g=' 'sha256-WogDZeBQghdY1aV7B7fFboeLZ4HonQPaibljiWZBn2A=' 'sha256-MNccVob6IxlI6m7LJzr5NzowVaPT3SS/GI6H9ZkVKbs='; style-src 'unsafe-inline'; img-src data: https://arbetsformedlingen.se; connect-src https://jobsearch.api.jobtechdev.se https://links.api.jobtechdev.se https://historical.api.jobtechdev.se https://stockholmsmassan.se https://www.kistamassan.se https://www.malmomassan.se https://data.visitsweden.com https://jobfinderaokuqyuj-tailor.functions.fnc.fr-par.scw.cloud; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Job Finder</title>
 <meta name="description" content="Free job search for Sweden. Search Platsbanken and other job sites by place and keywords, see who is hiring, and keep track of your applications. No account needed.">
@@ -2469,6 +2469,9 @@ const adUrl = id => `https://arbetsformedlingen.se/platsbanken/annonser/${id}`;
 // doesn't stop a javascript: or data: address. webUrl keeps an absolute http or https address exactly as written and
 // turns anything else into "". linkHref also allows mailto: with one well-formed address, as the apply fields use.
 const EMAIL_OK = /^[^\s@<>"'()\\,;:?&=#/%]+@[^\s@<>"'()\\,;:?&=#/%]+\.[^\s@<>"'()\\,;:?&=#/%]+$/;
+// A logo that doesn't load is removed rather than shown broken. One listener for all of them, because the page's
+// Content Security Policy doesn't run onerror="" written into the markup
+document.addEventListener("error", e => { const el = e.target; if (el instanceof HTMLImageElement && el.classList.contains("logo")) el.remove(); }, true);
 function webUrl(u) {
   const s = typeof u === "string" ? u.trim() : "";
   if (!s || /[\u0000-\u001f\u007f\s]/.test(s)) return "";
@@ -3378,7 +3381,7 @@ function companyHtml(c) {
     <div class="co-row">
       <button class="exp" type="button" data-act="toggle" aria-expanded="${isOpen}" aria-controls="pn-${id}" aria-label="${esc(t("showroles", { name: coName(c) }))}">${CHEVRON}</button>
       <div class="co-main" data-act="toggle">
-        <h2>${c.logo ? `<img class="logo" src="${esc(c.logo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}<span>${esc(coName(c))}</span>${chips.join("")}</h2>
+        <h2>${webUrl(c.logo) ? `<img class="logo" src="${esc(webUrl(c.logo))}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}<span>${esc(coName(c))}</span>${chips.join("")}</h2>
         <div class="quick">${quick.join("")}</div>
         <div class="roles-preview">${preview}</div>
       </div>
