@@ -1421,7 +1421,7 @@ const I18N = {
   "bk.ok": ["Restored {apps}, {contacts} and {hidden}. Anything you already had is kept.", "Läste in {apps}, {contacts} och {hidden}. Det du redan hade finns kvar."],
   "bk.apps1": ["{n} tracked role", "{n} jobb"], "bk.appsN": ["{n} tracked roles", "{n} jobb"], "bk.ppl1": ["{n} contact", "{n} kontakt"], "bk.pplN": ["{n} contacts", "{n} kontakter"],
   "bk.hid1": ["{n} hidden employer", "{n} dold arbetsgivare"], "bk.hidN": ["{n} hidden employers", "{n} dolda arbetsgivare"],
-  "bk.notours": ["That file isn't a Job Finder backup.", "Filen är ingen säkerhetskopia från Job Finder."], "bk.unreadable": ["The file couldn't be read.", "Filen gick inte att läsa."],
+  "bk.notours": ["That file isn't a Job Finder backup.", "Filen är ingen säkerhetskopia från Job Finder."], "bk.newer": ["This backup is from a newer version of Job Finder. Open the latest Job Finder and restore it there.", "Säkerhetskopian är från en nyare version av Job Finder. Öppna senaste Job Finder och återställ den där."], "bk.toobig": ["That file is too large to be a Job Finder backup (over 20 MB).", "Filen är för stor för att vara en säkerhetskopia från Job Finder (över 20 MB)."], "bk.unreadable": ["The file couldn't be read.", "Filen gick inte att läsa."],
   "bk.nostore": ["Your browser blocked saving, so the restored data is lost when you close the page.", "Webbläsaren blockerade sparandet, så det inlästa försvinner när du stänger sidan."],
 
   // Fixed labels
@@ -2689,39 +2689,76 @@ function downloadBackup() {
   downloadBlob(JSON.stringify({ app: "job-finder", version: 1, exported: new Date().toISOString(), data }, null, 1), `job-finder-backup-${today()}.json`, "application/json");
   store.set("jf-backup-at", today()); store.set("jf-backup-time", new Date().toISOString()); backupMsg = null; renderApps();
 }
+// A backup is read in full and checked before anything changes, so a broken or crafted file either restores what is
+// real in it or changes nothing. Keys that could change how objects behave (__proto__, constructor, prototype) are
+// dropped while parsing, every field is rebuilt from the known ones with their types and lengths, and links keep only
+// http, https and real email addresses. Anything already saved here wins, as before.
+const BACKUP_VERSION = 1, MAX_BACKUP_BYTES = 20 * 1024 * 1024, BAD_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+const str = (v, max) => typeof v === "string" ? v.slice(0, max) : typeof v === "number" ? String(v).slice(0, max) : "";
+const isDay = v => typeof v === "string" && /^\d{4}-\d{2}-\d{2}/.test(v) ? v.slice(0, 30) : undefined;
+function cleanSnap(x) {
+  if (!x || typeof x !== "object" || Array.isArray(x)) return undefined;
+  const contacts = (Array.isArray(x.contacts) ? x.contacts : []).filter(c => c && typeof c === "object" && !Array.isArray(c)).slice(0, 3)
+    .map(c => ({ n: str(c.n, 200), t: str(c.t, 200), kind: str(c.kind, 30), e: emailOk(c.e), p: str(c.p, 40) }));
+  return { title: str(x.title, 300), company: str(x.company, 200), companyKey: str(x.companyKey, 200), url: webUrl(x.url), apply: linkHref(x.apply),
+    deadline: isDay(x.deadline) || "", muni: str(x.muni, 100), pub: isDay(x.pub) || "", field: str(x.field, 100), fieldId: str(x.fieldId, 40), contacts };
+}
+function readBackup(text) {
+  let b;
+  try { b = JSON.parse(text, (k, v) => BAD_KEYS.has(k) ? undefined : v); } catch { return { error: "bk.notours" }; }
+  const isObj = v => v && typeof v === "object" && !Array.isArray(v);
+  if (!isObj(b) || b.app !== "job-finder" || !isObj(b.data)) return { error: "bk.notours" };
+  if (b.version !== undefined && !(Number.isInteger(b.version) && b.version >= 1)) return { error: "bk.notours" };
+  if ((b.version || 1) > BACKUP_VERSION) return { error: "bk.newer" };
+  const d = b.data, ch = { apps: {}, hidden: [], people: {}, links: {}, tailor: {}, writes: [], mentor: null, mtAns: null }, n = { apps: 0, people: 0, hidden: 0 };
+  if (isObj(d.apps)) for (const [id, x] of Object.entries(d.apps)) {
+    if (!isObj(x) || (x.status && !STATUSES.includes(x.status)) || id.length > 100) continue;
+    const cur = apps[id];
+    if (!cur || str(x.updatedAt, 40) > (cur.updatedAt || "")) { ch.apps[id] = { status: x.status || "", note: str(x.note, 5000), updatedAt: str(x.updatedAt, 40), snap: cleanSnap(x.snap),
+      appliedAt: isDay(x.appliedAt), followedUp: isDay(x.followedUp), nudgeAfter: isDay(x.nudgeAfter) }; n.apps++; }
+  }
+  if (Array.isArray(d.hidden)) for (const k of d.hidden) if (typeof k === "string" && k.length <= 200 && !hidden.has(k) && !ch.hidden.includes(k)) { ch.hidden.push(k); n.hidden++; }
+  if (isObj(d.people)) for (const [k, list] of Object.entries(d.people)) {
+    if (!Array.isArray(list) || k.length > 200) continue;
+    const cur = [...(people[k] || [])], keys = new Set(cur.map(contactKey)); let added = 0;
+    for (const p of list) if (isObj(p) && p.n && !keys.has(contactKey(p))) {
+      cur.push({ n: str(p.n, 200), t: str(p.t, 200), e: str(p.e, 200), p: str(p.p, 40), ...(normLi(p.li) ? { li: normLi(p.li) } : {}), added: isDay(p.added) || today() });
+      keys.add(contactKey(p)); n.people++; added++;
+    }
+    if (added) ch.people[k] = cur;
+  }
+  if (isObj(d.links)) for (const [k, m] of Object.entries(d.links)) if (isObj(m) && k.length <= 200) {
+    const merged = { ...m, ...(links[k] || {}) };
+    ch.links[k] = Object.fromEntries(Object.entries(merged).filter(([, u]) => normLi(u)).map(([ck, u]) => [ck, normLi(u)]));
+  }
+  if (isObj(d.seen)) ch.writes.push(["jf-seen", { ...d.seen, ...store.get("jf-seen", {}) }]);
+  if (isObj(d.search) && !store.get("jf-search", null)) ch.search = d.search;
+  if (typeof d.cv === "string" && d.cv.trim() && !store.get("jf-cv", "").trim()) ch.writes.push(["jf-cv", d.cv.slice(0, 100000)]);
+  if (isObj(d.tailor)) for (const [id, x] of Object.entries(d.tailor)) if (isObj(x) && !tailorStore[id]) ch.tailor[id] = { ad: typeof x.ad === "string" ? x.ad : undefined, extra: str(x.extra, 2000), ...(x.facts ? { facts: str(x.facts, 3000) } : {}), lang: x.lang === "en" ? "en" : x.lang === "sv" ? "sv" : undefined, lastTask: TASKS.includes(x.lastTask) ? x.lastTask : undefined, out: isObj(x.out) ? Object.fromEntries(Object.entries(x.out).filter(([k, o]) => TASKS.includes(k) && isObj(o) && typeof o.text === "string")) : {} };
+  if (validMentor(d.mentor) && !mentor) ch.mentor = { at: str(d.mentor.at, 40), lang: d.mentor.lang === "en" ? "en" : "sv", cvHash: str(d.mentor.cvHash, 100), data: d.mentor.data, counts: null };
+  if (isObj(d.mentorAnswers) && !store.get("jf-mentor-ans", null)) { ch.mtAns = { ...mtAns }; for (const [k, opts] of MT_Q) if (opts.includes(d.mentorAnswers[k])) ch.mtAns[k] = d.mentorAnswers[k]; }
+  return { ch, n };
+}
 function restoreBackup(file) {
+  const done = (ok, text) => { backupMsg = { ok, text }; renderApps(); };
+  if (file.size > MAX_BACKUP_BYTES) return done(false, t("bk.toobig"));
   const reader = new FileReader();
-  reader.onerror = () => { backupMsg = { ok: false, text: t("bk.unreadable") }; renderApps(); };
+  reader.onerror = () => done(false, t("bk.unreadable"));
   reader.onload = () => {
-    let b;
-    try { b = JSON.parse(reader.result); } catch { backupMsg = { ok: false, text: t("bk.notours") }; return renderApps(); }
-    if (!b || b.app !== "job-finder" || !b.data || typeof b.data !== "object") { backupMsg = { ok: false, text: t("bk.notours") }; return renderApps(); }
-    const d = b.data, isObj = v => v && typeof v === "object" && !Array.isArray(v);
-    let nApps = 0, nPeople = 0, nHidden = 0;
-    if (isObj(d.apps)) for (const [id, x] of Object.entries(d.apps)) {
-      if (!isObj(x) || (x.status && !STATUSES.includes(x.status))) continue;
-      const cur = apps[id];
-      const date = v => typeof v === "string" && /^\d{4}-\d{2}-\d{2}/.test(v) ? v : undefined;
-      if (!cur || (x.updatedAt || "") > (cur.updatedAt || "")) { apps[id] = { status: x.status || "", note: String(x.note || ""), updatedAt: x.updatedAt || "", snap: isObj(x.snap) ? x.snap : undefined,
-        appliedAt: date(x.appliedAt), followedUp: date(x.followedUp), nudgeAfter: date(x.nudgeAfter) }; nApps++; }
-    }
-    if (Array.isArray(d.hidden)) for (const k of d.hidden) if (typeof k === "string" && !hidden.has(k)) { hidden.add(k); nHidden++; }
-    if (isObj(d.people)) for (const [k, list] of Object.entries(d.people)) {
-      if (!Array.isArray(list)) continue;
-      const cur = people[k] || [], keys = new Set(cur.map(contactKey));
-      for (const p of list) if (isObj(p) && p.n && !keys.has(contactKey(p))) { cur.push({ n: String(p.n), t: String(p.t || ""), e: String(p.e || ""), p: String(p.p || ""), ...(normLi(p.li) ? { li: normLi(p.li) } : {}), added: p.added || today() }); keys.add(contactKey(p)); nPeople++; }
-      people[k] = cur;
-    }
-    if (isObj(d.links)) for (const [k, m] of Object.entries(d.links)) if (isObj(m)) { links[k] = { ...m, ...(links[k] || {}) }; for (const [ck, u] of Object.entries(links[k])) if (!normLi(u)) delete links[k][ck]; }
-    if (isObj(d.seen)) store.set("jf-seen", { ...d.seen, ...store.get("jf-seen", {}) });
-    if (isObj(d.search) && !store.get("jf-search", null)) { store.set("jf-search", d.search); fillForm(d.search); }
-    if (typeof d.cv === "string" && d.cv.trim() && !store.get("jf-cv", "").trim()) store.set("jf-cv", d.cv);
-    if (isObj(d.tailor)) { for (const [id, x] of Object.entries(d.tailor)) if (isObj(x) && !tailorStore[id]) tailorStore[id] = { ad: typeof x.ad === "string" ? x.ad : undefined, extra: String(x.extra || ""), ...(x.facts ? { facts: String(x.facts).slice(0, 3000) } : {}), lang: x.lang === "en" ? "en" : x.lang === "sv" ? "sv" : undefined, lastTask: TASKS.includes(x.lastTask) ? x.lastTask : undefined, out: isObj(x.out) ? Object.fromEntries(Object.entries(x.out).filter(([k, o]) => TASKS.includes(k) && isObj(o) && typeof o.text === "string")) : {} }; saveTailor(); }
-    if (validMentor(d.mentor) && !mentor) { mentor = { at: String(d.mentor.at || ""), lang: d.mentor.lang === "en" ? "en" : "sv", cvHash: String(d.mentor.cvHash || ""), data: d.mentor.data, counts: null }; store.set("jf-mentor", mentor); }
-    if (isObj(d.mentorAnswers) && !store.get("jf-mentor-ans", null)) { for (const [k, opts] of MT_Q) if (opts.includes(d.mentorAnswers[k])) mtAns[k] = d.mentorAnswers[k]; store.set("jf-mentor-ans", mtAns); }
+    let r;
+    try { r = readBackup(reader.result); } catch (err) { console.warn("Backup not read", err); r = { error: "bk.notours" }; }
+    if (r.error) return done(false, t(r.error));
+    // Everything was read and checked: now it changes, all in one go
+    const { ch, n } = r;
+    Object.assign(apps, ch.apps); for (const k of ch.hidden) hidden.add(k); Object.assign(people, ch.people); Object.assign(links, ch.links);
+    for (const [k, v] of ch.writes) store.set(k, v);
+    if (ch.search) { store.set("jf-search", ch.search); fillForm(ch.search); }
+    if (Object.keys(ch.tailor).length) { Object.assign(tailorStore, ch.tailor); saveTailor(); }
+    if (ch.mentor) { mentor = ch.mentor; store.set("jf-mentor", mentor); }
+    if (ch.mtAns) { Object.assign(mtAns, ch.mtAns); store.set("jf-mentor-ans", mtAns); }
     const ok = [store.set("jf-apps", apps), store.set("jf-hidden", [...hidden]), store.set("jf-people", people), store.set("jf-links", links)].every(Boolean);
     store.set("jf-bk-first", today()); bkFirst = null;   // someone restoring a copy doesn't need the reminder to make one
-    backupMsg = { ok, text: ok ? t("bk.ok", { apps: tn(nApps, "bk.apps1", "bk.appsN"), contacts: tn(nPeople, "bk.ppl1", "bk.pplN"), hidden: tn(nHidden, "bk.hid1", "bk.hidN") }) : t("bk.nostore") };
+    backupMsg = { ok, text: ok ? t("bk.ok", { apps: tn(n.apps, "bk.apps1", "bk.appsN"), contacts: tn(n.people, "bk.ppl1", "bk.pplN"), hidden: tn(n.hidden, "bk.hid1", "bk.hidN") }) : t("bk.nostore") };
     render(); renderMentor();
   };
   reader.readAsText(file);

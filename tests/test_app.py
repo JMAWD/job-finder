@@ -389,6 +389,34 @@ async def main():
         await pg.set_input_files('#bk-file', backup); await pg.wait_for_timeout(300)
         check('backup restores', 'Restored 1 tracked role' in await pg.locator('#backup [role=status]').inner_text())
         check('backup keeps the date applied', bool(await pg.evaluate(applied_at)))
+        # Audit item JF-003: a crafted or broken backup can't plant a link, change how the saved data behaves, or leave half a
+        # restore behind. The files are built here; nothing in them is harmful beyond what the page must refuse
+        def bk_file(data, version=1, name='crafted.json'):
+            return {'name': name, 'mimeType': 'application/json', 'buffer': json.dumps({'app': 'job-finder', 'version': version, 'exported': '2026-12-01T10:00:00Z', 'data': data}).encode()}
+        saved = "JSON.stringify(['jf-apps', 'jf-people', 'jf-links', 'jf-hidden'].map(k => localStorage.getItem(k)))"
+        before = await pg.evaluate(saved)
+        await pg.set_input_files('#bk-file', bk_file({'apps': {'101': {'status': 'Interview', 'updatedAt': '2099-01-01'}}}, version=99)); await pg.wait_for_timeout(300)
+        check('a backup from a newer version is refused and changes nothing', 'newer version' in await pg.locator('#backup [role=status]').inner_text() and await pg.evaluate(saved) == before,
+              await pg.locator('#backup [role=status]').inner_text())
+        await pg.set_input_files('#bk-file', {'name': 'big.json', 'mimeType': 'application/json', 'buffer': b'{"app":"job-finder","version":1,"data":{"cv":"' + b'x' * (21 * 1024 * 1024) + b'"}}'}); await pg.wait_for_timeout(300)
+        check('a backup over 20 MB is refused and changes nothing', 'too large' in await pg.locator('#backup [role=status]').inner_text() and await pg.evaluate(saved) == before,
+              await pg.locator('#backup [role=status]').inner_text())
+        crafted = {'apps': json.loads('{"__proto__": {"status": "Applied", "note": "x", "updatedAt": "2099-01-01"}, "777": {"status": "Applied", "note": "ok", "updatedAt": "2026-11-30", "appliedAt": "2026-11-30", '
+                                      '"snap": {"title": "Kontrollerad roll", "company": "Testbolaget", "url": "javascript:void(0)", "apply": "data:text/html,x", "muni": "Göteborg", "deadline": "2026-12-30", '
+                                      '"contacts": [{"n": "Ada", "e": "ada@test.example", "p": "+46 70 000 00 00", "kind": "contact"}, {"n": "Bad", "e": "javascript:void(0)"}], "extra": "dropped"}}}'),
+                   'links': json.loads('{"__proto__": {"x": "https://www.linkedin.com/in/someone"}}'),
+                   'people': json.loads('{"constructor": [{"n": "Eve"}]}')}
+        await pg.set_input_files('#bk-file', bk_file(crafted)); await pg.wait_for_timeout(300)
+        check('a crafted backup restores only the real role', 'Restored 1 tracked role' in await pg.locator('#backup [role=status]').inner_text(), await pg.locator('#backup [role=status]').inner_text())
+        protos = await pg.evaluate("[apps, links, people].map(o => Object.getPrototypeOf(o) === Object.prototype && !Object.hasOwn(o, '__proto__') && !Object.hasOwn(o, 'constructor'))")
+        check('__proto__ and constructor keys in a backup change nothing about the saved data', protos == [True, True, True] and await pg.evaluate("apps.status === undefined && people.constructor === Object"), protos)
+        snap = await pg.evaluate("apps['777'].snap")
+        check('a restored role keeps only known fields, and its links only if they are http, https or a real email',
+              snap.get('url') == '' and snap.get('apply') == '' and 'extra' not in snap and snap.get('title') == 'Kontrollerad roll'
+              and [c.get('e') for c in snap.get('contacts', [])] == ['ada@test.example', ''], snap)
+        await pg.click('#tab-app'); await pg.wait_for_timeout(200)
+        check('My applications shows the restored role with no unsafe link', 'Kontrollerad roll' in await pg.locator('#apps').inner_text() and await pg.evaluate(SAFE_HREFS) == [], await pg.evaluate(SAFE_HREFS))
+        await pg.evaluate("() => { delete apps['777']; store.set('jf-apps', apps); }")
         await pg.click('#tab-res')
 
         STATE['offline'] = True; await pg.fill('#place', 'Lund')
