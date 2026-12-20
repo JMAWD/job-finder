@@ -1040,6 +1040,7 @@ const I18N = {
   "tl.load": ["Load from file", "Hämta från fil"],
   "tl.loaded": ["Loaded {name}. Check that the text looks right.", "Hämtade {name}. Kontrollera att texten ser rätt ut."],
   "tl.loadfail": ["Couldn't read that file. Open it in Word, select all, copy and paste it here.", "Kunde inte läsa filen. Öppna den i Word, markera allt, kopiera och klistra in här."],
+  "tl.bigfile": ["That file is too large to be a CV (over 10 MB, or more than 100,000 characters of text). Open it, copy the CV text and paste it here.", "Filen är för stor för att vara ett CV (över 10 MB eller mer än 100 000 tecken text). Öppna den, kopiera CV-texten och klistra in här."],
   "tl.pdf": ["PDF files can't be read here. Open the PDF, select all the text, copy and paste it here, or save the CV as a Word file.", "PDF-filer går inte att läsa här. Öppna PDF:en, markera all text, kopiera och klistra in här, eller spara CV:t som Word-fil."],
   "tl.code": ["Access code", "Åtkomstkod"], "tl.lang": ["Write in", "Skriv på"],
   "tl.code.hint": ["The AI step is a free beta. Ask {who} for an access code.", "AI-steget är en gratis beta. Be {who} om en åtkomstkod."],
@@ -3104,6 +3105,34 @@ function mdHtml(text, ann = null, sources = false) {
 const plainText = md => md.split("\n").filter(l => !RULE.test(l)).join("\n").replace(/\n{3,}/g, "\n\n").replace(/^\s*#{1,6}\s+/gm, "").replace(/\*\*(.+?)\*\*/g, "$1").replace(/^\s*[-*]\s+/gm, "• ").trim();
 
 /* ---------- Reading a .docx CV in the browser (a .docx file is a zip with the text in word/document.xml) ---------- */
+// Limits for a CV read from a file. A real CV, even a Word file with a photo, is far below them; past them the file is
+// refused rather than allowed to fill the memory or freeze the page. The text limit is well above what the server takes.
+const MAX_CV_FILE = 10 * 1024 * 1024, MAX_CV_XML = 8 * 1024 * 1024, MAX_CV_TEXT = 100000;
+const tooBig = () => Object.assign(new Error("file too large"), { code: "too_big" });
+// Unpacks a deflated part, stopping as soon as it grows past `cap` bytes, so a small file can't expand without end
+async function inflateCapped(data, cap) {
+  const reader = new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw")).getReader(), parts = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.length;
+    if (total > cap) { reader.cancel().catch(() => {}); throw tooBig(); }
+    parts.push(value);
+  }
+  const out = new Uint8Array(total); let at = 0;
+  for (const part of parts) { out.set(part, at); at += part.length; }
+  return out;
+}
+// Reads a CV from a chosen file: { text } or { error: the message key }. The saved CV only changes once this succeeds.
+async function readCvFile(f) {
+  if (/\.pdf$/i.test(f.name)) return { error: "tl.pdf" };
+  if (f.size > MAX_CV_FILE) return { error: "tl.bigfile" };
+  try {
+    const text = /\.docx$/i.test(f.name) ? await docxText(await f.arrayBuffer()) : await f.text();
+    return text.length > MAX_CV_TEXT ? { error: "tl.bigfile" } : { text };
+  } catch (err) { return { error: err && err.code === "too_big" ? "tl.bigfile" : "tl.loadfail" }; }
+}
 async function docxText(buf) {
   const u8 = new Uint8Array(buf), dv = new DataView(buf);
   let eocd = -1;
@@ -3111,14 +3140,18 @@ async function docxText(buf) {
   if (eocd < 0) throw new Error("not a zip");
   let p = dv.getUint32(eocd + 16, true);
   for (let n = dv.getUint16(eocd + 10, true); n > 0; n--) {
-    if (dv.getUint32(p, true) !== 0x02014b50) break;
+    // Every offset the file gives is checked against its length; a file that points outside itself is broken
+    if (p + 46 > u8.length || dv.getUint32(p, true) !== 0x02014b50) break;
     const method = dv.getUint16(p + 10, true), size = dv.getUint32(p + 20, true), nlen = dv.getUint16(p + 28, true), xlen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
     const name = new TextDecoder().decode(u8.subarray(p + 46, p + 46 + nlen));
     if (name === "word/document.xml") {
+      if (off + 30 > u8.length) throw new Error("broken zip");
       const start = off + 30 + dv.getUint16(off + 26, true) + dv.getUint16(off + 28, true);
+      if (start + size > u8.length) throw new Error("broken zip");
       let data = u8.subarray(start, start + size);
-      if (method === 8) data = new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+      if (method === 8) data = await inflateCapped(data, MAX_CV_XML);
       else if (method !== 0) throw new Error("unsupported compression");
+      else if (data.length > MAX_CV_XML) throw tooBig();
       const doc = new DOMParser().parseFromString(new TextDecoder().decode(data), "application/xml");
       const lines = [];
       for (const para of doc.getElementsByTagName("w:p")) {
@@ -4087,12 +4120,9 @@ function onTailorInput(e) {
 }
 async function onTailorFile(e) {
   const f = e.target.files[0]; if (!f) return;
-  const msg = $("tl-cvmsg");
-  try {
-    const text = /\.docx$/i.test(f.name) ? await docxText(await f.arrayBuffer()) : /\.pdf$/i.test(f.name) ? null : await f.text();
-    if (text === null) { msg.textContent = t("tl.pdf"); return; }
-    $("tl-cv").value = text; store.set("jf-cv", text); msg.textContent = t("tl.loaded", { name: f.name });
-  } catch { msg.textContent = t("tl.loadfail"); }
+  const msg = $("tl-cvmsg"), r = await readCvFile(f);
+  if (r.error) msg.textContent = t(r.error);
+  else { $("tl-cv").value = r.text; store.set("jf-cv", r.text); msg.textContent = t("tl.loaded", { name: f.name }); }
   e.target.value = "";
 }
 function initTailor() {
@@ -4496,11 +4526,9 @@ function mtSearch(q, all) {
 function mtSaveCv() { const el = $("mt-cv"); if (el && el.value !== mtCv()) store.set("jf-cv", el.value); }
 async function mtLoadFile(e) {
   const f = e.target.files[0]; if (!f) return;
-  try {
-    const text = /\.docx$/i.test(f.name) ? await docxText(await f.arrayBuffer()) : /\.pdf$/i.test(f.name) ? null : await f.text();
-    if (text === null) mt.cvMsg = t("tl.pdf");
-    else { store.set("jf-cv", text); mt.cvMsg = t("tl.loaded", { name: f.name }); mt.editing = true; }
-  } catch { mt.cvMsg = t("tl.loadfail"); }
+  const r = await readCvFile(f);
+  if (r.error) mt.cvMsg = t(r.error);
+  else { store.set("jf-cv", r.text); mt.cvMsg = t("tl.loaded", { name: f.name }); mt.editing = true; }
   e.target.value = "";
   renderMentorSide("#mt-cv"); renderMentorMain();
 }

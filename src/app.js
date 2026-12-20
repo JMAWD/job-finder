@@ -97,6 +97,7 @@ const I18N = {
   "tl.load": ["Load from file", "Hämta från fil"],
   "tl.loaded": ["Loaded {name}. Check that the text looks right.", "Hämtade {name}. Kontrollera att texten ser rätt ut."],
   "tl.loadfail": ["Couldn't read that file. Open it in Word, select all, copy and paste it here.", "Kunde inte läsa filen. Öppna den i Word, markera allt, kopiera och klistra in här."],
+  "tl.bigfile": ["That file is too large to be a CV (over 10 MB, or more than 100,000 characters of text). Open it, copy the CV text and paste it here.", "Filen är för stor för att vara ett CV (över 10 MB eller mer än 100 000 tecken text). Öppna den, kopiera CV-texten och klistra in här."],
   "tl.pdf": ["PDF files can't be read here. Open the PDF, select all the text, copy and paste it here, or save the CV as a Word file.", "PDF-filer går inte att läsa här. Öppna PDF:en, markera all text, kopiera och klistra in här, eller spara CV:t som Word-fil."],
   "tl.code": ["Access code", "Åtkomstkod"], "tl.lang": ["Write in", "Skriv på"],
   "tl.code.hint": ["The AI step is a free beta. Ask {who} for an access code.", "AI-steget är en gratis beta. Be {who} om en åtkomstkod."],

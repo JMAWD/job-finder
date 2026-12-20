@@ -6,7 +6,7 @@ Starts the same local server and fake AI as test_tailor.py and runs through the 
 Word file, access code errors, the advice and what was read from the CV, open-ad counts from Platsbanken, the four
 answers re-ranking roles and courses without a new AI call, the jump from a role to Find jobs, the CV shared with
 step 2, Swedish, a phone-sized screen, reloading and the backup."""
-import asyncio, hashlib, json, os, pathlib, re, subprocess, sys, tempfile, time, urllib.request
+import asyncio, hashlib, json, os, pathlib, re, subprocess, sys, tempfile, time, urllib.request, zipfile
 from urllib.parse import urlparse, parse_qs, quote
 from playwright.async_api import async_playwright
 
@@ -78,6 +78,13 @@ async def main():
             await pg.set_input_files('#mt-file', str(cvdoc)); await pg.wait_for_timeout(300)
             cv_loaded = await pg.input_value('#mt-cv')
             check('CV loaded from a Word file', cv_loaded.startswith('Kvalitetsingenjör\n') and 'Loaded cv.docx' in await m.locator('#mt-cvmsg').inner_text())
+            # Audit item JF-004: the Mentor reads files the same bounded way as step 2, so a file that unpacks to too much leaves the CV alone
+            bomb = tmp / 'bomb.docx'
+            with zipfile.ZipFile(bomb, 'w', zipfile.ZIP_DEFLATED) as z:
+                z.writestr('word/document.xml', '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>' + 'A' * (60 * 1024 * 1024) + '</w:t></w:r></w:p></w:body></w:document>')
+            await pg.set_input_files('#mt-file', str(bomb)); await pg.wait_for_timeout(1500)
+            kept = [await pg.input_value('#mt-cv') == cv_loaded, await pg.evaluate("JSON.parse(localStorage.getItem('jf-cv'))") == cv_loaded]
+            check('a Word file that unpacks to too much is refused and the CV kept', 'too large' in await m.locator('#mt-cvmsg').inner_text() and kept == [True, True], kept)
 
             await go.click()
             check('no code: asks for it', 'Enter your access code first' in await m.locator('.tl-err').inner_text() and await pg.evaluate('document.activeElement.id') == 'mt-code')
