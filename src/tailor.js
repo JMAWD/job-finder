@@ -555,14 +555,18 @@ function styleHtml(st) {
 }
 const cleanStyle = st => st && typeof st === "object" ? { even: !!st.even, words: (Array.isArray(st.words) ? st.words : []).slice(0, 10).map(w => String(w).slice(0, 40)), dashes: +st.dashes || 0, order: (Array.isArray(st.order) ? st.order : []).slice(0, 5).map(w => String(w).slice(0, 60)), echoes: (Array.isArray(st.echoes) ? st.echoes : []).slice(0, 6).map(w => String(w).slice(0, 120)) } : null;
 
-// server/factcheck.js and server/style.js, built into the page by build.py and compiled on first use. A browser too old
-// for their patterns goes without, and the panel says the edits weren't checked.
-const FACTCHECK_SRC = /*__FACTCHECK__*/;
-const STYLE_SRC = /*__STYLE__*/;
-let localCheck, localStyle;   // the compiled fact check module (factCheck, review, lineParts, trimAd …) and style check
-function compiled(src, pick) {
-  try { const module = { exports: {} }; new Function("module", "require", src)(module, () => TITLES); return pick(module.exports) || null; }
-  catch (err) { console.warn("A check can't run in this browser", err); return null; }
+// server/factcheck.js and server/style.js, each built into the page by build.py as its own script that defines a function
+// in JF_MODULES, run on first use. A browser too old for their patterns fails that script alone and goes without, and
+// the panel says the edits weren't checked.
+const FACTCHECK_SRC = "factcheck";
+const STYLE_SRC = "style";
+let localCheck, localStyle;   // the fact check module (factCheck, review, lineParts, trimAd …) and the style check
+function compiled(name, pick) {
+  try {
+    const make = window.JF_MODULES && window.JF_MODULES[name];
+    if (typeof make !== "function") throw new Error(`${name} didn't load`);
+    const module = { exports: {} }; make(module, module.exports, () => TITLES); return pick(module.exports) || null;
+  } catch (err) { console.warn("A check can't run in this browser", err); return null; }
 }
 const checks = () => (localCheck === undefined ? (localCheck = compiled(FACTCHECK_SRC, m => m.review ? m : null)) : localCheck) || null;
 const cleanCheck = c => c && Array.isArray(c.issues) ? { ok: !!c.ok, issues: c.issues.slice(0, 30).map(i => ({ kind: String(i.kind), text: String(i.text).slice(0, 200), ...(i.line ? { line: String(i.line).slice(0, 200) } : {}) })) } : null;

@@ -35,6 +35,7 @@ Open work: `project = JF AND statusCategory != Done`. Fetch only summary and sta
 | Fact check and sentence trace | `server/factcheck.js` |
 | Dash removal, style check | `server/style.js` |
 | Correction pass | `server/pipeline.js` |
+| Content Security Policy | `csp.py` |
 | Release (version bump, notes, deploy) | `release.py`, `docs/releases/`, `.github/workflows/release.yml` |
 | Monthly market data | `market.py`, `data/market.json`, `.github/workflows/market.yml` |
 
@@ -74,6 +75,7 @@ Full suite only before a release.
 - 2026-12-19: Links from JobTech, event calendars and backups pass `webUrl` or `linkHref` (`src/app.js`) when read and again where they become an href: http, https and one checked mailto only.
 - 2026-12-19: Backup restore reads and checks the whole file before changing anything (`readBackup`, `cleanSnap` in `src/app.js`): 20 MB cap, version check, `__proto__`/`constructor`/`prototype` keys dropped.
 - 2026-12-19: CV files read through `readCvFile` (`src/tailor.js`, used by step 2 and the Mentor): 10 MB file, 8 MB unpacked, 100,000 characters; zip offsets checked.
+- 2026-12-19: Content Security Policy in the page (`csp.py`, applied by `build.py`); fact and style checks built in as their own scripts (`JF_MODULES`), no `new Function`; policy tested in `tests/test_csp.py`, other suites use `bypass_csp`. New fetch hosts go in `csp.CONNECT`.
 
 ## Parked
 - Moving step 2, Mentor and server to a private repo (on hold).

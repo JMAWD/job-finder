@@ -157,7 +157,9 @@ async def weak_rings(pg, presses=110):
 
 async def beta_checks(browser, errors):
     """What a beta tester meets when things go wrong: failed searches, old results, feedback, backups. Then phone tabs, focus rings and zoom."""
-    ctx = await browser.new_context(locale='en-US', viewport={'width': 1280, 'height': 1000}, accept_downloads=True)
+    # bypass_csp: Playwright's string checks run through eval, which the page's policy forbids. The policy itself is
+    # tested with the real page in tests/test_csp.py
+    ctx = await browser.new_context(bypass_csp=True, locale='en-US', viewport={'width': 1280, 'height': 1000}, accept_downloads=True)
     down = {'links': False, 'hist': True}
     async def links_or_fail(route): return await (route.abort() if down['links'] else joblinks(route))
     async def hist_or_fail(route): return await (route.abort() if down['hist'] else history(route))
@@ -281,7 +283,7 @@ async def beta_checks(browser, errors):
 async def place_checks(browser, errors):
     """Ads that Platsbanken returns for a place but whose own address is somewhere else stay out, and so do the other job sites
     from those places. So do ads whose text says the job is somewhere else than their address. The English name Gothenburg is Göteborg."""
-    ctx = await browser.new_context(locale='en-US', viewport={'width': 1280, 'height': 1000})
+    ctx = await browser.new_context(bypass_csp=True, locale='en-US', viewport={'width': 1280, 'height': 1000})
     await ctx.route('https://jobsearch.api.jobtechdev.se/**', jobsearch)
     await ctx.route(EVENT_HOSTS, no_events)
     await ctx.route('https://links.api.jobtechdev.se/**', joblinks)
@@ -315,7 +317,7 @@ async def main():
     SHOTS.mkdir(parents=True, exist_ok=True)
     async with async_playwright() as p:
         browser = await p.chromium.launch()
-        ctx = await browser.new_context(locale='en-US', viewport={'width': 1280, 'height': 1000}, accept_downloads=True)
+        ctx = await browser.new_context(bypass_csp=True, locale='en-US', viewport={'width': 1280, 'height': 1000}, accept_downloads=True)
         await ctx.route('https://jobsearch.api.jobtechdev.se/**', jobsearch)
         await ctx.route(EVENT_HOSTS, no_events)
         await ctx.route('https://links.api.jobtechdev.se/**', joblinks)
