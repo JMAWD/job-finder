@@ -542,6 +542,11 @@ async def main():
             await dlg.locator('[data-tl=go]').click(); await pg.wait_for_selector('#tailor .tl-err', timeout=10000)
             check('server down: clear message', "Couldn't reach the tailoring server" in await dlg.locator('.tl-err').inner_text())
             await pg.unroute(SERVER + '/**')
+            # A request too large for the server (JF-002) gets its own message, not the one about the CV's length
+            await pg.route(SERVER + '/**', lambda r: r.fulfill(status=413, content_type='application/json', headers={'access-control-allow-origin': '*'}, body='{"error":"body_too_large"}'))
+            await dlg.locator('[data-tl=go]').click(); await pg.wait_for_function("() => (document.querySelector('#tailor .tl-err') || {}).textContent?.includes('too much to send')", timeout=10000)
+            check('too large: says to shorten the ad', 'Shorten the ad text' in await dlg.locator('.tl-err').inner_text())
+            await pg.unroute(SERVER + '/**')
 
             # Closing returns focus, and everything is still there next time
             await pg.keyboard.press('Escape')

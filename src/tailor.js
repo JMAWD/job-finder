@@ -440,7 +440,7 @@ function redrawTranslation(id, focusSel = ".translation-panel") {
   const role = document.querySelector(`article.role[data-ad="${CSS.escape(id)}"]`), company = role?.closest("article.co");
   if (company) rerenderCompany(company.dataset.id, focusSel);
 }
-const TRANSLATE_ERRORS = { bad_code: "tr.e.code", limit_reached: "tr.e.limit", ad_too_short: "tr.e.ad", too_long: "tr.e.ad", origin_not_allowed: "tr.e.origin", ai_timeout: "tr.e.timeout", ai_busy: "tr.e.service", ai_error: "tr.e.service", ai_empty: "tr.e.service", ai_unreachable: "tr.e.network" };
+const TRANSLATE_ERRORS = { bad_code: "tr.e.code", limit_reached: "tr.e.limit", ad_too_short: "tr.e.ad", too_long: "tr.e.ad", body_too_large: "tr.e.big", origin_not_allowed: "tr.e.origin", ai_timeout: "tr.e.timeout", ai_busy: "tr.e.service", ai_error: "tr.e.service", ai_empty: "tr.e.service", ai_unreachable: "tr.e.network" };
 async function runTranslation(id, code) {
   const job = jobFor(id); if (!job || !code) return;
   const state = { lang, busy: true, askCode: false, error: "", text: "" };
@@ -845,7 +845,8 @@ function closeTailor() {
   if (tl?.ctrl) tl.ctrl.abort();
   const d = $("tailor"); if (d.open) d.close();
 }
-const TL_ERRORS = { bad_code: "tl.e.code", limit_reached: "tl.e.limit", cv_too_short: "tl.e.cv", ad_too_short: "tl.e.ad", too_long: "tl.e.long", origin_not_allowed: "tl.e.origin", bad_json: "tl.e.other", bad_task: "tl.e.other" };
+const TL_ERRORS = { bad_code: "tl.e.code", limit_reached: "tl.e.limit", cv_too_short: "tl.e.cv", ad_too_short: "tl.e.ad", too_long: "tl.e.long", body_too_large: "tl.e.big", origin_not_allowed: "tl.e.origin", bad_json: "tl.e.other", bad_task: "tl.e.other",
+  bad_body: "tl.e.other", unknown_field: "tl.e.other", bad_field: "tl.e.other", use_json: "tl.e.other", internal_error: "tl.e.service" };
 async function generate() {
   if (!tl || tl.busy) return;
   const id = tl.id, task = tl.task, e = tlEntry(id);

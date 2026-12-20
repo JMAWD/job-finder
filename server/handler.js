@@ -26,6 +26,17 @@ const { cleanAd, trimAd } = require("./factcheck.js");
 // lines a listing shows) is accepted down to MIN_EXCERPT when the person has chosen to go ahead with it.
 // MAX_FACTS is for what the person adds that their CV leaves out, read as part of the CV.
 const MAX_CV = 20000, MAX_AD = 20000, MAX_EXTRA = 2000, MAX_FACTS = 3000, MIN_AD = 100, MIN_EXCERPT = 30;
+// The whole request, in bytes after any base64 decoding, checked before it is parsed. A CV at its limit plus a long ad
+// (cut to MAX_AD after cleaning, so it may arrive longer) in Swedish letters, which take two bytes each, fits well inside.
+const MAX_BODY = 256 * 1024, MAX_MODEL = 100;
+// The fields a request may carry, and their types. Anything else is refused, so a request can't smuggle in a prompt
+// or grow without limit. "model" is for compare.html, and is still only honoured when it is on AI_MODELS.
+const FIELDS = { code: "string", task: "string", lang: "string", cv: "string", extra: "string", facts: "string", job: "object", excerpt: "boolean", model: "string" };
+const JOB_FIELDS = { title: "string", employer: "string", text: "string" };
+// The one hard limit here. The CV has its own too_long answer further down, an access code longer than any real one is
+// simply not accepted, the ad is cut at a paragraph, and extra, facts, title and employer are cut to their lengths, all
+// as before; MAX_BODY bounds every one of them.
+const LIMITS = { model: MAX_MODEL };
 const usage = new Map();   // access code hash -> timestamps of recent requests (per running instance)
 
 const env = k => (process.env[k] || "").trim();
@@ -69,6 +80,34 @@ function header(event, name) {
   return k ? String(h[k]) : "";
 }
 
+const isPlain = v => v !== null && typeof v === "object" && !Array.isArray(v);
+// Checks the shape of a parsed request: a plain object with known fields of the right types and sizes. Returns null
+// when it is fine, or [status, error code] to answer with. Says nothing about which field, so the answer gives nothing away.
+function badShape(req) {
+  if (!isPlain(req)) return [400, "bad_body"];
+  for (const [k, v] of Object.entries(req)) {
+    if (!Object.hasOwn(FIELDS, k)) return [400, "unknown_field"];
+    if (FIELDS[k] === "object" ? !isPlain(v) : typeof v !== FIELDS[k]) return [400, "bad_field"];
+    if (LIMITS[k] && v.length > LIMITS[k]) return [413, "too_long"];
+  }
+  if (req.lang !== undefined && req.lang !== "sv" && req.lang !== "en") return [400, "bad_field"];
+  if (req.job) for (const [k, v] of Object.entries(req.job)) {
+    if (!Object.hasOwn(JOB_FIELDS, k)) return [400, "unknown_field"];
+    if (typeof v !== JOB_FIELDS[k]) return [400, "bad_field"];
+  }
+  return null;
+}
+// The request body as text, or null when it is larger than MAX_BODY bytes. Base64 is measured after decoding.
+function bodyText(event) {
+  const raw = event.body == null ? "" : String(event.body);
+  if (event.isBase64Encoded) {
+    if (raw.length > Math.ceil(MAX_BODY / 3) * 4 + 4) return null;
+    const buf = Buffer.from(raw, "base64");
+    return buf.length > MAX_BODY ? null : buf.toString("utf8");
+  }
+  return Buffer.byteLength(raw, "utf8") > MAX_BODY ? null : raw;
+}
+
 async function callModel(messages, model, { maxTokens = 2500, temperature = 0.4, timeout = 90000 } = {}) {
   const base = env("AI_BASE_URL") || "https://api.scaleway.ai/v1";
   const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), timeout);
@@ -89,19 +128,37 @@ async function callModel(messages, model, { maxTokens = 2500, temperature = 0.4,
   } finally { clearTimeout(timer); }
 }
 
+// Answers every request, even one that makes the code below fail in a way nobody planned for: the person gets a plain
+// "internal_error" and the log gets only that word and the kind of error, never its message, which could hold a CV.
 async function handle(event) {
-  const origin = header(event, "origin") || "null";
-  const allowed = list("ALLOWED_ORIGINS");
-  const okOrigin = allowed.includes("*") || allowed.includes(origin) ? origin : null;
+  let okOrigin = null;
+  try {
+    const origin = header(event, "origin") || "null", allowed = list("ALLOWED_ORIGINS");
+    okOrigin = allowed.includes("*") || allowed.includes(origin) ? origin : null;
+    return await handleRequest(event, okOrigin);
+  } catch (err) {
+    console.error(JSON.stringify({ result: "internal_error", kind: err && err.name || typeof err }));
+    return fail(500, "internal_error", okOrigin);
+  }
+}
+
+async function handleRequest(event, okOrigin) {
   const method = (event.httpMethod || "").toUpperCase();
   if (method === "OPTIONS") return okOrigin ? { statusCode: 204, headers: corsHeaders(okOrigin), body: "" } : { statusCode: 403, body: "" };
   if (!okOrigin) return fail(403, "origin_not_allowed", null);
   if (method !== "POST") return fail(405, "use_post", okOrigin);
   if (!env("AI_KEY") || !list("ACCESS_CODES").length) return fail(503, "not_configured", okOrigin);
 
+  // The page always sends JSON. A request that says it is something else is refused; one that says nothing is read as JSON.
+  const type = header(event, "content-type").split(";")[0].trim().toLowerCase();
+  if (type && type !== "application/json") return fail(415, "use_json", okOrigin);
+  const text = bodyText(event);
+  if (text === null) return fail(413, "body_too_large", okOrigin);
   let req;
-  try { req = JSON.parse(event.isBase64Encoded ? Buffer.from(event.body || "", "base64").toString("utf8") : (event.body || "")); }
+  try { req = JSON.parse(text); }
   catch { return fail(400, "bad_json", okOrigin); }
+  const bad = badShape(req);
+  if (bad) return fail(bad[0], bad[1], okOrigin);
   const h = codeOk(req.code);
   if (!h) return fail(401, "bad_code", okOrigin);
   const task = req.task, lang = req.lang === "en" ? "en" : "sv";
