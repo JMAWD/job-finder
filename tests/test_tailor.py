@@ -13,7 +13,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from test_app import jobsearch, joblinks, history, search, ok, SW, check, passed, EVENT_HOSTS, no_events
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SHOTS = ROOT / 'docs' / 'screenshots'
+# JF_SHOTS sends the screenshots elsewhere (CI uses a temp folder), so a test run leaves docs/screenshots alone
+SHOTS = pathlib.Path(os.environ['JF_SHOTS']) if os.environ.get('JF_SHOTS') else ROOT / 'docs' / 'screenshots'
 CODE = 'TESTA-CODE2'
 SERVER, FAKE = 'http://127.0.0.1:8787', 'http://127.0.0.1:8799'
 AD_TEXT = ('Om tjänsten\nVi söker en software engineer som kan FMEA och kvalitet. Du kommer att arbeta med riskanalys, '
@@ -545,6 +546,9 @@ async def main():
             # Closing returns focus, and everything is still there next time
             await pg.keyboard.press('Escape')
             check('Escape closes the panel', not await dlg.evaluate('d => d.open'))
+            # The dialog's close event, which moves the focus, runs as its own task after Escape, so give it a moment
+            try: await pg.wait_for_function("() => document.activeElement?.dataset?.tailor === '101'", timeout=3000)
+            except Exception: pass
             check('focus back on the button', await pg.evaluate("document.activeElement.dataset.tailor") == '101')
             check('button shows that texts exist', await btn.locator('.tl-dot').count() == 1)
             await btn.click(); await pg.wait_for_selector('#tailor .tl-out')
