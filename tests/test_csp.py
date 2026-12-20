@@ -21,6 +21,15 @@ PAGE = (ROOT / 'index.html').as_uri()
 TAILOR = json.loads(re.search(r'"tailor": ("[^"]*")', (ROOT / 'index.html').read_text(encoding='utf-8')).group(1))
 AD_TEXT = 'Om tjänsten\nVi söker en software engineer som kan FMEA och kvalitetsarbete i produktionen.\n\nKvalifikationer\nErfarenhet av FMEA och 8D.\n' * 3
 CV = 'Kvalitetsingenjör med åtta års erfarenhet av FMEA, 8D och leverantörsrevisioner inom fordonsindustrin. ' * 4
+# Employer logos come from Arbetsförmedlingen's logo service. One loads, one is missing and must disappear quietly
+PNG = bytes.fromhex('89504e470d0a1a0a0000000d4948445200000001000000010806000000'
+                    '1f15c4890000000d49444154789c6360f8cfc0f01f0005000201e2a3b8a30000000049454e44ae426082')
+LOGO = 'https://arbetsformedlingen.se/rest/employer-logo-api/api/v1/organisation/{}/logotyper/logo.png'
+SW[0]['logo_url'] = LOGO.format('5560000001'); SW[2]['logo_url'] = LOGO.format('5560000002')
+async def logos(route):
+    ok_ = route.request.url == SW[0]['logo_url']
+    await route.fulfill(status=200 if ok_ else 404, content_type='image/png' if ok_ else 'text/plain', body=PNG if ok_ else b'')
+
 WATCH = """window.__csp = []; document.addEventListener('securitypolicyviolation', e => window.__csp.push(e.violatedDirective + ' ' + e.blockedURI));"""
 
 async def ads(route):
@@ -56,6 +65,7 @@ async def main():
         await ctx.route('https://www.malmomassan.se/**', malmo)
         await ctx.route('https://www.kistamassan.se/**', kista)
         await ctx.route('https://data.visitsweden.com/**', visit)
+        await ctx.route('https://arbetsformedlingen.se/rest/employer-logo-api/**', logos)
         if TAILOR: await ctx.route(TAILOR + '/**', tailor); await ctx.route(TAILOR, tailor)
         pg = await ctx.new_page(); errors = []; pg.on('pageerror', lambda e: errors.append(str(e)))
         await pg.goto(PAGE)
@@ -67,6 +77,11 @@ async def main():
         await pg.click('#go')
         await pg.locator('article.co').first.wait_for(timeout=20000)
         check('a search works under the policy', await pg.locator('article.co').count() > 0)
+        loaded = await until(pg, "() => [...document.querySelectorAll('img.logo')].some(i => i.complete && i.naturalWidth > 0)", 10)
+        await pg.wait_for_timeout(500)
+        logo_state = await pg.evaluate("() => [...document.querySelectorAll('img.logo')].map(i => [i.getAttribute('src').split('/')[8], i.complete && i.naturalWidth > 0])")
+        check('employer logos load under the policy', loaded, logo_state)
+        check('a logo that fails to load is removed, not shown broken', all(ok_ for _, ok_ in logo_state) and not any(o == '5560000002' for o, _ in logo_state), logo_state)
         await pg.locator('#events .ev-name').first.wait_for(timeout=15000)
         check('the event calendars load under the policy', await pg.locator('#events .ev-name').count() > 0)
 

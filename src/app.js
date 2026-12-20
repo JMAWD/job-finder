@@ -577,6 +577,9 @@ const adUrl = id => `https://arbetsformedlingen.se/platsbanken/annonser/${id}`;
 // doesn't stop a javascript: or data: address. webUrl keeps an absolute http or https address exactly as written and
 // turns anything else into "". linkHref also allows mailto: with one well-formed address, as the apply fields use.
 const EMAIL_OK = /^[^\s@<>"'()\\,;:?&=#/%]+@[^\s@<>"'()\\,;:?&=#/%]+\.[^\s@<>"'()\\,;:?&=#/%]+$/;
+// A logo that doesn't load is removed rather than shown broken. One listener for all of them, because the page's
+// Content Security Policy doesn't run onerror="" written into the markup
+document.addEventListener("error", e => { const el = e.target; if (el instanceof HTMLImageElement && el.classList.contains("logo")) el.remove(); }, true);
 function webUrl(u) {
   const s = typeof u === "string" ? u.trim() : "";
   if (!s || /[\u0000-\u001f\u007f\s]/.test(s)) return "";
@@ -1486,7 +1489,7 @@ function companyHtml(c) {
     <div class="co-row">
       <button class="exp" type="button" data-act="toggle" aria-expanded="${isOpen}" aria-controls="pn-${id}" aria-label="${esc(t("showroles", { name: coName(c) }))}">${CHEVRON}</button>
       <div class="co-main" data-act="toggle">
-        <h2>${c.logo ? `<img class="logo" src="${esc(c.logo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}<span>${esc(coName(c))}</span>${chips.join("")}</h2>
+        <h2>${webUrl(c.logo) ? `<img class="logo" src="${esc(webUrl(c.logo))}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}<span>${esc(coName(c))}</span>${chips.join("")}</h2>
         <div class="quick">${quick.join("")}</div>
         <div class="roles-preview">${preview}</div>
       </div>
