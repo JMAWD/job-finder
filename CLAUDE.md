@@ -75,6 +75,7 @@ Full suite only before a release.
 - 2026-12-19: Links from JobTech, event calendars and backups pass `webUrl` or `linkHref` (`src/app.js`) when read and again where they become an href: http, https and one checked mailto only.
 - 2026-12-19: Backup restore reads and checks the whole file before changing anything (`readBackup`, `cleanSnap` in `src/app.js`): 20 MB cap, version check, `__proto__`/`constructor`/`prototype` keys dropped.
 - 2026-12-19: CV files read through `readCvFile` (`src/tailor.js`, used by step 2 and the Mentor): 10 MB file, 8 MB unpacked, 100,000 characters; zip offsets checked.
+- 2026-12-19: Content Security Policy in the page (`csp.py`, applied by `build.py`); fact and style checks built in as their own scripts (`JF_MODULES`), no `new Function`; policy tested in `tests/test_csp.py`, other suites use `bypass_csp`. New fetch hosts go in `csp.CONNECT`, image hosts in `csp.IMG`; no inline event handlers (the policy blocks them).
 - 2026-12-19: Content Security Policy in the page (`csp.py`, applied by `build.py`); fact and style checks built in as their own scripts (`JF_MODULES`), no `new Function`; policy tested in `tests/test_csp.py`, other suites use `bypass_csp`. New fetch hosts go in `csp.CONNECT`.
 - 2026-12-19: Wrong access codes throttled per address, 10 in 15 minutes (`badCode`, `clientAddr` in `server/handler.js`); page message `tl.e.attempts`.
 
