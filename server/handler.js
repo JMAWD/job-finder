@@ -74,6 +74,22 @@ function overLimit(h, now = Date.now(), kind = "write") {
   times.push(now); usage.set(key, times);
   return null;
 }
+// Wrong access codes, per address: past BAD_MAX in BAD_WINDOW, every request from that address is refused until the
+// window has passed, so codes can't be guessed in bulk. Kept in the same per-instance map as the usage limits (see
+// SETUP.md), as a hash of the address, never the address itself, and only for the window.
+const BAD_MAX = 10, BAD_WINDOW = 15 * 60000;
+const addrKey = ip => "bad:" + sha256("job-finder attempts " + ip).slice(0, 32);
+// The address the platform's proxy added: the last one in X-Forwarded-For. Earlier ones are whatever the client sent.
+function clientAddr(event) {
+  const chain = header(event, "x-forwarded-for").split(",").map(s => s.trim()).filter(Boolean);
+  return chain.length ? chain[chain.length - 1] : (event.requestContext?.identity?.sourceIp || "");
+}
+function badCode(key, now = Date.now(), add = false) {
+  const times = (usage.get(key) || []).filter(t => now - t < BAD_WINDOW);
+  if (add) times.push(now);
+  if (times.length) usage.set(key, times); else usage.delete(key);
+  return times.length >= BAD_MAX ? { retryAfter: Math.ceil((times[0] + BAD_WINDOW - now) / 1000) } : null;
+}
 function header(event, name) {
   const h = event.headers || {};
   const k = Object.keys(h).find(x => x.toLowerCase() === name);
@@ -159,8 +175,11 @@ async function handleRequest(event, okOrigin) {
   catch { return fail(400, "bad_json", okOrigin); }
   const bad = badShape(req);
   if (bad) return fail(bad[0], bad[1], okOrigin);
+  const addr = clientAddr(event), ak = addr ? addrKey(addr) : null;
+  const blocked = ak && badCode(ak);
+  if (blocked) return fail(429, "too_many_attempts", okOrigin, blocked);
   const h = codeOk(req.code);
-  if (!h) return fail(401, "bad_code", okOrigin);
+  if (!h) { if (ak) badCode(ak, Date.now(), true); return fail(401, "bad_code", okOrigin); }
   const task = req.task, lang = req.lang === "en" ? "en" : "sv";
   if (!TASKS.includes(task)) return fail(400, "bad_task", okOrigin, { tasks: TASKS });
   const needsAd = AD_TASKS.includes(task), needsCv = CV_TASKS.includes(task);
@@ -203,4 +222,4 @@ async function handleRequest(event, okOrigin) {
     ...(trace != null ? { trace } : {}), ...(impact ? { impact } : {}), ...(adTrimmed ? { adTrimmed } : {}), ...(excerpt ? { excerpt: true } : {}), ...(facts ? { facts: true } : {}) }, okOrigin);
 }
 
-module.exports = { handle, _test: { usage, sha256 } };
+module.exports = { handle, _test: { usage, sha256, addrKey, badCode } };
