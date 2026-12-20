@@ -499,3 +499,28 @@ test("every request the page sends today still works", async () => {
   assert.equal((await call({ code: CODE, task: "match", lang: "sv", cv: CV, extra: "", facts: "Truckkort sedan 2019.", job: { title: "Kvalitetsingenjör", employer: "Acme", text: AD }, excerpt: true })).statusCode, 200);
   assert.equal((await call({ code: CODE, task: "match", lang: "en", cv: CV, job: { title: "", employer: "", text: AD }, model: "not-on-the-list" })).statusCode, 200);
 });
+
+// Audit item JF-001: the correction call costs tokens too, so they are reported next to the first call's, in the
+// answer and in the log, and the log's total covers both
+test("a correction call's tokens are reported with the first call's", async () => {
+  const say = (content, i, o) => ({ status: 200, body: { choices: [{ message: { content }, finish_reason: "stop" }], usage: { prompt_tokens: i, completion_tokens: o } } });
+  const cv = "Eva Lind\nGöteborg · eva.lind@example.com\n\nKvalitetsingenjör, Nordvik Automotive, 2018 – nu\n- Ledde FMEA och 8D för bromssystem\n- Utbildade kollegor i riskanalys\n\nUtbildning\nCivilingenjör, Chalmers, 2012 – 2017\n" + "Arbetade med förbättringar i produktionen. ".repeat(4);
+  const ad = "Acme söker en kvalitetsingenjör som kan FMEA, PPAP och ISO 9001 och vill arbeta nära inköp och konstruktion.";
+  const job = { title: "Kvalitetsingenjör", employer: "Acme", text: ad };
+  _test.usage.clear(); sent.length = 0; logs.length = 0;
+  aiReplies = [say("## Erfarenhet\n### Kvalitetsingenjör, Nordvik Automotive (2018 - nu)\n- Arbetade med ISO 9001 och PPAP", 1000, 400),
+               say("## Erfarenhet\n### Kvalitetsingenjör, Nordvik Automotive (2018 - nu)\n- Ledde FMEA och 8D för bromssystem", 1300, 350)];
+  const r = json(await call(ok({ task: "cv", cv, job })));
+  aiReplies = null;
+  assert.equal(sent.length, 2, "one answer and one correction call");
+  assert.deepEqual(r.tokens, { in: 1000, out: 400 }, "the first call, as before");
+  assert.deepEqual(r.repairTokens, { in: 1300, out: 350 });
+  const line = JSON.parse(logs.at(-1));
+  assert.deepEqual(line.repairTokens, { in: 1300, out: 350 });
+  assert.deepEqual(line.totalTokens, { in: 2300, out: 750 });
+  // Without a correction call there is no repairTokens, and the total is the first call
+  _test.usage.clear(); sent.length = 0; logs.length = 0; aiReply = say("## Det som matchar\n- FMEA", 900, 120);
+  const m = json(await call(ok({ task: "match", cv, job })));
+  assert.equal(m.repairTokens, undefined);
+  assert.deepEqual(JSON.parse(logs.at(-1)).totalTokens, { in: 900, out: 120 });
+});
